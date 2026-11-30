@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конфигурации шприцевых насосов под бюджет - Fluidica</title>
+<meta name="description" content="Как подобрать конфигурацию шприцевого насоса под задачу и бюджет: шесть сценариев, на чём можно сэкономить, на чём нельзя и что уточнить у поставщика.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3B4E">
+<link rel="canonical" href="https://fluidica.ru/blog/konfiguracii-shpricevyh-nasosov-pod-byudzhet/">
+<meta property="og:title" content="Конфигурации шприцевых насосов под бюджет - Fluidica">
+<meta property="og:description" content="Как подобрать конфигурацию шприцевого насоса под задачу и бюджет: шесть сценариев, на чём можно сэкономить, на чём нельзя и что уточнить у поставщика.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fluidica.ru/blog/konfiguracii-shpricevyh-nasosov-pod-byudzhet/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://fluidica.ru/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Fluidica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fluidica.ru/img/og-default.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+  :root{
+    --primary:#0B3B4E;
+    --primary-2:#10566E;
+    --accent:#17B9C4;
+    --accent-2:#F2A03D;
+    --ink:#16232B;
+    --muted:#56676F;
+    --line:#D8E2E6;
+    --surface:#F4F8F9;
+    --white:#FFFFFF;
+    --success:#2E9E6B;
+
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --container: 1160px;
+    --article: 760px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .article-wrap{max-width:var(--article);margin:0 auto;padding:0 28px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,59,78,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--container);margin:0 auto;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:22px;
+    color:var(--white);
+    display:flex;align-items:baseline;letter-spacing:-0.01em;
+  }
+  .logo .dot-i{position:relative;padding-right:1px;}
+  .logo .droplet{
+    position:absolute;top:-1px;left:6px;width:7px;height:9px;
+    background:var(--accent);
+    border-radius:70% 70% 70% 0% / 70% 70% 60% 60%;
+    transform:rotate(45deg);
+  }
+  nav{display:flex;gap:32px;align-items:center;}
+  nav a{
+    color:rgba(255,255,255,0.82);
+    font-size:14.5px;font-weight:500;
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--white);}
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .header-contact{
+    display:inline-flex;align-items:center;gap:7px;
+    color:rgba(255,255,255,0.82);font-size:14px;font-weight:600;
+    white-space:nowrap;transition:color .15s ease;
+  }
+  .header-contact:hover{color:var(--white);}
+  .header-phone svg{flex-shrink:0;color:var(--accent);}
+  @media (max-width:1100px){.header-mail{display:none;}}
+  @media (max-width:560px){
+    .header-actions{gap:14px;}
+    .header-phone span{display:none;}
+    .header-phone svg{width:20px;height:20px;}
+  }
+  .cta-small{
+    background:var(--accent);color:var(--primary);
+    font-size:14px;font-weight:700;
+    padding:9px 18px;border-radius:8px;
+    white-space:nowrap;
+  }
+
+  .hero{
+    position:relative;
+    background:linear-gradient(165deg, var(--primary) 0%, var(--primary-2) 62%, #0e4a5f 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding:88px 0 64px;
+  }
+  .hero-inner{
+    max-width:var(--article);margin:0 auto;padding:0 28px;
+    position:relative;z-index:2;
+  }
+  .breadcrumb{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    font-size:13.5px;color:rgba(255,255,255,0.55);margin:0 0 22px;
+  }
+  .breadcrumb a{color:rgba(255,255,255,0.75);transition:color .15s ease;}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span{color:rgba(255,255,255,0.35);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(30px, 4.2vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    margin:0 0 22px;
+  }
+  .hero-sub{
+    font-size:17px;line-height:1.6;
+    color:rgba(255,255,255,0.82);
+    margin:0 0 28px;
+    font-weight:400;
+  }
+  .article-meta{
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+    font-family:var(--font-mono);font-size:12.5px;
+    color:rgba(255,255,255,0.6);
+  }
+  .article-meta span{display:flex;align-items:center;gap:7px;}
+
+  .article-body{padding:72px 0 40px;}
+  .article-body p{
+    font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;
+  }
+  .article-body h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(22px,2.6vw,28px);letter-spacing:-0.01em;
+    color:var(--primary);margin:48px 0 18px;
+  }
+  .article-body h2:first-of-type{margin-top:0;}
+  .article-body h3{
+    font-family:var(--font-display);font-weight:700;
+    font-size:19px;color:var(--ink);margin:32px 0 12px;
+  }
+  .article-body ul, .article-body ol{
+    margin:0 0 22px;padding-left:22px;color:var(--ink);
+  }
+  .article-body li{font-size:16.5px;line-height:1.7;margin-bottom:10px;}
+  .article-body li strong{color:var(--primary);}
+  .article-body a.inline-link{color:var(--primary-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .article-body a.inline-link:hover{color:var(--accent);}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:22px 26px;margin:0 0 32px;
+  }
+  .callout p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.65;}
+  .callout p strong{color:var(--ink);}
+
+  .formula{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:20px 26px;margin:0 0 26px;text-align:center;
+  }
+  .formula p{margin:0;font-family:var(--font-mono);font-size:17px;color:var(--primary);}
+
+  .checklist{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:32px;margin:40px 0;
+  }
+  .checklist-title{
+    font-family:var(--font-display);font-weight:700;font-size:18px;
+    color:var(--primary);margin:0 0 18px;
+  }
+  .checklist ul, .checklist ol{margin:0;padding-left:0;list-style:none;}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:14px;
+  }
+  .checklist li:last-child{margin-bottom:0;}
+  .checklist li::before{
+    content:'';flex:0 0 auto;width:16px;height:16px;margin-top:2px;
+    border-radius:5px;border:1.5px solid var(--accent);
+  }
+  .checklist li > span{min-width:0;overflow-wrap:break-word;}
+
+  table.compare{
+    width:100%;border-collapse:collapse;margin:0 0 32px;
+    font-size:14.5px;
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;
+  }
+  table.compare th{
+    background:var(--surface);font-family:var(--font-mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:500;
+  }
+  table.compare td{color:var(--ink);line-height:1.55;}
+  table.compare td.checkbox-col{text-align:center;font-size:18px;color:var(--line);width:48px;}
+
+
+  .article-cta{
+    background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+    padding:40px 36px;text-align:center;margin:48px 0 0;
+  }
+  .article-cta .placeholder-title{
+    font-family:var(--font-display);font-weight:700;font-size:19px;
+    color:var(--ink);margin:0 0 10px;
+  }
+  .article-cta p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;max-width:440px;margin-left:auto;margin-right:auto;}
+
+  .btn-primary{
+    background:var(--accent);color:var(--primary);
+    font-weight:700;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(23,185,196,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--primary);
+    font-weight:600;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-ghost:hover{background:var(--surface);}
+
+  .related{padding:24px 0 88px;}
+  .related-title{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 20px;
+  }
+  .related-links{display:flex;flex-direction:column;gap:14px;}
+  .related-links a{
+    font-size:15.5px;font-weight:600;color:var(--primary);
+    padding:16px 20px;border:1px solid var(--line);border-radius:10px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .related-links a:hover{border-color:var(--accent);color:var(--primary-2);}
+
+  footer{background:var(--primary);color:rgba(255,255,255,0.7);padding:64px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.6);}
+  .footer-col-title{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(255,255,255,0.4);margin-bottom:16px;
+  }
+  .footer-col a{display:block;font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:12px;transition:color .15s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:28px;
+    font-size:13px;color:rgba(255,255,255,0.45);flex-wrap:wrap;gap:14px;
+  }
+  .footer-legal{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    margin-top:14px;
+    font-size:12px;color:rgba(255,255,255,0.4);
+  }
+  .footer-legal a{color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-legal a:hover{color:var(--accent);}
+
+  .footer-col .contact-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .footer-col .contact-row a{margin-bottom:0;}
+  .footer-col .contact-icons{display:flex;align-items:center;gap:8px;}
+  .footer-col .icon-link{display:inline-flex;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .icon-link:hover{color:var(--accent);}
+  .footer-col .icon-link svg{width:16px;height:16px;}
+  .footer-col .contact-row-link{display:inline-flex;align-items:center;gap:8px;}
+  .footer-col .contact-row-link svg{width:15px;height:15px;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .contact-row-link:hover svg{color:var(--accent);}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  @media (max-width:900px){
+    nav{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    table.compare{display:block;overflow-x:auto;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding-top:76px;}
+    .checklist{padding:24px;}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Конфигурации шприцевых насосов под разные бюджеты: шесть сценариев",
+      "description": "Как подобрать конфигурацию шприцевого насоса под задачу и бюджет: шесть сценариев, на чём можно сэкономить, на чём нельзя и что уточнить у поставщика.",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fluidica.ru/img/og-default.png"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fluidica.ru/img/og-default.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fluidica.ru/blog/konfiguracii-shpricevyh-nasosov-pod-byudzhet/"
+      },
+      "image": "https://fluidica.ru/img/og-default.png",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://fluidica.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://fluidica.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Конфигурации шприцевых насосов",
+          "item": "https://fluidica.ru/blog/konfiguracii-shpricevyh-nasosov-pod-byudzhet/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+    <nav>
+      <a href="/">Каталог</a>
+      <a href="/">Почему мы</a>
+      <a href="/">Госзакупки</a>
+      <a href="/blog/">Блог</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="mailto:info@fluidica.ru" class="header-contact header-mail">info@fluidica.ru</a>
+      <a href="tel:+79853169104" class="header-contact header-phone" aria-label="Позвонить: +7 985 316-91-04"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 985 316-91-04</span></a>
+      <a href="/" class="cta-small">Каталог</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <article>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Хлебные крошки">
+          <a href="/">Главная</a><span>/</span>
+          <a href="/blog/">Блог</a><span>/</span>
+          <a href="javascript:void(0)" data-scroll="top">Конфигурации шприцевых насосов</a>
+        </nav>
+        <span class="eyebrow">Подборка</span>
+        <h1>Конфигурации шприцевых насосов под разные бюджеты: шесть сценариев</h1>
+        <p class="hero-sub">Шесть типовых задач вместо рейтинга моделей: что важно в каждой, на чём можно сэкономить, на чём нельзя и что спросить у поставщика до покупки.</p>
+        <div class="article-meta">
+          <span>30 ноября 2026</span>
+          <span>~12 мин чтения</span>
+          <span>Шприцевые насосы</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="article-wrap">
+        <p>Запрос «ТОП шприцевых насосов по бюджету» подразумевает рейтинг «дешёвый — средний — дорогой». Но цена шприцевого насоса складывается из механики привода, числа каналов, режимов подачи, управления, интерфейсов и комплектации, а более дорогая конфигурация не обязательно лучше для конкретной задачи. Поэтому вместо рейтинга мы разберём шесть типовых сценариев: что в каждом действительно важно, на чём можно сэкономить и на чём экономить не стоит.</p>
+
+        <p>В статье нет цен на чужое оборудование, рейтингов моделей и паспортных диапазонов расхода: для честного сравнения нужны паспорта и коммерческие предложения на конкретную дату. Из чего складывается цена, мы разбирали в статье <a href="/blog/skolko-stoit-shpricevye-nasosy-i-iz-chego-skladyvaetsya-cena/">«Сколько стоят шприцевые насосы»</a>, а полный список параметров — в <a href="/blog/kak-vybrat-shpricevye-nasosy-cheklist-parametrov/">чек-листе выбора</a>.</p>
+
+        <p>Как читать материал: статья опирается на материалы производителей (World Precision Instruments, Elveflow) и на научную публикацию об открытом насосе Poseidon. Материалы производителей — позиция продавцов оборудования, а не независимые испытания. Функции, описанные для конкретных линеек, не переносятся на другое оборудование автоматически. Речь о лабораторных насосах для исследований, а не о медицинских инфузионных.</p>
+
+
+        <h2>Из чего состоит конфигурация</h2>
+
+        <p>Конфигурация шприцевого насоса — это набор решений, и каждое влияет на цену:</p>
+
+        <ul>
+          <li><span><strong>Шприцы и держатель.</strong> Многие насосы рассчитаны на определённые размеры шприцев, некоторые принимают разные модели через адаптеры (так пишет WPI). Проверяйте совместимость с теми шприцами, которыми вы реально работаете</span></li>
+          <li><span><strong>Привод и механика.</strong> От разрешения привода зависит, насколько мелкими порциями движется поршень. Elveflow объясняет, что поршень следует за дискретными шагами двигателя, поэтому на малых расходах возникают пульсации</span></li>
+          <li><span><strong>Каналы.</strong> Один шприц или несколько; несколько шприцев на общей каретке или независимые каналы</span></li>
+          <li><span><strong>Режим подачи.</strong> Только подача (infuse only), подача и отбор (infuse/withdraw), схема push/pull</span></li>
+          <li><span><strong>Управление и связь.</strong> Кнопки и простой дисплей, сохранённые программы, профили расхода, управление с компьютера</span></li>
+          <li><span><strong>Комплектация.</strong> Шприцы, трубки, фитинги, ПО, документация, проверка перед отправкой: что входит в цену, а что покупается отдельно</span></li>
+        </ul>
+
+        <p>Расход шприцевого насоса — это скорость поршня, умноженная на площадь сечения шприца. Один и тот же привод с шприцами разного объёма даёт очень разные диапазоны расхода, поэтому конфигурацию выбирают вместе со шприцами, а не отдельно от них. Подробнее об устройстве — в статье <a href="/blog/shpricevye-nasosy-princip-raboty-i-ustroystvo/">«Шприцевые насосы: принцип работы и устройство»</a>.</p>
+
+
+        <h2>Сценарий 1. Учебный практикум и простые эксперименты</h2>
+
+        <p><strong>Задача:</strong> подача одного раствора с постоянным расходом, демонстрации, курсовые и учебные работы, отработка методики.</p>
+
+        <p>Здесь обычно достаточно одного канала и базового управления. WPI советует начинать выбор с определения обязательных функций и при этом подумать, не понадобятся ли более продвинутые возможности позже. Если отбор жидкости не нужен, насос с режимом «только подача» проще; WPI в своём ассортименте разделяет модели «infuse only» и «infuse/withdraw».</p>
+
+        <p><strong>Можно сэкономить:</strong> на числе каналов, программах, интерфейсах связи, сенсорном дисплее.</p>
+
+        <p><strong>Не экономить:</strong> на совместимости со шприцами, которые есть в лаборатории, и на понятной инструкции. Для учебных задач важно, чтобы насос было легко запустить и безопасно эксплуатировать; порядок действий мы описали в <a href="/blog/zapusk-shpricevogo-nasosa-poshagovaya-instrukciya/">пошаговой инструкции по запуску</a>.</p>
+
+
+        <h2>Сценарий 2. Микрофлюидика с малыми расходами</h2>
+
+        <p><strong>Задача:</strong> подача в микрофлюидный чип, генерация капель, работа на расходах порядка микролитров в минуту и ниже, где важна стабильность потока.</p>
+
+        <p>Это сценарий, в котором экономия на механике заметнее всего. По Elveflow, на малых расходах из-за шага двигателя появляются пульсации, меньший диаметр шприца улучшает стабильность потока на малых расходах, а при ожидаемой стабильности порядка 0,1 мкл/мин качество шприца становится критичным. WPI отдельно называет плавную подачу без пульсаций важной для микрофлюидики и химических реакций.</p>
+
+        <p>Второй фактор — сама система. Elveflow пишет, что время установления расхода зависит не только от механики насоса, но и от гидравлического сопротивления и податливости установки (шприцы, трубки, чип), и может составлять от нескольких секунд до часов. Поэтому дорогой насос не исправит мягкие трубки и пузыри в линии, а насос попроще в жёсткой системе может дать приемлемый результат. Проверять это нужно измерением.</p>
+
+        <p>Если задача требует быстрого отклика на смену расхода, стоит сравнить шприцевой насос с регулятором давления: Elveflow позиционирует шприцевые насосы для подачи точного объёма, а регуляторы давления — для задач, где нужны стабильность потока и быстрый отклик. Это позиция производителя регуляторов давления, и её стоит учитывать как таковую.</p>
+
+        <p><strong>Можно сэкономить:</strong> на интерфейсах и функциях управления, которые не нужны для протокола.</p>
+
+        <p><strong>Не экономить:</strong> на разрешении привода, качественных шприцах подходящего объёма, жёстких трубках и проверке расхода в собственной системе (метод — в статье <a href="/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/">о калибровке и валидации</a>). Подробнее о капельных задачах — в материале <a href="/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/">«Шприцевые насосы для single-cell и капельной микрофлюидики»</a>.</p>
+
+
+        <h2>Сценарий 3. Два и больше потоков</h2>
+
+        <p><strong>Задача:</strong> смешивание реагентов, две фазы для генерации капель, параллельные эксперименты.</p>
+
+        <p>WPI описывает многоканальный насос как способ управлять несколькими шприцами одновременно, что удобно для параллельных процессов. Но «многоканальный» может означать две разные конструкции:</p>
+
+        <ul>
+          <li><span><strong>Несколько шприцев на одной каретке.</strong> Шприцы движутся вместе, поэтому соотношение расходов задаётся только сечениями шприцев. Это экономно, если во всех линиях нужен одинаковый или фиксированный расход</span></li>
+          <li><span><strong>Независимые каналы.</strong> У каждого шприца свой привод и своя скорость. Это нужно, если расходы фаз меняются по отдельности, например при подборе режима генерации капель</span></li>
+        </ul>
+
+        <p>Нередко альтернатива многоканальному насосу — несколько одноканальных с общим управлением. Что выгоднее, зависит от числа линий, нужной независимости и места на столе; универсального ответа нет.</p>
+
+        <p><strong>Можно сэкономить:</strong> на независимом управлении, если соотношение расходов постоянное.</p>
+
+        <p><strong>Не экономить:</strong> на проверке расхода в каждом канале отдельно и на одинаковых шприцах одной партии, если они стоят на общей каретке.</p>
+
+
+        <h2>Сценарий 4. Отбор жидкости и циклические режимы</h2>
+
+        <p><strong>Задача:</strong> отбор пробы, заправка шприца из резервуара, возвратно-поступательная подача, перекачка между двумя объёмами.</p>
+
+        <p>Для таких задач нужен режим подачи и отбора. WPI определяет его так: поршень закреплён в толкателе, и двигатель может не только толкать поршень, подавая жидкость, но и тянуть его назад, отбирая её. Схема push/pull, по описанию WPI, использует два шприца, установленных навстречу друг другу: одно движение толкателя набирает жидкость в один шприц и подаёт такой же объём из другого.</p>
+
+        <p><strong>Можно сэкономить:</strong> если отбор нужен изредка, иногда проще заправлять шприц вручную, чем платить за режим отбора.</p>
+
+        <p><strong>Не экономить:</strong> на надёжном креплении поршня и на клапанах и фитингах, если схема предполагает переключение линий; уточните у поставщика, как насос ведёт себя при смене направления.</p>
+
+
+        <h2>Сценарий 5. Вязкие жидкости и высокое сопротивление линии</h2>
+
+        <p><strong>Задача:</strong> подача вязких растворов, работа через узкие капилляры, колонки или чипы с высоким гидравлическим сопротивлением.</p>
+
+        <p>WPI отмечает, что одни модели лучше подходят для вязких или агрессивных жидкостей, а другие рассчитаны на общее применение. Здесь важны усилие привода и стойкость шприца. При одном и том же усилии давление в шприце малого диаметра выше, чем в большом, поэтому допустимое давление зависит от сочетания насоса и шприца, а не только от насоса.</p>
+
+        <p><strong>Можно сэкономить:</strong> на программируемых профилях и интерфейсах, если подача постоянная.</p>
+
+        <p><strong>Не экономить:</strong> на запасе по усилию, на шприцах и соединениях, рассчитанных на ваше давление, и на защите от перегрузки. Попросите у поставщика данные об усилии и о том, что происходит при закупорке линии.</p>
+
+
+        <h2>Сценарий 6. Автоматизированный стенд</h2>
+
+        <p><strong>Задача:</strong> насос встроен в установку и работает по программе или по командам внешней системы: компьютера, контроллера, сценария эксперимента.</p>
+
+        <p>WPI перечисляет для современных моделей подключения Wi-Fi, Ethernet, RS-232 и USB и отдельно упоминает программируемость: сохранение настроек и сложные профили расхода. Какой интерфейс нужен, определяет ваша система управления: до покупки выясните протокол и наличие документации по командам. Подробно об этом — в статье <a href="/blog/avtomatizaciya-shpricevyh-nasosov-integraciya-v-stend/">«Автоматизация шприцевых насосов: интеграция в лабораторный стенд»</a>.</p>
+
+        <p><strong>Можно сэкономить:</strong> на дисплее и встроенных программах, если всем управляет компьютер.</p>
+
+        <p><strong>Не экономить:</strong> на документации по интерфейсу, примерах команд и на сервисной поддержке. WPI называет надёжную поддержку производителя важной для устранения неполадок.</p>
+
+
+        <h2>Сводка по сценариям</h2>
+
+        <table class="compare">
+          <thead>
+            <tr><th>Сценарий</th><th>Что важнее всего</th><th>Можно упростить</th><th>Не экономить</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Практикум, простые задачи</td><td>Простота, совместимость со шприцами</td><td>Каналы, программы, интерфейсы</td><td>Инструкция, совместимость</td></tr>
+            <tr><td>Микрофлюидика, малые расходы</td><td>Стабильность потока</td><td>Интерфейсы сверх нужных</td><td>Привод, шприцы, жёсткие трубки, проверка расхода</td></tr>
+            <tr><td>Два и больше потоков</td><td>Независимость каналов</td><td>Независимое управление при постоянном соотношении</td><td>Проверка каждого канала</td></tr>
+            <tr><td>Отбор и циклы</td><td>Режим подачи и отбора</td><td>Режим отбора, если он нужен редко</td><td>Крепление поршня, клапаны</td></tr>
+            <tr><td>Вязкие жидкости, высокое сопротивление</td><td>Усилие, стойкость шприца</td><td>Профили и интерфейсы</td><td>Запас по усилию, защита от перегрузки</td></tr>
+            <tr><td>Автоматизированный стенд</td><td>Интерфейс и документация</td><td>Дисплей, встроенные программы</td><td>Описание команд, поддержка</td></tr>
+          </tbody>
+        </table>
+
+        <p>Таблица описывает логику выбора, а не конкретные модели.</p>
+
+
+        <h2>Открытый проект как бюджетный вариант</h2>
+
+        <p>Если бюджет минимален, а в команде есть время и навыки, можно собрать насос по открытому проекту. Пример — Poseidon (Booeshaghi et al., Scientific Reports, 2019): авторы описывают систему из трёх шприцевых насосов и микроскопа стоимостью менее $400, собранную из готовых компонентов и деталей, напечатанных на 3D-принтере. Насосами управляет плата Arduino с CNC-шилдом, есть графический интерфейс для смены расхода и выбора шприца, а диапазон расходов можно расширить перемычками микрошага на плате. В статье Poseidon сравнили с коммерческой системой Harvard Apparatus в генерации капель и получили сопоставимый разброс диаметра капель. Исходники открыты по лицензии BSD 2-Clause, в репозитории есть инструкции по сборке и спецификация материалов.</p>
+
+        <p>Открытый проект не равен готовому прибору. Цена в публикации — стоимость деталей на момент выхода статьи, без труда на сборку, наладку и калибровку; документацией, проверкой и ремонтом занимаетесь вы. Что выгоднее в вашем случае, мы разбирали в статье <a href="/blog/shpricevye-nasosy-svoimi-rukami-ili-gotovyy-pribor/">«Шприцевые насосы своими руками или готовый прибор»</a>, а другие проекты — в <a href="/blog/obzor-otkrytykh-proektov-shpricevye-nasosy/">обзоре открытых проектов</a>.</p>
+
+
+        <h2>На чём экономить опасно</h2>
+
+        <ul>
+          <li><span><strong>Шприцы и трубки.</strong> На малых расходах качество шприца и податливость линии влияют на стабильность потока не меньше, чем насос</span></li>
+          <li><span><strong>Сравнение по крайним значениям расхода.</strong> Диапазон расхода зависит от шприца; сравнивайте режим, в котором будете работать, с вашими шприцами</span></li>
+          <li><span><strong>Только цена покупки.</strong> WPI советует учитывать обслуживание и доступность сервиса. Считайте шприцы, фитинги, запчасти, калибровку и простой при поломке</span></li>
+          <li><span><strong>Функции «на всякий случай».</strong> Программы и интерфейсы, которыми никто не будет пользоваться, увеличивают цену и сложность. Но если расширение задач уже запланировано, лучше учесть его сразу</span></li>
+        </ul>
+
+        <p>Больше примеров — в статье <a href="/blog/tipichnye-oshibki-shpricevye-nasosy/">«Типичные ошибки при выборе и эксплуатации шприцевых насосов»</a>.</p>
+
+
+        <h2>Как выбрать конфигурацию под свою задачу</h2>
+
+        <ol>
+          <li>Опишите жидкость: вязкость, химический состав, чувствительность к материалам шприца и трубок.</li>
+          <li>Определите нужные расходы и объёмы, сопротивление линии и режим работы.</li>
+          <li>Выберите шприцы, которые дают этот диапазон расхода и подходят по материалу.</li>
+          <li>Определите режим: только подача, подача и отбор или push/pull.</li>
+          <li>Решите, сколько нужно каналов и должны ли они управляться независимо.</li>
+          <li>Определите, нужны ли программы и управление с компьютера и какой интерфейс требует ваша система.</li>
+          <li>Уточните комплектацию, документацию и проверку перед отправкой.</li>
+          <li>После поставки проверьте расход измерением в рабочих условиях.</li>
+        </ol>
+
+
+        <h2>Что запросить у поставщика до покупки</h2>
+
+        <ul>
+          <li><span>руководство и технический паспорт модели</span></li>
+          <li><span>список совместимых шприцев (производитель, объём, внутренний диаметр) и как они закрепляются</span></li>
+          <li><span>диапазон расхода с указанием шприца и условий проверки</span></li>
+          <li><span>режимы подачи и отбора, число каналов и их независимость</span></li>
+          <li><span>данные об усилии привода и поведение насоса при закупорке линии</span></li>
+          <li><span>интерфейсы и описание команд для интеграции</span></li>
+          <li><span>состав комплекта, стоимость опций и запчастей на дату предложения, условия доставки и гарантии</span></li>
+          <li><span>что проверяется перед отправкой и каким документом это подтверждено</span></li>
+        </ul>
+
+        <p>Что проверить при получении, мы собрали в <a href="/blog/cheklist-priemki-shpricevyh-nasosov-pri-postavke/">чек-листе приёмки</a>.</p>
+
+
+        <h2>Что есть в каталоге Fluidica</h2>
+
+        <p>Насосы Fluidica основаны на разработках открытого проекта Poseidon, но готовый прибор и исходный проект — не одно и то же: для наших насосов действуют наши документация и характеристики. В разделе <a href="/devices/">«Насосы»</a> есть одно-, двух- и трёхканальные насосы, насосы высокого давления, насос для вязких жидкостей, термостатируемый насос, насос с автономным контроллером и насос с ЖК-дисплеем: цена и краткое описание — на карточках. Раздел <a href="/pumps/syringe/">«Шприцевые насосы»</a> сейчас наполняется. Какая конфигурация подойдёт под вашу задачу, зависит от жидкости, расхода и режима — напишите нам, подскажем, что сопоставить.</p>
+
+
+        <h2>Главное</h2>
+
+        <p>Лучшая конфигурация шприцевого насоса определяется задачей: расходом, числом потоков, режимом подачи, вязкостью жидкости и тем, насколько важна стабильность. Выбирайте насос вместе со шприцами, экономьте на функциях, которые не понадобятся, и не экономьте на механике для малых расходов, на шприцах, трубках и проверке расхода в своей системе.</p>
+
+        <p>Если вы выбираете оборудование, <a href="/#contact">напишите нам</a>. Смежные материалы: <a href="/blog/kak-vybrat-shpricevye-nasosy-cheklist-parametrov/">как выбрать шприцевой насос</a>, <a href="/blog/sravnenie-shpricevyh-nasosov-rossiya-kitay-es/">сравнение насосов России, Китая и ЕС</a> и <a href="/blog/konfiguracii-peristalticheskih-nasosov-pod-byudzhet/">конфигурации перистальтических насосов под бюджет</a>.</p>
+
+        <h2>Источники</h2>
+
+        <p>Статья опирается на материалы производителей и одну научную публикацию, а не на независимые испытания. Функции, описанные для конкретных линеек, не переносятся на другое оборудование. Цены и паспортные характеристики насосов из источников в статье не используются, кроме стоимости комплектующих Poseidon по данным авторов. Утверждения о связи расхода, сечения шприца и давления — общие физические соотношения, а не данные конкретного производителя.</p>
+        <ol>
+          <li><a href="https://wpiinc.com/blogs/all/13-tips-for-choosing-a-syringe-pump" rel="noopener" target="_blank">World Precision Instruments — What you should know about choosing a syringe pump</a>. Материал производителя: совместимость шприцев, каналы, программируемость, интерфейсы, плавность подачи, вязкие жидкости, обслуживание, бюджет.</li>
+          <li><a href="https://wpiinc.com/blogs/all/choosing-the-correct-pump" rel="noopener" target="_blank">World Precision Instruments — Choosing the correct pump</a>. Материал производителя: определения режимов «подача и отбор» и push/pull, разделение моделей по режимам.</li>
+          <li><a href="https://elveflow.com/microfluidic-reviews/syringe-pumps-and-microfluidics/" rel="noopener" target="_blank">Elveflow — Syringe pumps and microfluidics: review</a>. Обзор производителя регуляторов давления: пульсации от шага двигателя на малых расходах, роль диаметра и качества шприца, время установления расхода, сравнение с регуляторами давления.</li>
+          <li><a href="https://www.elveflow.com/microfluidic-flow-control-archive/microfluidics-syringe-pumps-drawbacks-overcoming" rel="noopener" target="_blank">Elveflow — Microfluidics syringe pumps drawbacks overcoming</a>. Архивный материал производителя: время установления расхода от нескольких секунд до часов в зависимости от системы.</li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6711986/" rel="noopener" target="_blank">Booeshaghi A. S. et al. Principles of open source bioinstrumentation applied to the poseidon syringe pump system. Scientific Reports, 2019</a>. Научная статья: стоимость системы, управление через Arduino и CNC-шилд, интерфейс, микрошаг, сравнение с Harvard Apparatus, лицензия.</li>
+          <li><a href="https://github.com/pachterlab/poseidon" rel="noopener" target="_blank">pachterlab/poseidon на GitHub</a>. Репозиторий открытого проекта: файлы для печати, ПО, инструкции по сборке, спецификация материалов, лицензия BSD 2-Clause.</li>
+        </ol>
+
+        <div class="article-cta" data-reveal>
+          <div class="placeholder-title">Подобрать конфигурацию насоса?</div>
+          <p>Опишите жидкость, расход и число потоков. Подскажем, какие параметры сопоставить.</p>
+          <a href="/#request" class="btn-primary">Оставить заявку</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="related">
+      <div class="article-wrap">
+        <div class="related-title">Читать дальше</div>
+        <div class="related-links">
+          <a href="/blog/kak-vybrat-shpricevye-nasosy-cheklist-parametrov/">Как выбрать шприцевые насосы: чек-лист параметров</a>
+          <a href="/blog/skolko-stoit-shpricevye-nasosy-i-iz-chego-skladyvaetsya-cena/">Сколько стоят шприцевые насосы и из чего складывается цена</a>
+          <a href="/blog/shpricevye-nasosy-svoimi-rukami-ili-gotovyy-pribor/">Шприцевые насосы своими руками или готовый прибор</a>
+          <a href="/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/">Шприцевые насосы для single-cell и капельной микрофлюидики</a>
+          <a href="/blog/avtomatizaciya-shpricevyh-nasosov-integraciya-v-stend/">Автоматизация шприцевых насосов: интеграция в стенд</a>
+          <a href="/devices/">Насосы Fluidica</a>
+          <a href="/blog/">Все статьи блога</a>
+        </div>
+      </div>
+    </section>
+
+  </article>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+        <p>Открытые научные приборы, собранные и готовые к работе.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Каталог</div>
+        <a href="/#catalog">Насосы</a>
+        <a href="/#catalog">Микроскопы</a>
+        <a href="/#catalog">Станции</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Компания</div>
+        <a href="/#why">О нас</a>
+        <a href="/#why">Открытый код</a>
+        <a href="/#trust">Госзакупки</a>
+        <a href="/blog/">Блог</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Контакты</div>
+        <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>
+        <a href="tel:+79853169104">+7 985 316-91-04</a>
+        <div class="contact-row">
+          <a href="tel:+79888777295">+7 988 877-72-95</a>
+          <span class="contact-icons">
+            <a href="tel:+79888777295" class="icon-link" aria-label="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="tel:+79888777295" class="icon-link" aria-label="MAX">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </span>
+        </div>
+        <a href="tel:+77021394489">+7 702 139-44-89</a>
+        <a href="https://t.me/tandelovtat" class="contact-row-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          @tandelovtat
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluidica. Совместимо с открытым проектом Poseidon.</span>
+    </div>
+    <div class="footer-legal">
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/oferta/">Публичная оферта</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/requisites/">Реквизиты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = el.getAttribute('data-scroll');
+      if(id === 'top'){
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
+      const target = document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/contact-copy.js" defer></script>
+
+</body>
+</html>
