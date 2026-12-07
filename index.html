@@ -352,6 +352,57 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  /* Homepage hero refreshed to pair the supplied lab photo with the Fluidica brand. */
+  header{background:rgba(255,255,255,0.96);border-bottom:1px solid var(--line);}
+  .logo{color:var(--primary);}
+  nav a,.header-contact{color:var(--muted);}
+  nav a:hover,.header-contact:hover{color:var(--primary-2);}
+  .hero{
+    color:var(--ink);
+    background:linear-gradient(135deg,#F0F8FA 0%,#E6F3F6 100%);
+    padding:48px 0 0;
+  }
+  .hero-layout{
+    max-width:var(--container);margin:0 auto;padding:0 28px;
+    display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+    gap:42px;align-items:center;
+  }
+  .hero-inner{max-width:none;margin:0;padding:0;z-index:auto;}
+  .eyebrow{color:var(--primary-2);}
+  h1{color:var(--primary);}
+  .hero-sub{color:var(--muted);margin-bottom:28px;}
+  .hero-actions{margin-bottom:16px;}
+  .btn-ghost{border-color:rgba(11,59,78,.28);color:var(--primary);}
+  .btn-ghost:hover{background:rgba(11,59,78,.06);border-color:var(--primary-2);}
+  .hero-visual{
+    position:relative;margin:0;overflow:hidden;border:1px solid rgba(11,59,78,.08);
+    border-radius:18px;background:var(--white);aspect-ratio:1.02/1;
+    box-shadow:0 20px 52px rgba(11,59,78,.14);
+  }
+  .hero-visual img{
+    width:100%;height:100%;object-fit:cover;object-position:52% 48%;
+  }
+  .flow-wrap{max-width:var(--container);height:64px;margin:12px auto 0;}
+  .flow-path{stroke:rgba(23,185,196,.28);}
+  @media (max-width:900px){
+    .hero-layout{grid-template-columns:1fr;gap:28px;}
+    .hero-inner{max-width:680px;}
+    .hero-visual{aspect-ratio:16/10;}
+    .hero-actions{margin-bottom:0;}
+    .flow-wrap{height:48px;margin-top:8px;}
+  }
+  @media (max-width:560px){
+    .hero{padding:32px 0 0;}
+    .hero-layout{padding:0 20px;gap:24px;}
+    h1{font-size:clamp(36px,10vw,48px);}
+    .hero-sub{font-size:16px;margin-bottom:24px;}
+    .hero-actions{gap:10px;}
+    .hero-actions a{padding:13px 18px;font-size:14px;}
+    .hero-visual{aspect-ratio:4/3;border-radius:14px;}
+    .flow-wrap{height:36px;margin-top:8px;}
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -407,6 +458,7 @@
 <main id="top">
 
   <section class="hero">
+    <div class="hero-layout">
     <div class="hero-inner">
       <span class="eyebrow">Открытые научные приборы</span>
       <h1>Открытая наука,<br><span class="accent-word">готовая к работе</span></h1>
@@ -415,6 +467,10 @@
         <a href="javascript:void(0)" data-scroll="catalog" class="btn-primary">Смотреть каталог</a>
         <a href="javascript:void(0)" data-scroll="why" class="btn-ghost">Как это устроено</a>
       </div>
+    </div>
+    <figure class="hero-visual">
+      <img src="/img/home-lab.jpg" alt="Специалист проводит исследование на микроскопе в лаборатории" width="500" height="750" fetchpriority="high">
+    </figure>
     </div>
 
     <div class="flow-wrap">
