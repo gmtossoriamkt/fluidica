@@ -15,9 +15,9 @@
         gap: 5px;
         margin-left: auto;
         padding: 0;
-        color: var(--white, #fff);
-        background: transparent;
-        border: 1px solid rgba(255,255,255,.28);
+        color: var(--primary, #0B3B4E);
+        background: rgba(255,255,255,.72);
+        border: 1px solid rgba(11,59,78,.28);
         border-radius: 10px;
         cursor: pointer;
       }
