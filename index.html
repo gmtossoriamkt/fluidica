@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluidica — открытая наука, готовая к работе</title>
+<title>Лабораторные насосы и микроскопы — Fluidica</title>
 <meta name="description" content="Собранные, откалиброванные и готовые к работе научные приборы на базе открытых проектов: шприцевые насосы, микроскопы, микрофлюидные станции.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/">
-<meta property="og:title" content="Fluidica — открытая наука, готовая к работе">
+<meta property="og:title" content="Лабораторные насосы и микроскопы — Fluidica">
 <meta property="og:description" content="Собранные, откалиброванные и готовые к работе научные приборы на базе открытых проектов: шприцевые насосы, микроскопы, микрофлюидные станции.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/">
@@ -410,6 +410,26 @@
     .flow-wrap{height:36px;margin-top:8px;}
   }
 
+  .hero h1{font-size:clamp(36px,4.1vw,54px);line-height:1.08;max-width:18ch;}
+  .picker-panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:820px;}
+  .picker-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .picker-field{display:flex;flex-direction:column;gap:7px;color:var(--primary);font-weight:600;font-size:15px;}
+  .picker-field[hidden]{display:none;}
+  .picker-field input,.picker-field select,.picker-field textarea{width:100%;min-width:0;font:inherit;font-weight:400;color:var(--ink);background:var(--white);border:1px solid #a9bcc4;border-radius:8px;padding:11px 12px;}
+  .picker-field textarea{resize:vertical;min-height:76px;}
+  .picker-wide{grid-column:1/-1;}
+  .picker-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;}
+  .picker-actions button{border:0;cursor:pointer;font:inherit;font-weight:700;}
+  .picker-actions button:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+  .picker-actions a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .picker-note{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0 0;}
+  .picker-field :focus-visible,.picker-actions :focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  #picker,#request{scroll-margin-top:90px;}
+  @media (max-width:700px){
+    .picker-panel{padding:20px;}
+    .picker-fields{grid-template-columns:1fr;gap:14px;}
+    .hero h1{font-size:clamp(34px,9vw,46px);}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -469,11 +489,11 @@
     <div class="hero-layout">
     <div class="hero-inner">
       <span class="eyebrow">Открытые научные приборы</span>
-      <h1>Открытая наука,<br><span class="accent-word">готовая к работе</span></h1>
-      <p class="hero-sub">Собранные, откалиброванные и протестированные приборы на базе открытых проектов — шприцевые насосы, микроскопы, микрофлюидные станции. С локальной поддержкой и гарантией, когда импорт недоступен.</p>
+      <h1>Лабораторные насосы и <span class="accent-word">микроскопы</span></h1>
+      <p class="hero-sub">Собранные и откалиброванные приборы на базе открытых проектов. В каталоге также есть микрофлюидные станции и расходные материалы. Поможем подобрать конфигурацию для лаборатории.</p>
       <div class="hero-actions">
         <a href="javascript:void(0)" data-scroll="catalog" class="btn-primary">Смотреть каталог</a>
-        <a href="javascript:void(0)" data-scroll="why" class="btn-ghost">Как это устроено</a>
+        <a href="#picker" class="btn-ghost">Подобрать оборудование</a>
       </div>
     </div>
     <figure class="hero-visual">
@@ -539,7 +559,50 @@
     </div>
   </section>
 
-  <section class="section">
+    <section class="section" id="picker">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор оборудования</span>
+        <h2>Что нужно вашей лаборатории?</h2>
+        <p class="section-desc">Выберите направление и укажите важные параметры. Можно открыть раздел каталога или передать описание задачи в форму заявки.</p>
+      </div>
+      <div class="picker-panel">
+        <div class="picker-fields">
+          <label class="picker-field" for="picker-category">Направление
+            <select id="picker-category">
+              <option value="">Выберите направление</option>
+              <option value="pumps">Насосы</option>
+              <option value="microscopes">Микроскопы</option>
+              <option value="stations">Микрофлюидные станции</option>
+              <option value="kits">Наборы</option>
+              <option value="consumables">Расходные материалы</option>
+              <option value="chips">Чипы</option>
+            </select>
+          </label>
+          <label class="picker-field" for="picker-flow" hidden>Диапазон расхода
+            <input id="picker-flow" type="text" maxlength="100" placeholder="Если известен">
+          </label>
+          <label class="picker-field" for="picker-channels" hidden>Число каналов
+            <select id="picker-channels">
+              <option value="">Не определено</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="Более 3">Более 3</option>
+            </select>
+          </label>
+          <label class="picker-field picker-wide" for="picker-details">Задача и дополнительные требования
+            <textarea id="picker-details" maxlength="600" rows="3" placeholder="Например, требования к управлению или наблюдению"></textarea>
+          </label>
+        </div>
+        <div class="picker-actions">
+          <button type="button" id="picker-request" class="btn-primary" disabled>Передать в заявку</button>
+          <a id="picker-catalog" href="#catalog">Смотреть каталог</a>
+        </div>
+        <p class="picker-note" id="picker-status" role="status" aria-live="polite">Описание можно уточнить перед отправкой заявки.</p>
+        <noscript><p><a href="#request">Перейти к форме заявки</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+<section class="section">
     <div class="wrap">
       <div class="why">
         <div class="why-copy" data-reveal>
@@ -701,6 +764,7 @@
 <script src="/cookie-consent.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/request-form.js" defer></script>
+<script src="/equipment-picker.js?v=1" defer></script>
 <script src="/contact-copy.js" defer></script>
 
 </body>
