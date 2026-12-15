@@ -281,6 +281,13 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .selection-guide{background:var(--surface);}
+  .selection-guide h3{font-family:var(--font-display);font-size:20px;color:var(--primary);margin:24px 0 10px;}
+  .selection-guide p,.selection-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .selection-guide ul{padding-left:22px;margin:12px 0 20px;}
+  .selection-guide .guide-links{display:flex;flex-wrap:wrap;gap:10px 22px;}
+  .selection-guide a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
 </style>
 <script type="application/ld+json">
 {
@@ -390,7 +397,7 @@
       <h1>Микроскопы</h1>
       <p class="hero-sub">Микроскопы Fluidica: USB, инвертированные, флуоресцентные — цены и комплектации. Готовые приборы для лаборатории.</p>
       <div class="hero-actions">
-        <a href="/#request" class="btn-primary">Оставить заявку</a>
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BA%D0%BE%D0%BF%D1%8B#request" class="btn-primary">Оставить заявку</a>
         <a href="/#catalog" class="btn-ghost">Весь каталог</a>
       </div>
     </div>
@@ -429,12 +436,35 @@
     </div>
   </section>
 
+  <section class="section selection-guide" id="selection">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Практический подбор</span>
+        <h2>Как подобрать микроскоп для лаборатории</h2>
+        <p class="section-desc">Выбор начинается с типа образца и способа наблюдения. Для съёмки и совместной работы уточните также требования к выводу изображения.</p>
+      </div>
+      <h3>Что указать при подборе</h3>
+      <ul>
+        <li><strong>Образец.</strong> Опишите размер, способ подготовки и возможность размещения на столике.</li>
+        <li><strong>Наблюдение.</strong> Укажите, нужны ли проходящий свет, инвертированная схема или флуоресценция.</li>
+        <li><strong>Изображение.</strong> Уточните требования к камере, экрану и сохранению снимков.</li>
+        <li><strong>Рабочее место.</strong> Проверьте доступное место, питание и совместимость с дополнительными принадлежностями.</li>
+      </ul>
+      <h3>Полезные разделы</h3>
+      <div class="guide-links">
+        <a href="/kits/">Наборы для сборки</a>
+        <a href="/stations/">Микрофлюидные станции</a>
+        <a href="/blog/chto-takoe-mikroflyuidika/">Что такое микрофлюидика</a>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
       <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BA%D0%BE%D0%BF%D1%8B#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
       </div>
     </div>
