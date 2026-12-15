@@ -3,7 +3,9 @@
   style.textContent = `
     .mobile-menu-toggle { display: none; }
     @media (max-width: 880px) {
-      header .header-inner { position: relative; }
+      header .header-inner { position: relative; justify-content: flex-start; }
+      header .header-actions { margin-left: auto; }
+      header .header-actions + .mobile-menu-toggle { margin-left: 10px; }
       header .mobile-menu-toggle {
         display: inline-flex;
         width: 44px;
@@ -87,7 +89,12 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', navId);
     toggle.innerHTML = '<span></span><span></span><span></span>';
-    nav.parentNode.insertBefore(toggle, nav);
+    const actions = nav.parentElement.querySelector(':scope > .header-actions');
+    if (actions) {
+      actions.insertAdjacentElement('afterend', toggle);
+    } else {
+      nav.parentNode.insertBefore(toggle, nav);
+    }
 
     const closeMenu = () => {
       nav.classList.remove('is-open');
