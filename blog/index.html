@@ -265,6 +265,15 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .blog-more{display:flex;justify-content:center;margin-top:28px;}
+  .blog-more[hidden],.blog-grid .blog-card[hidden]{display:none !important;}
+  .blog-more button{
+    border:1px solid var(--line);border-radius:9px;padding:12px 22px;
+    background:var(--white);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;
+  }
+  .blog-more button:hover{border-color:var(--primary-2);}
+  .blog-more button:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
 </style>
 <script type="application/ld+json">
 {
@@ -296,7 +305,6 @@
     <nav>
       <a href="/">Каталог</a>
       <a href="/">Почему мы</a>
-      <a href="/">Госзакупки</a>
       <a href="/blog/">Блог</a>
       <a href="/contacts/">Контакты</a>
     </nav>
@@ -730,6 +738,34 @@
           <span class="blog-card-link">Читать статью →</span>
         </a>
       </div>
+      <div class="blog-more" hidden>
+        <button type="button" aria-expanded="false" aria-controls="blog-posts">Показать все статьи</button>
+      </div>
+      <script>
+        (function () {
+          var grid = document.querySelector('#posts .blog-grid');
+          grid.id = 'blog-posts';
+          var more = grid.nextElementSibling;
+          var button = more.querySelector('button');
+          var cards = Array.from(grid.querySelectorAll('.blog-card'));
+          if (cards.length <= 5) return;
+          function setExpanded(expanded) {
+            cards.forEach(function (card, index) { card.hidden = !expanded && index >= 5; });
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'Свернуть до 5 статей' : 'Показать все статьи';
+          }
+          setExpanded(false);
+          more.hidden = false;
+          button.addEventListener('click', function () {
+            var expanded = button.getAttribute('aria-expanded') !== 'true';
+            setExpanded(expanded);
+            if (!expanded) {
+              var bounds = button.getBoundingClientRect();
+              if (bounds.top < 0 || bounds.bottom > window.innerHeight) button.scrollIntoView({block: 'nearest'});
+            }
+          });
+        })();
+      </script>
     </div>
   </section>
 
@@ -763,7 +799,6 @@
         <div class="footer-col-title">Компания</div>
         <a href="/#why">О нас</a>
         <a href="/#why">Открытый код</a>
-        <a href="/#trust">Госзакупки</a>
         <a href="/blog/">Блог</a>
       </div>
       <div class="footer-col">
