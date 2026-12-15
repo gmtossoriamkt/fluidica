@@ -273,6 +273,13 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .selection-guide{background:var(--surface);}
+  .selection-guide h3{font-family:var(--font-display);font-size:20px;color:var(--primary);margin:24px 0 10px;}
+  .selection-guide p,.selection-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .selection-guide ul{padding-left:22px;margin:12px 0 20px;}
+  .selection-guide .guide-links{display:flex;flex-wrap:wrap;gap:10px 22px;}
+  .selection-guide a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
 </style>
 <script type="application/ld+json">
 {
@@ -364,7 +371,7 @@
       <h1>Перистальтические насосы</h1>
       <p class="hero-sub">Перистальтические насосы: конфигурации, цены, сроки, доставка по РФ.</p>
       <div class="hero-actions">
-        <a href="/#request" class="btn-primary">Оставить заявку</a>
+        <a href="/?product=%D0%9F%D0%B5%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D1%8B#request" class="btn-primary">Оставить заявку</a>
         <a href="/#catalog" class="btn-ghost">Весь каталог</a>
       </div>
     </div>
@@ -391,12 +398,35 @@
     </div>
   </section>
 
+  <section class="section selection-guide" id="selection">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Практический подбор</span>
+        <h2>Как выбрать перистальтический насос</h2>
+        <p class="section-desc">При подборе учитывайте рабочую жидкость, нужную подачу и условия подключения. Параметры трубки и головки стоит сверить с документацией выбранной модели.</p>
+      </div>
+      <h3>Что указать при подборе</h3>
+      <ul>
+        <li><strong>Расход.</strong> Укажите минимальный и максимальный расход, а также допустимые колебания подачи.</li>
+        <li><strong>Трубка.</strong> Проверьте совместимость материала с жидкостью и требования к замене.</li>
+        <li><strong>Каналы.</strong> Уточните число независимых линий и нужно ли управлять ими раздельно.</li>
+        <li><strong>Подключение.</strong> Сообщите требования к штуцерам, управлению и работе в составе стенда.</li>
+      </ul>
+      <h3>Полезные разделы</h3>
+      <div class="guide-links">
+        <a href="/blog/kak-vybrat-peristalticheskie-nasosy-cheklist-parametrov/">Чек-лист выбора</a>
+        <a href="/blog/cheklist-priemki-peristalticheskogo-nasosa-pri-postavke/">Проверка при приёмке</a>
+        <a href="/pumps/syringe/">Шприцевые насосы</a>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
       <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
+        <a href="/?product=%D0%9F%D0%B5%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D1%8B#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
       </div>
     </div>
