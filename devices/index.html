@@ -281,6 +281,13 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  .pump-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px;}
+  .pump-links a{border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--primary-2);font-weight:600;font-size:14px;background:var(--white);}
+  .pump-links a:hover,.pump-links a:focus-visible{border-color:var(--primary-2);}
+  .product-card{min-width:0;}
+  .product-card:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  .product-price{color:var(--primary-2);}
+  .product-card-action{margin-top:auto;padding-top:8px;color:var(--primary-2);font-size:14px;font-weight:600;}
 </style>
 <script type="application/ld+json">
 {
@@ -440,50 +447,67 @@
         <h2>Насосы</h2>
         <p class="section-desc">11 товаров категории — цена и краткое описание на карточке.</p>
       </div>
+      <nav class="pump-links" aria-label="Разделы насосов">
+        <a href="#products">Все насосы</a>
+        <a href="/pumps/syringe/">Подбор шприцевого насоса</a>
+        <a href="/pumps/peristaltic/">Перистальтические насосы</a>
+        <a href="/#picker">Подбор по задаче</a>
+      </nav>
       <div class="product-grid" data-reveal>
         <a href="/product/nasos-1-kanalnyy-v-sbore/" class="product-card">
           <span class="product-name">Насос 1-канальный в сборе</span>
           <span class="product-price">7 200 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-2-kanalnyy-v-sbore/" class="product-card">
           <span class="product-name">Насос 2-канальный в сборе</span>
           <span class="product-price">12 800 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-3-kanalnyy-v-sbore/" class="product-card">
           <span class="product-name">Насос 3-канальный в сборе</span>
           <span class="product-price">19 200 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-vysokogo-davleniya-1-kan/" class="product-card">
           <span class="product-name">Насос высокого давления 1-кан.</span>
           <span class="product-price">11 900 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-vysokogo-davleniya-3-kan/" class="product-card">
           <span class="product-name">Насос высокого давления 3-кан.</span>
           <span class="product-price">27 200 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-s-avtonomnym-kontrollerom/" class="product-card">
           <span class="product-name">Насос с автономным контроллером</span>
           <span class="product-price">23 800 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-s-zhk-displeem-i-enkoderom/" class="product-card">
           <span class="product-name">Насос с ЖК-дисплеем и энкодером</span>
           <span class="product-price">22 100 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-dlya-vyazkikh-zhidkostey/" class="product-card">
           <span class="product-name">Насос для вязких жидкостей</span>
           <span class="product-price">22 100 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/nasos-termostatiruemyy/" class="product-card">
           <span class="product-name">Насос термостатируемый</span>
           <span class="product-price">30 600 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/peristalticheskiy-nasos-1-kan/" class="product-card">
           <span class="product-name">Насос перистальтический 1-канальный</span>
           <span class="product-price">8 000 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
         <a href="/product/peristalticheskiy-mnogokanalnyy/" class="product-card">
           <span class="product-name">Насос перистальтический многоканальный</span>
           <span class="product-price">18 700 ₽</span>
+          <span class="product-card-action">Подробнее →</span>
         </a>
       </div>
       <p class="grid-note">Фото могут отличаться от оригинала. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
