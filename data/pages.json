@@ -32,13 +32,13 @@
     "articles_title": "Статьи по теме",
     "articles_desc": "Выбор, запуск и проверка оборудования: материалы блога.",
     "articles": [
+      "chto-takoe-mikroflyuidika",
       "shpricevye-nasosy-dlya-novichka-s-chego-nachat",
       "peristalticheskie-nasosy-dlya-novichka-s-chego-nachat",
       "chto-takoe-shpricevye-nasosy",
       "chto-takoe-peristalticheskie-nasosy",
       "kak-vybrat-shpricevye-nasosy-cheklist-parametrov",
-      "kak-vybrat-peristalticheskie-nasosy-cheklist-parametrov",
-      "konfiguracii-peristalticheskih-nasosov-pod-byudzhet"
+      "kak-vybrat-peristalticheskie-nasosy-cheklist-parametrov"
     ],
     "catalog_label": "Каталог",
     "catalog_title": "Приборы и расходные материалы Fluidica",
