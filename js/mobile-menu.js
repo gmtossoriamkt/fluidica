@@ -61,6 +61,7 @@
       .mobile-lead-bar { gap: 8px; padding-right: 12px; padding-left: 12px; }
       .mobile-lead-bar a { font-size: 13px; }
     }
+    @media (max-width: 880px) {
       header .header-inner { position: relative; justify-content: flex-start; }
       header .header-actions { margin-left: auto; }
       header .header-actions + .mobile-menu-toggle { margin-left: 10px; }
