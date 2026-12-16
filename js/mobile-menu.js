@@ -2,6 +2,65 @@
   const style = document.createElement('style');
   style.textContent = `
     .mobile-menu-toggle { display: none; }
+    .mobile-lead-bar { display: none; }
+    .product-card:focus-visible {
+      outline: 3px solid var(--primary-2, #10566E);
+      outline-offset: 3px;
+    }
+    .product-card-action {
+      display: block;
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--primary-2, #10566E);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media (max-width: 880px) {
+      body.has-mobile-lead-bar {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      }
+      .mobile-lead-bar {
+        position: fixed;
+        z-index: 45;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        gap: 10px;
+        padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255,255,255,.96);
+        border-top: 1px solid var(--line, #D8E2E6);
+        box-shadow: 0 -8px 24px rgba(11,59,78,.12);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      .mobile-lead-bar a {
+        display: inline-flex;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--primary, #0B3B4E);
+        border-radius: 10px;
+        color: var(--primary, #0B3B4E);
+        font: 600 14px/1.2 var(--font-body, sans-serif);
+        text-align: center;
+      }
+      .mobile-lead-bar .mobile-lead-request {
+        background: var(--accent, #17B9C4);
+        border-color: var(--accent, #17B9C4);
+        font-weight: 700;
+      }
+      .mobile-lead-bar a:focus-visible {
+        outline: 3px solid var(--primary-2, #10566E);
+        outline-offset: 2px;
+      }
+    }
+    @media (max-width: 380px) {
+      .mobile-lead-bar { gap: 8px; padding-right: 12px; padding-left: 12px; }
+      .mobile-lead-bar a { font-size: 13px; }
+    }
     @media (max-width: 880px) {
       header .header-inner { position: relative; justify-content: flex-start; }
       header .header-actions { margin-left: auto; }
@@ -123,4 +182,58 @@
       if (window.innerWidth > 880) closeMenu();
     });
   });
+
+  document.querySelectorAll('.product-card[href*="/product/"]').forEach((card) => {
+    if (card.querySelector('.product-card-action')) return;
+    const action = document.createElement('span');
+    action.className = 'product-card-action';
+    action.textContent = 'Подробнее →';
+    card.appendChild(action);
+  });
+
+  const phone = document.querySelector('header a.header-phone[href^="tel:"]');
+  const requestSection = document.querySelector('#request, .request-form');
+  const requestLinks = Array.from(document.querySelectorAll('a.btn-primary[href]'));
+  const toUrl = (link) => {
+    try { return new URL(link.href, window.location.href); }
+    catch { return null; }
+  };
+  const productRequest = requestLinks.find((link) => {
+    const url = toUrl(link);
+    return url && url.hash === '#request' && url.searchParams.has('product');
+  });
+  const categoryRequest = requestLinks.find((link) => {
+    const url = toUrl(link);
+    return url && url.hash === '#request';
+  });
+  const hasCatalogOrRequest = document.querySelector('.product-grid, .price-card, .request-form, #request');
+  if (phone && hasCatalogOrRequest) {
+    const bar = document.createElement('aside');
+    bar.className = 'mobile-lead-bar';
+    bar.setAttribute('aria-label', 'Быстрый контакт с Fluidica');
+
+    const call = document.createElement('a');
+    call.className = 'mobile-lead-call';
+    call.href = phone.href;
+    call.textContent = 'Позвонить';
+
+    const request = document.createElement('a');
+    request.className = 'mobile-lead-request';
+    request.href = productRequest
+      ? productRequest.href
+      : categoryRequest
+        ? categoryRequest.href
+        : requestSection
+          ? '#request'
+          : '/#request';
+    request.textContent = productRequest
+      ? 'Уточнить комплектацию'
+      : document.querySelector('.product-grid')
+        ? 'Запросить подбор'
+        : 'Оставить заявку';
+
+    bar.append(call, request);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mobile-lead-bar');
+  }
 })();
