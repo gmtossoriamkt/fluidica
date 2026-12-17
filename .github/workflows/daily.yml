@@ -1,0 +1,92 @@
+name: Fluidica weekday articles
+on:
+  schedule:
+    - cron: '0 8 * * 1-5'
+    - cron: '37 9 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily.yml', 'scripts/daily*.cjs', 'data/daily.json']
+  pull_request:
+    paths: ['.github/workflows/daily.yml', 'scripts/daily*.cjs', 'data/daily.json']
+permissions:
+  contents: read
+concurrency:
+  group: daily-fluidica-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/daily.cjs check
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: write
+      pages: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: daily
+        if: github.event_name != 'push'
+        run: node scripts/daily.cjs release
+      - if: steps.daily.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- blog/index.html "blog/$SLUG/index.html" sitemap.xml content-plan.csv
+          git commit -m "Блог Fluidica — $SLUG"
+          git push origin HEAD:main
+        env:
+          SLUG: ${{ steps.daily.outputs.slug }}
+      - name: Проверить остаток
+        if: steps.daily.outputs.remaining == '5' || steps.daily.outputs.remaining == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.daily.outputs.remaining }}
+        run: |
+          title="Fluidica — осталось статей в очереди $COUNT ($(date -u +%F))"
+          if [ -z "$(gh issue list --state all --search "$title in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$title" --body "Нужно пополнить data/daily.json по контент-плану." --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+      - name: Сборка из main через действующий GitHub Pages
+        if: steps.daily.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.daily.outputs.changed }}
+          SLUG: ${{ steps.daily.outputs.slug }}
+        run: |
+          if [ "$CHANGED" = true ] || ! curl -fsS "https://fluidica.ru/blog/$SLUG/" -o /dev/null; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Проверить сайт и отправить опубликованный URL
+        env:
+          SLUG: ${{ steps.daily.outputs.slug }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/check-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/check-browser/node_modules" node scripts/daily-live.cjs
+  alert:
+    if: failure() && github.ref == 'refs/heads/main'
+    needs: [preview, publish]
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create -R "$GITHUB_REPOSITORY" --title "Fluidica — ошибка выпуска $GITHUB_RUN_ID" --body "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --assignee "$GITHUB_REPOSITORY_OWNER"
