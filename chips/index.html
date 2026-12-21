@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Микрофлюидные чипы на заказ — Fluidica</title>
-<meta name="description" content="Микрофлюидные чипы Fluidica: 3 товара — чипы из PDMS, стекла и кварца. Для каждой позиции на карточке указана цена.">
+<title>Микрофлюидные чипы на заказ: PDMS, стекло и кварц — Fluidica</title>
+<meta name="description" content="Микрофлюидные чипы на заказ из PDMS, стекла и кварца. Сравните карточки и узнайте, какие размеры каналов, порты и материалы указать в заявке.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/chips/">
-<meta property="og:title" content="Микрофлюидные чипы на заказ — Fluidica">
-<meta property="og:description" content="Микрофлюидные чипы Fluidica: 3 товара — чипы из PDMS, стекла и кварца. Для каждой позиции на карточке указана цена.">
+<meta property="og:title" content="Микрофлюидные чипы на заказ: PDMS, стекло и кварц — Fluidica">
+<meta property="og:description" content="Микрофлюидные чипы на заказ из PDMS, стекла и кварца. Сравните карточки и узнайте, какие размеры каналов, порты и материалы указать в заявке.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/chips/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,9 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #selection .placeholder-card{display:grid;gap:12px;text-align:left;}
+  #selection .final-actions{justify-content:flex-start;}
+  #selection .catalog-link{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
 </style>
 <script type="application/ld+json">
 {
@@ -376,7 +379,7 @@
       </nav>
       <span class="eyebrow">Каталог</span>
       <h1>Микрофлюидные чипы на заказ</h1>
-      <p class="hero-sub">Микрофлюидные чипы на заказ: конфигурации, цены, сроки, доставка по РФ.</p>
+      <p class="hero-sub">Чипы из PDMS, стекла и кварца. Посмотрите цены в карточках и приложите чертёж, чтобы уточнить изготовление и подключение.</p>
       <div class="hero-actions">
         <a href="/#request" class="btn-primary">Оставить заявку</a>
         <a href="/#catalog" class="btn-ghost">Весь каталог</a>
@@ -407,6 +410,22 @@
       </div>
       <p class="grid-note">Фото могут отличаться от оригинала. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
       <p class="grid-note">Смотрите также раздел <a href="/chip-fabrication/">«Оборудование для изготовления чипов»</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="selection">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Что указать при заказе микрофлюидного чипа</h2>
+        <p class="section-desc">Приложите чертёж или эскиз. По нему проще согласовать материал, изготовление каналов и подключение чипа к вашей установке.</p>
+      </div>
+      <div class="placeholder-card">
+        <p><strong>Геометрия.</strong> Укажите габариты чипа, ширину и глубину каналов, допуски и расположение портов.</p>
+        <p><strong>Материал.</strong> Перечислите контактирующие жидкости и рабочую температуру. Если нужен оптический доступ, укажите, с какой стороны ведётся наблюдение и какой объектив используется.</p>
+        <p><strong>Подключение.</strong> Укажите тип штуцеров или диаметр трубок, рабочие диапазоны расхода и давления, если они известны.</p>
+        <p><strong>Партия.</strong> Укажите желаемое число образцов и критерии приёмки. Совместимость материала и достижимые допуски уточняются по чертежу.</p>
+        <div class="final-actions"><a href="/stations/" class="catalog-link">Подобрать станцию к чипу</a><a href="/blog/soprotivlenie-mikrokanalov/" class="catalog-link">Как связаны давление и расход</a></div>
+      </div>
     </div>
   </section>
 

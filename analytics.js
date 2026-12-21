@@ -71,6 +71,9 @@
       if (!link) return;
       var goal = link.hasAttribute('href') ? goalFor(link) : null;
       if (!goal) goal = scrollGoalFor(link);
+      if (goal === 'go_catalog' && location.pathname.indexOf('/blog/') === 0 && link.closest('article')) {
+        goal = 'blog_go_catalog';
+      }
       if (goal) window.ym(COUNTER_ID, 'reachGoal', goal);
     } catch (e) {
       // цели не должны ломать клики по ссылкам
