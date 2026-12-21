@@ -45,6 +45,14 @@
       '&body=' + encodeURIComponent(body);
   }
 
+  // Keep the fallback draft in sync while the visitor corrects the form after an error.
+  function syncErrorEmail() {
+    var email = status.querySelector('a');
+    if (!email) return;
+    email.href = mailtoHref({ name: val('name'), contact: val('contact'), task: val('task') });
+  }
+  form.addEventListener('input', syncErrorEmail);
+
   function goal(name) {
     try { document.dispatchEvent(new CustomEvent('fluidica-goal', { detail: name })); } catch (e) { /* без цели */ }
   }
@@ -95,9 +103,12 @@
       .catch(function () {
         clearTimeout(timer);
         sending = false; sync();
-        status.className = 'rf-status is-error';
-        status.innerHTML = 'Не получилось отправить. Напишите нам: <a href="' + mailtoHref(d).replace(/"/g, '&quot;') +
-          '">открыть письмо</a> или позвоните +7 985 316-91-04.';
+        setStatus('Не удалось подтвердить отправку. Данные остались в форме: попробуйте отправить ещё раз или ', 'error');
+        var email = document.createElement('a');
+        email.textContent = 'откройте письмо';
+        status.appendChild(email);
+        status.appendChild(document.createTextNode(' либо позвоните +7 985 316-91-04.'));
+        syncErrorEmail();
       });
   });
 })();
