@@ -47,6 +47,12 @@
     if (href.indexOf('t.me/') !== -1) return 'click_telegram';
     if (/#(contact|request)$/.test(href)) return 'click_write_us';
     if (href.indexOf('/devices') === 0 || href.indexOf('/pumps/') === 0) return 'go_catalog';
+    // Разделы каталога: принимаем только точные пути на этом сайте.
+    try {
+      var target = new URL(href, window.location.href);
+      if (target.origin === window.location.origin &&
+          /^\/(?:microscopes|stations|kits|consumables|chips)\/?$/.test(target.pathname)) return 'go_catalog';
+    } catch (e) { /* Некорректная ссылка не мешает проверке data-scroll. */ }
     return null;
   }
 
@@ -71,7 +77,7 @@
     }
   }, true);
 
-  // Событие из формы заявки (request-form.js): успешная отправка
+  // События формы: успешная отправка или переход в почтовый клиент.
   document.addEventListener('fluidica-goal', function(ev){
     try {
       if (loaded && typeof window.ym === 'function' && ev.detail) window.ym(COUNTER_ID, 'reachGoal', ev.detail);
