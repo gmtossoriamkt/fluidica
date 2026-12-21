@@ -65,7 +65,7 @@
     if (!consent.checked) { setStatus('Нужно согласие на обработку персональных данных.', 'error'); return; }
 
     if (!ENDPOINT) {
-      goal('form_submit');
+      goal('click_email');
       setStatus('Откроется письмо с заполненным текстом: отправьте его из почтовой программы.', 'ok');
       window.location.href = mailtoHref(d);
       return;
