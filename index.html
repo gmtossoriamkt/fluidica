@@ -770,5 +770,14 @@
 <script src="/equipment-picker.js?v=1" defer></script>
 <script src="/contact-copy.js" defer></script>
 
+<script>
+if (window.location.hash.startsWith('#request?pump=')) {
+  window.addEventListener('DOMContentLoaded', () => {
+    const calculator = document.createElement('script');
+    calculator.src = '/js/syringe-flow-calculator.js?v=2';
+    document.head.appendChild(calculator);
+  }, { once: true });
+}
+</script>
 </body>
 </html>
