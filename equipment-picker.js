@@ -2,10 +2,6 @@
   'use strict';
 
   var task = document.getElementById('rf-task');
-  if (task) {
-    var product = new URLSearchParams(window.location.search).get('product');
-    if (product && !task.value) task.value = 'Изделие: ' + product.slice(0, 160);
-  }
 
   var category = document.getElementById('picker-category');
   if (!category) return;
