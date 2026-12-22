@@ -267,6 +267,8 @@
     .hero{padding-top:76px;}
   }
   .placeholder-card .catalog-link{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;align-self:center;}
+  .flow-calculator [data-flow-request]{margin-top:12px;}
+  .flow-calculator [data-flow-request][hidden]{display:none;}
   .syringe-options-scroll{max-width:100%;overflow-x:auto;margin-bottom:14px;}
   .syringe-options-scroll:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}
   .syringe-options{width:100%;min-width:560px;border-collapse:collapse;background:var(--white);}
@@ -402,6 +404,7 @@
           </div>
           <button class="btn-primary" type="submit">Рассчитать скорость</button>
           <output name="speed" aria-live="polite" aria-atomic="true"></output>
+          <a class="btn-ghost" data-flow-request hidden>Запросить подбор с этими параметрами</a>
         </form>
         <p><strong>Формула.</strong> Скорость поршня = 4 × расход / (π × диаметр²). Подставьте расход в мкл/мин и диаметр в мм. Один микролитр равен одному кубическому миллиметру.</p>
         <p><strong>Пример.</strong> При внутреннем диаметре 10 мм для подачи 100 мкл/мин нужна скорость около 1,273 мм/мин. То же значение получится при расходе 6 мл/ч.</p>
@@ -526,7 +529,7 @@
 
 <script src="/cookie-consent.js" defer></script>
 <script src="/analytics.js" defer></script>
-<script src="/js/syringe-flow-calculator.js" defer></script>
+<script src="/js/syringe-flow-calculator.js?v=2" defer></script>
 <script src="/contact-copy.js" defer></script>
 
 </body>
