@@ -16,6 +16,80 @@
   var form = document.getElementById('request-form');
   if (!form) return;
 
+  // Only established public catalog labels may travel through a request CTA.
+  // Allowlist covers every existing /?product=…#request link. Keep it in sync when adding such links.
+  var linkedProducts = [
+    "USB-микроскоп на Raspberry Pi",
+    "Адаптация протокола под задачу",
+    "Биореактор Pioreactor-класса",
+    "Блок электроники в сборе (прошитый)",
+    "Годовой сервисный контракт",
+    "Инвертированный микроскоп",
+    "Калибровка расхода",
+    "Каретка подачи в сборе",
+    "Кит апгрейда до 3 каналов",
+    "Кит микроскопа",
+    "Кит насоса 1-канального",
+    "Кит насоса 3-канального",
+    "Кит электроники преднастроенный",
+    "Механизм подачи в сборе",
+    "Микроскоп с моторизованным столиком",
+    "Микроскоп с сенсорным экраном 7\"",
+    "Микроскоп флуоресцентный",
+    "Микроскопы",
+    "Микрофлюидные станции",
+    "Микрофлюидный стенд",
+    "Микрофлюидный чип PDMS (шт.)",
+    "Микрофлюидный чип кварц (аутсорс, шт.)",
+    "Микрофлюидный чип стекло (аутсорс, шт.)",
+    "Мобильный полевой комплект (кейс)",
+    "Модернизация насоса заказчика",
+    "Набор для литья ПДМС (с формой)",
+    "Набор игл тупых (ассорти)",
+    "Набор предметных стёкол с чипами",
+    "Набор трубок ассорти (фасовка)",
+    "Набор фитингов Luer (стартовый)",
+    "Набор шприцев Luer-lock (ассорти)",
+    "Набор шприцевых фильтров ассорти",
+    "Насос 1-канальный в сборе",
+    "Насос 2-канальный в сборе",
+    "Насос 3-канальный в сборе",
+    "Насос высокого давления 1-кан.",
+    "Насос высокого давления 3-кан.",
+    "Насос для вязких жидкостей",
+    "Насос перистальтический 1-канальный",
+    "Насос перистальтический многоканальный",
+    "Насос с ЖК-дисплеем и энкодером",
+    "Насос с автономным контроллером",
+    "Насос термостатируемый",
+    "Обучение базовое (полдня)",
+    "Обучение расширенное (2 дня)",
+    "Перистальтические насосы",
+    "Полный лабораторный комплекс",
+    "Потенциостат (Rodeostat-класса)",
+    "Предметный столик микроскопа в сборе",
+    "Проектирование печатной детали",
+    "Пусконаладка на месте",
+    "Разработка кастомной конфигурации",
+    "Расходный набор капельной микрофлюидики",
+    "Расходный набор перфузии",
+    "Расширенная гарантия (+1 год)",
+    "Ремкомплект насоса (ЗИП)",
+    "Роборука настольная (Moveo-класса)",
+    "Спектрометр VIS (OpnTec-класса)",
+    "Станция капельной микрофлюидики",
+    "Станция микросинтеза",
+    "Станция перфузии клеток",
+    "Термоциклер ПЦР (PocketPCR-класса)",
+    "Центрифуга настольная (DIY)",
+    "Шприцевые насосы"
+  ];
+  var productValues = new URLSearchParams(window.location.search).getAll('product');
+  var linkedProduct = productValues.length === 1 && linkedProducts.indexOf(productValues[0]) !== -1
+    ? productValues[0] : '';
+  var productQuery = linkedProduct ? '?product=' + encodeURIComponent(linkedProduct) : '';
+  if (linkedProduct && !form.elements.task.value) form.elements.task.value = 'Изделие: ' + linkedProduct;
+
   var consent = form.querySelector('#rf-consent');
   var submit = form.querySelector('#form-submit-button');
   var status = form.querySelector('.rf-status');
@@ -82,7 +156,7 @@
     sending = true; sync(); setStatus('Отправляем…');
     var payload = {
       name: d.name, contact: d.contact, task: d.task, website: d.website,
-      t: Date.now() - openedAt, page: location.pathname, query: location.search.slice(0, 300)
+      t: Date.now() - openedAt, page: location.pathname, query: productQuery
     };
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);

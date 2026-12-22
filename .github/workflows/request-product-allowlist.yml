@@ -1,0 +1,17 @@
+name: Request product allowlist
+on:
+  pull_request:
+    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', '.github/workflows/request-product-allowlist.yml']
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', '.github/workflows/request-product-allowlist.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_request_products.py
