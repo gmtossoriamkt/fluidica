@@ -7,11 +7,11 @@ const analytics = fs.readFileSync(path.join(__dirname, '../analytics.js'), 'utf8
 const request = fs.readFileSync(path.join(__dirname, '../request-form.js'), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function scenario({choice='1', response={http:true,json:{ok:true}}, pending=false, fallback=false}={}){
+function scenario({choice='1', response={http:true,json:{ok:true}}, pending=false, fallback=false, pagePath='/'}={}){
   // Only mocks. Scripts are recorded, never loaded. Fetch never accesses network.
   let cookieChoice=choice,storageThrows=false, resolveRequest;
   const no=()=>{}, windowListeners={},docListeners={}, ymCalls=[],scripts=[],payloads=[], widgets=[];
-  const location=new URL('https://fluidica.invalid/?junk=synthetic-test-query#request');
+  const location=new URL('https://fluidica.invalid'+pagePath+'?junk=synthetic-test-query#request');
   const elements={name:{value:'Synthetic Name',focus:no},contact:{value:'tester@example.invalid',focus:no},
     task:{value:'Synthetic Task'},website:{value:''}};
   const consent={checked:true,addEventListener:no},submit={};
@@ -50,8 +50,9 @@ function scenario({choice='1', response={http:true,json:{ok:true}}, pending=fals
     choice:v=>{cookieChoice=v}, storageFailure:()=>{storageThrows=true},
     emitConsent:()=>{for(const fn of windowListeners['fluidica-consent']||[])fn({type:'fluidica-consent'})},
     emitForm:detail=>doc.dispatchEvent({type:'fluidica-goal',detail}),
-    clickGoal:()=>{
-      const link={getAttribute:n=>n==='href'?'mailto:info@example.invalid':'',hasAttribute:n=>n==='href',closest:()=>null};
+    clickGoal:({href='mailto:info@example.invalid',label='',scroll=null,article=false}={})=>{
+      const attrs={'href':href,'aria-label':label,'data-scroll':scroll};
+      const link={getAttribute:n=>attrs[n],hasAttribute:n=>attrs[n]!=null,closest:n=>n==='article'&&article?{}:null};
       doc.dispatchEvent({type:'click',target:{closest:()=>link}});
     },
     submitForm:()=>form.submit({preventDefault:no}),
@@ -107,4 +108,46 @@ test('mailto fallback remains a separate click goal and never a lead or POST',as
   assert.deepEqual(h.goals(),[[114166129,'reachGoal','click_email']]);assert.deepEqual(h.payloads,[]);
   const noConsent=scenario({fallback:true,choice:null});noConsent.submitForm();await tick();
   assert.deepEqual(noConsent.goals(),[]);assert.deepEqual(noConsent.payloads,[]);
+});
+
+
+test('all established navigation/click goals still work outside the form bridge and stop on revocation',()=>{
+  const h=scenario();
+  const paths=[
+    [{href:'tel:+70000000000'},'click_phone'],
+    [{href:'https://t.me/example'},'click_telegram'],
+    [{href:'tel:+70000000000',label:'MAX'},'click_max'],
+    [{href:'/?product=sample#request'},'click_write_us'],
+    [{href:'javascript:void(0)',scroll:'contact'},'click_write_us'],
+    [{href:null,scroll:'request'},'click_write_us'],
+    ...['/devices/', '/pumps/syringe/', '/pumps/peristaltic/', '/microscopes/', '/stations/', '/kits/', '/consumables/', '/chips/'].map(href=>[{href},'go_catalog']),
+    [{href:'javascript:void(0)',scroll:'catalog'},'go_catalog'],
+    [{href:'mailto:info@example.invalid'},'click_email']
+  ];
+  for(const [link] of paths)h.clickGoal(link);
+  const expected=paths.map(([,goal])=>[114166129,'reachGoal',goal]);
+  assert.deepEqual(h.goals(),expected);
+  assert.equal(h.payloads.length,0);
+  h.clickGoal({href:'https://unrelated.invalid/stations/'});
+  assert.deepEqual(h.goals(),expected);
+  h.choice(null);
+  for(const [link] of paths)h.clickGoal(link);
+  assert.deepEqual(h.goals(),expected);
+  h.choice('1');
+  h.clickGoal({href:'tel:+70000000000'});
+  assert.deepEqual(h.goals(),expected.concat([[114166129,'reachGoal','click_phone']]));
+});
+
+test('blog_go_catalog is preserved only for catalogue links inside articles, not ordinary navigation',()=>{
+  const h=scenario({pagePath:'/blog/mock/'});
+  h.clickGoal({href:'/stations/',article:true});
+  h.clickGoal({href:'/pumps/syringe/',article:true});
+  h.clickGoal({href:'/devices/',article:false});
+  h.clickGoal({href:'tel:+70000000000',article:true});
+  assert.deepEqual(h.goals(),[
+    [114166129,'reachGoal','blog_go_catalog'],[114166129,'reachGoal','blog_go_catalog'],
+    [114166129,'reachGoal','go_catalog'],[114166129,'reachGoal','click_phone']
+  ]);
+  h.choice(null);h.clickGoal({href:'/stations/',article:true});
+  assert.equal(h.goals().length,4);assert.equal(h.payloads.length,0);
 });
