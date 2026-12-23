@@ -137,7 +137,7 @@
       '<p>Спасибо! Мы свяжемся с вами по указанным контактам.</p></div>';
   }
 
-  // Intentionally disabled until a public sitekey is configured and backend validation is ready.
+  // Load only when the established public sitekey is configured and an endpoint exists.
   var captchaKey = ENDPOINT && (form.getAttribute('data-smartcaptcha-sitekey') || '').trim();
   var captchaLoad;
   var captchaContainer;
@@ -220,13 +220,30 @@
     return d;
   }
 
+  function reportFailure(code) {
+    sending = false; sync();
+    var messages = {
+      captcha_invalid: 'Проверка SmartCaptcha не принята. Данные остались в форме: пройдите новую проверку при повторной отправке или ',
+      captcha_required: 'Серверу требуется проверка SmartCaptcha. Данные остались в форме: повторите отправку для новой проверки или ',
+      captcha_unavailable: 'Проверка SmartCaptcha временно недоступна. Данные остались в форме: повторите отправку чуть позже или '
+    };
+    var message = Object.prototype.hasOwnProperty.call(messages, code) ? messages[code] :
+      'Не удалось подтвердить отправку. Данные остались в форме: попробуйте отправить ещё раз или ';
+    setStatus(message, 'error');
+    var email = document.createElement('a');
+    email.textContent = 'откройте письмо';
+    status.appendChild(email);
+    status.appendChild(document.createTextNode(' либо позвоните +7 985 316-91-04.'));
+    syncErrorEmail();
+  }
+
   function send(d, token) {
     setStatus('Отправляем…');
     var payload = {
       name: d.name, contact: d.contact, task: d.task, website: d.website,
       t: Date.now() - openedAt, page: location.pathname, query: productQuery
     };
-    if (token) payload.smartCaptchaToken = token;
+    if (token) payload['smart-token'] = token;
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
 
@@ -236,22 +253,18 @@
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       body: JSON.stringify(payload),
       signal: ctrl ? ctrl.signal : undefined
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok === true }; }); })
+    }).then(function (r) { return r.json().then(function (j) {
+      return { ok: r.ok && j && j.ok === true, error: j && typeof j.error === 'string' ? j.error : '' };
+    }); })
       .then(function (res) {
         clearTimeout(timer);
-        if (!res.ok) throw new Error('bad response');
+        if (!res.ok) { reportFailure(res.error); return; }
         goal('form_submit');
         showThanks();
       })
       .catch(function () {
         clearTimeout(timer);
-        sending = false; sync();
-        setStatus('Не удалось подтвердить отправку. Данные остались в форме: попробуйте отправить ещё раз или ', 'error');
-        var email = document.createElement('a');
-        email.textContent = 'откройте письмо';
-        status.appendChild(email);
-        status.appendChild(document.createTextNode(' либо позвоните +7 985 316-91-04.'));
-        syncErrorEmail();
+        reportFailure('');
       });
   }
 
