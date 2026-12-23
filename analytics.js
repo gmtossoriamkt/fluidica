@@ -11,8 +11,14 @@
     try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
   }
 
+  // Re-check the current cookie choice: an already-loaded counter may outlive
+  // consent revoked in another tab. No new tracking data is sent.
+  function canTrack(){
+    return loaded && (!REQUIRE_CONSENT || hasConsent()) && typeof window.ym === 'function';
+  }
+
   function load(){
-    if (loaded) return;
+    if (loaded || (REQUIRE_CONSENT && !hasConsent())) return;
     loaded = true;
     try {
       window.dataLayer = window.dataLayer || [];
@@ -66,7 +72,7 @@
 
   document.addEventListener('click', function(ev){
     try {
-      if (!loaded || typeof window.ym !== 'function') return;
+      if (!canTrack()) return;
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href], [data-scroll]') : null;
       if (!link) return;
       var goal = link.hasAttribute('href') ? goalFor(link) : null;
@@ -83,7 +89,12 @@
   // События формы: успешная отправка или переход в почтовый клиент.
   document.addEventListener('fluidica-goal', function(ev){
     try {
-      if (loaded && typeof window.ym === 'function' && ev.detail) window.ym(COUNTER_ID, 'reachGoal', ev.detail);
+      if (!canTrack()) return;
+      // The only form events are confirmed success and opening the mail fallback.
+      // Never forward arbitrary event detail or form fields to analytics.
+      if (ev.detail === 'form_submit' || ev.detail === 'click_email') {
+        window.ym(COUNTER_ID, 'reachGoal', ev.detail);
+      }
     } catch (e) {
       // цели не должны ломать форму
     }
@@ -92,6 +103,6 @@
   if (!REQUIRE_CONSENT || hasConsent()) {
     load();
   } else {
-    window.addEventListener(CONSENT_EVENT, load, { once: true });
+    window.addEventListener(CONSENT_EVENT, load);
   }
 })();
