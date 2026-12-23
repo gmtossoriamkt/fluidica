@@ -135,3 +135,18 @@ test('challenge timeout and consent withdrawal each prevent posting', async () =
   assert.equal(h.submit.disabled, true);
   assert.match(h.status.textContent, /согласие/);
 });
+
+test('the published draft entrypoint supplies a public key and fresh client asset', async () => {
+  const index = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const match = index.match(/<form\b[^>]*id="request-form"[^>]*data-smartcaptcha-sitekey="([^"]+)"[^>]*>/);
+  assert.match(match?.[1] || '', /^ysc1_[A-Za-z0-9]+$/);
+  assert.match(index, /src="\/request-form\.js\?v=3"/);
+  const h = setup({key: match[1]});
+  h.click();
+  await tick();
+  assert.equal(h.widgets[0].executed, true);
+  assert.equal(h.payloads.length, 0);
+  h.widgets[0].callback('mock-token-from-configured-form');
+  await tick();
+  assert.equal(h.payloads[0].smartCaptchaToken, 'mock-token-from-configured-form');
+});
