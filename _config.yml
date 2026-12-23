@@ -8,5 +8,6 @@ exclude:
   - content-plan.csv
   - factcheck/
   - scripts/
+  - docs/
   - data/
   - components/
