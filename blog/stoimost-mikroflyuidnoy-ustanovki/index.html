@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сколько стоит микрофлюидная установка для лаборатории — Fluidica</title>
+<meta name="description" content="Как составить смету микрофлюидной установки и посчитать стоимость одного измерения. Пример с расходниками, работой инженера и повторными запусками.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3B4E">
+<link rel="canonical" href="https://fluidica.ru/blog/stoimost-mikroflyuidnoy-ustanovki/">
+<meta property="og:title" content="Сколько стоит микрофлюидная установка для лаборатории — Fluidica">
+<meta property="og:description" content="Как составить смету микрофлюидной установки и посчитать стоимость одного измерения. Пример с расходниками, работой инженера и повторными запусками.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fluidica.ru/blog/stoimost-mikroflyuidnoy-ustanovki/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://fluidica.ru/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Fluidica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fluidica.ru/img/og-default.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+  :root{
+    --primary:#0B3B4E;
+    --primary-2:#10566E;
+    --accent:#17B9C4;
+    --accent-2:#F2A03D;
+    --ink:#16232B;
+    --muted:#56676F;
+    --line:#D8E2E6;
+    --surface:#F4F8F9;
+    --white:#FFFFFF;
+    --success:#2E9E6B;
+
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --container: 1160px;
+    --article: 760px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .article-wrap{max-width:var(--article);margin:0 auto;padding:0 28px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,59,78,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--container);margin:0 auto;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:22px;
+    color:var(--white);
+    display:flex;align-items:baseline;letter-spacing:-0.01em;
+  }
+  .logo .dot-i{position:relative;padding-right:1px;}
+  .logo .droplet{
+    position:absolute;top:-1px;left:6px;width:7px;height:9px;
+    background:var(--accent);
+    border-radius:70% 70% 70% 0% / 70% 70% 60% 60%;
+    transform:rotate(45deg);
+  }
+  nav{display:flex;gap:32px;align-items:center;}
+  nav a{
+    color:rgba(255,255,255,0.82);
+    font-size:14.5px;font-weight:500;
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--white);}
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .header-contact{
+    display:inline-flex;align-items:center;gap:7px;
+    color:rgba(255,255,255,0.82);font-size:14px;font-weight:600;
+    white-space:nowrap;transition:color .15s ease;
+  }
+  .header-contact:hover{color:var(--white);}
+  .header-phone svg{flex-shrink:0;color:var(--accent);}
+  @media (max-width:1100px){.header-mail{display:none;}}
+  @media (max-width:560px){
+    .header-actions{gap:14px;}
+    .header-phone span{display:none;}
+    .header-phone svg{width:20px;height:20px;}
+  }
+  .cta-small{
+    background:var(--accent);color:var(--primary);
+    font-size:14px;font-weight:700;
+    padding:9px 18px;border-radius:8px;
+    white-space:nowrap;
+  }
+
+  .hero{
+    position:relative;
+    background:linear-gradient(165deg, var(--primary) 0%, var(--primary-2) 62%, #0e4a5f 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding:88px 0 64px;
+  }
+  .hero-inner{
+    max-width:var(--article);margin:0 auto;padding:0 28px;
+    position:relative;z-index:2;
+  }
+  .breadcrumb{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    font-size:13.5px;color:rgba(255,255,255,0.55);margin:0 0 22px;
+  }
+  .breadcrumb a{color:rgba(255,255,255,0.75);transition:color .15s ease;}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span{color:rgba(255,255,255,0.35);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(30px, 4.2vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    margin:0 0 22px;
+  }
+  .hero-sub{
+    font-size:17px;line-height:1.6;
+    color:rgba(255,255,255,0.82);
+    margin:0 0 28px;
+    font-weight:400;
+  }
+  .article-meta{
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+    font-family:var(--font-mono);font-size:12.5px;
+    color:rgba(255,255,255,0.6);
+  }
+  .article-meta span{display:flex;align-items:center;gap:7px;}
+
+  .article-body{padding:72px 0 40px;}
+  .article-body p{
+    font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;
+  }
+  .article-body h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(22px,2.6vw,28px);letter-spacing:-0.01em;
+    color:var(--primary);margin:48px 0 18px;
+  }
+  .article-body h2:first-of-type{margin-top:0;}
+  .article-body h3{
+    font-family:var(--font-display);font-weight:700;
+    font-size:19px;color:var(--ink);margin:32px 0 12px;
+  }
+  .article-body ul, .article-body ol{
+    margin:0 0 22px;padding-left:22px;color:var(--ink);
+  }
+  .article-body li{font-size:16.5px;line-height:1.7;margin-bottom:10px;}
+  .article-body li strong{color:var(--primary);}
+  .article-body a.inline-link{color:var(--primary-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .article-body a.inline-link:hover{color:var(--accent);}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:22px 26px;margin:0 0 32px;
+  }
+  .callout p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.65;}
+  .callout p strong{color:var(--ink);}
+
+  .formula{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:20px 26px;margin:0 0 26px;text-align:center;
+  }
+  .formula p{margin:0;font-family:var(--font-mono);font-size:17px;color:var(--primary);}
+
+  .checklist{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:32px;margin:40px 0;
+  }
+  .checklist-title{
+    font-family:var(--font-display);font-weight:700;font-size:18px;
+    color:var(--primary);margin:0 0 18px;
+  }
+  .checklist ul, .checklist ol{margin:0;padding-left:0;list-style:none;}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:14px;
+  }
+  .checklist li:last-child{margin-bottom:0;}
+  .checklist li::before{
+    content:'';flex:0 0 auto;width:16px;height:16px;margin-top:2px;
+    border-radius:5px;border:1.5px solid var(--accent);
+  }
+  .checklist li > span{min-width:0;overflow-wrap:break-word;}
+
+  table.compare{
+    width:100%;border-collapse:collapse;margin:0 0 32px;
+    font-size:14.5px;
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;
+  }
+  table.compare th{
+    background:var(--surface);font-family:var(--font-mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:500;
+  }
+  table.compare td{color:var(--ink);line-height:1.55;}
+  table.compare td.checkbox-col{text-align:center;font-size:18px;color:var(--line);width:48px;}
+
+
+  .article-cta{
+    background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+    padding:40px 36px;text-align:center;margin:48px 0 0;
+  }
+  .article-cta .placeholder-title{
+    font-family:var(--font-display);font-weight:700;font-size:19px;
+    color:var(--ink);margin:0 0 10px;
+  }
+  .article-cta p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;max-width:440px;margin-left:auto;margin-right:auto;}
+
+  .btn-primary{
+    background:var(--accent);color:var(--primary);
+    font-weight:700;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(23,185,196,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--primary);
+    font-weight:600;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-ghost:hover{background:var(--surface);}
+
+  .related{padding:24px 0 88px;}
+  .related-title{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 20px;
+  }
+  .related-links{display:flex;flex-direction:column;gap:14px;}
+  .related-links a{
+    font-size:15.5px;font-weight:600;color:var(--primary);
+    padding:16px 20px;border:1px solid var(--line);border-radius:10px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .related-links a:hover{border-color:var(--accent);color:var(--primary-2);}
+
+  footer{background:var(--primary);color:rgba(255,255,255,0.7);padding:64px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.6);}
+  .footer-col-title{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(255,255,255,0.4);margin-bottom:16px;
+  }
+  .footer-col a{display:block;font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:12px;transition:color .15s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:28px;
+    font-size:13px;color:rgba(255,255,255,0.45);flex-wrap:wrap;gap:14px;
+  }
+  .footer-legal{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    margin-top:14px;
+    font-size:12px;color:rgba(255,255,255,0.4);
+  }
+  .footer-legal a{color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-legal a:hover{color:var(--accent);}
+
+  .footer-col .contact-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .footer-col .contact-row a{margin-bottom:0;}
+  .footer-col .contact-icons{display:flex;align-items:center;gap:8px;}
+  .footer-col .icon-link{display:inline-flex;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .icon-link:hover{color:var(--accent);}
+  .footer-col .icon-link svg{width:16px;height:16px;}
+  .footer-col .contact-row-link{display:inline-flex;align-items:center;gap:8px;}
+  .footer-col .contact-row-link svg{width:15px;height:15px;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .contact-row-link:hover svg{color:var(--accent);}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  @media (max-width:900px){
+    nav{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    table.compare{display:block;overflow-x:auto;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding-top:76px;}
+    .checklist{padding:24px;}
+  }
+.article-wrap,.hero-inner,.blog-card{overflow-wrap:anywhere} .article-body h2{line-height:1.22}   .seo-table-wrap{overflow-x:auto;max-width:100%;margin:1.15rem 0 1.5rem;}
+  .seo-table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+  .seo-table-wrap .compare{width:100%;min-width:530px;border-collapse:collapse;font-size:.94rem;}
+  .seo-table-wrap caption{text-align:left;font-weight:700;padding:.5rem 0;}
+  .seo-table-wrap th,.seo-table-wrap td{padding:.7rem;text-align:left;vertical-align:top;border:1px solid #c8d4dc;}
+  .seo-table-wrap thead th{background:#eef4f7;}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Сколько стоит микрофлюидная установка для лаборатории",
+      "description": "Как составить смету микрофлюидной установки и посчитать стоимость одного измерения. Пример с расходниками, работой инженера и повторными запусками.",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fluidica.ru/img/og-default.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fluidica.ru/blog/stoimost-mikroflyuidnoy-ustanovki/"
+      },
+      "image": "https://fluidica.ru/img/og-default.png",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://fluidica.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://fluidica.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Сколько стоит микрофлюидная установка для лаборатории",
+          "item": "https://fluidica.ru/blog/stoimost-mikroflyuidnoy-ustanovki/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Сколько стоит микрофлюидная установка в 2026 году?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Единой цены нет: опубликованные каталожные позиции отличаются по составу. Для бюджета проекта требуется смета выбранной станции, принадлежностей, подготовки и эксплуатации. Актуальные цены отдельных изделий смотрите в карточках."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему цена чипа за штуку меняется?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для индивидуальной конструкции часть расходов может приходиться на подготовку проекта. Запросите отдельно стоимость первой партии и повторного заказа при согласованной конструкции."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли начать с одного шприцевого насоса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, если под задачу подходит один канал подачи, а остальное оборудование имеется или входит в комплектацию. Независимые потоки потребуют отдельной проверки числа каналов и интерфейсов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как сравнить варианты при неизвестной загрузке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Рассчитайте минимальное и максимальное ожидаемое число серий, цену регулярной работы и число пригодных записей. Не переносите на весь год вывод, сделанный только для максимальной загрузки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что включить в цену готовой станции?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Запросите перечень узлов и принадлежностей, условия доставки, настройки и демонстрации; добавьте ожидаемый расход сменных элементов и обслуживание. Точный состав зависит от заказа."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<script defer src="/js/mobile-menu.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+    <nav>
+      <a href="/">Каталог</a>
+      <a href="/">Почему мы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="mailto:info@fluidica.ru" class="header-contact header-mail">info@fluidica.ru</a>
+      <a href="tel:+79853169104" class="header-contact header-phone" aria-label="Позвонить: +7 985 316-91-04"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 985 316-91-04</span></a>
+      <a href="/" class="cta-small">Каталог</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <article><section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span><span>Цены</span></nav>
+<span class="eyebrow">Цены</span><h1>Сколько стоит микрофлюидная установка для лаборатории</h1><p class="hero-sub">Как составить смету микрофлюидной установки и посчитать стоимость одного измерения. Пример с расходниками, работой инженера и повторными запусками.</p>
+<div class="article-meta"><span>23 декабря 2026</span><span>~8 мин чтения</span><span>Микрофлюидика</span></div></div></section>
+<section class="article-body"><div class="article-wrap"><p>Сколько стоит микрофлюидика для лаборатории? Цена зависит не только от насоса или станции. Одно исследование может требовать двух независимых потоков, специального чипа, наблюдения под микроскопом и повторной сборки тракта; для другого достаточно одного канала подачи и уже имеющейся оптики. Поэтому сначала определяют, какой результат нужно получать, а уже затем составляют бюджет. Ниже разберём закупку, регулярные расходы и стоимость одного пригодного измерения.</p>
+<h2>Цены микрофлюидных станций: ориентиры из каталога</h2>
+<p>В каталоге Fluidica на 23 декабря 2026 года указаны, например, <a class="inline-link" href="/product/stantsiya-mikrosinteza/">станция микросинтеза</a> за 60 800 ₽, <a class="inline-link" href="/product/stantsiya-kapelnoy-mikroflyuidiki/">станция капельной микрофлюидики</a> за 64 000 ₽ и <a class="inline-link" href="/product/polnyy-laboratornyy-kompleks/">полный лабораторный комплекс</a> за 88 000 ₽. Это опубликованные цены отдельных позиций, а не обещание стоимости конкретного проекта. Перед заказом смотрите актуальные карточки: комплектация, расходники, условия поставки и необходимость дополнительных узлов уточняются отдельно.</p>
+<p>Сравнивать эти цифры напрямую имеет смысл лишь после проверки состава. Если в лаборатории уже есть микроскоп и крепление чипа, покупка полного комплекса может дублировать оборудование. Если для одной задачи нужно несколько независимых линий, стоимость одного привода, напротив, будет неполным ориентиром. Запишите, какие элементы можно использовать повторно без переделок и какие нужно приобрести вместе.</p>
+<h2>Из чего складывается цена микрофлюидной установки</h2>
+<p>Разделите смету по функциям: создание потока, перемещение жидкости, наблюдение и запись результата. Это помогает увидеть не только дорогие позиции, но и мелкие принадлежности, без которых невозможно соединить систему. Важны и расходы на подготовку, причём их лучше вынести в отдельную строку.</p>
+<div class="seo-table-wrap" role="region" aria-label="Состав бюджета" tabindex="0"><table class="compare"><caption>Что включить в первоначальную смету</caption><thead><tr><th scope="col">Узел</th><th scope="col">Что проверить</th><th scope="col">Что уточнить в цене</th></tr></thead><tbody>
+<tr><td>Подача</td><td>Число независимо регулируемых каналов, требуемый расход и режим</td><td>Состав привода, контроллер, крепление ёмкостей и принадлежностей</td></tr>
+<tr><td>Чип и держатель</td><td>Геометрия порта, материал, доступ к наблюдаемой области</td><td>Количество чипов, адаптеры, держатель, условия индивидуального заказа</td></tr>
+<tr><td>Гидравлический тракт</td><td>Формат соединений и совместимость с рабочими жидкостями</td><td>Трубки, штуцеры и переходники, сменные ёмкости, необходимые запасные элементы</td></tr>
+<tr><td>Наблюдение</td><td>Объектив, освещение, рабочее расстояние и доступ к образцу</td><td>Камера, крепление, адаптер, средства сохранения изображений</td></tr>
+<tr><td>Подготовка</td><td>Кто собирает, проверяет и документирует рабочий стенд</td><td>Подключение, настройка, демонстрация и обучение, если нужны</td></tr>
+</tbody></table></div>
+<p>Если в техническом задании указана только покупка насоса, предложенная цена обычно описывает именно эту позицию, а не весь тракт. Запросите перечень компонентов с артикулами и количеством. Например, в каталоге производителя microfluidic ChipShop для отдельных чипов отдельно показаны соединители, заглушки и расходные трубки: одинаковое название «чип» не означает одинаковые порты. Используйте чертёж выбранной конструкции, а не предположение о совместимости по фотографии.</p>
+<h2>Как выбрать вариант комплектации без лишних расходов</h2>
+<p>Для предварительной оценки рассмотрите три маршрута. Первый: дооснащение имеющегося стенда. Сначала зафиксируйте модели и интерфейсы уже доступных насосов, микроскопа и компьютера. Покупка недостающих узлов оправдана, когда они позволяют решить новую задачу и их соединение проверено. Учтите стоимость адаптации и занятость общей оптики в рабочие часы.</p>
+<p>Второй: готовая базовая станция с согласованным составом. Здесь важно сравнить предложения по одинаковой задаче. Попросите разделить основной комплект и опции, указать, что подключено и проверено, а что устанавливает сама лаборатория. Для проекта с определённым циклом наблюдения уточните условия демонстрации результата.</p>
+<p>Третий: индивидуальная конфигурация для серийной работы. Дополнительные расходы могут быть связаны со способом управления несколькими линиями, синхронизацией наблюдения, расположением узлов и документированием. Покупка дополнительных функций имеет смысл только там, где они снимают конкретное ограничение. Не включайте запасные устройства автоматически, если достаточно резервных сменных частей и понятного порядка обслуживания.</p>
+<h2>Разовые расходы и текущая стоимость серии</h2>
+<p>При закупке различайте кассовые расходы и фактическое потребление. Например, если комплект из 20 сменных деталей стоит условные 10 000 ₽, первая покупка требует всей суммы, а одна использованная деталь относится к расходу серии по 500 ₽. Для старта запас нужен сразу, а для сравнения двух вариантов на год важно число действительно использованных деталей. Учитывайте ожидаемую сохранность оставшихся запасов, не списывая автоматически всю упаковку на первый запуск.</p>
+<p>В повторяющиеся расходы входят одноразовые или ограниченно используемые элементы, время сборки и разборки, проверка параметров, наблюдение и обработка записей. Если на очищение и повторную подачу требуется рабочее время, выделите его отдельно; способ подготовки определяется материалами и задачей. Включайте стоимость расходных материалов для пробных запусков, но не считайте все такие запуски готовым экспериментальным результатом.</p>
+<p>Отдельно предусмотрите периодическое обслуживание: смену изношенных деталей, проверку расхода, профилактику соединений и резерв времени на остановку. Никаких универсальных процентов от цены прибора нет: оценка зависит от интенсивности работы, типа оборудования и условий сервиса. Если срок службы элемента неизвестен, используйте два сценария и уточните его у поставщика. Тогда сравнение не будет зависеть от одного оптимистичного прогноза.</p>
+<h2>Пример расчёта: сколько стоит одно пригодное измерение</h2>
+<p>Рассмотрим условный пример, не являющийся ценой предложения Fluidica. Лаборатория планирует 100 серий в год. Приняты разовые затраты 180 000 ₽, на каждую серию предполагается 1 200 ₽: 600 ₽ на сменные элементы, 500 ₽ на работу и 100 ₽ на подготовку и проверку. Для простоты вся закупка относится на первый год, другие расходы считаются отсутствующими в рамках этого примера.</p>
+<div class="seo-table-wrap" role="region" aria-label="Сравнение результатов расчёта" tabindex="0"><table class="compare"><caption>Стоимость измерения при разных долях пригодных записей</caption><thead><tr><th scope="col">Показатель</th><th scope="col">Вариант 1</th><th scope="col">Вариант 2</th></tr></thead><tbody>
+<tr><td>Разовые затраты</td><td>180 000 ₽</td><td>180 000 ₽</td></tr><tr><td>100 серий × 1 200 ₽</td><td>120 000 ₽</td><td>120 000 ₽</td></tr><tr><td>Общие расходы</td><td>300 000 ₽</td><td>300 000 ₽</td></tr><tr><td>Пригодные записи</td><td>80</td><td>95</td></tr><tr><td>Цена одной записи</td><td>3 750 ₽</td><td>≈ 3 158 ₽</td></tr>
+</tbody></table></div>
+<p>Формула: (закупка + регулярные расходы + обслуживание за период) / количество пригодных записей за тот же период. Варианты имеют одинаковую сумму закупки и даже одинаковое число серий, но результат стоит по-разному. Пригодность следует определить заранее: например, нужна запись с заполненными метаданными серии и выполненными согласованными критериями проверки. Процент пригодных записей в таблице задан для иллюстрации, это не измеренные характеристики каких-либо станций.</p>
+<p>При анализе за несколько лет перенесите всю разовую закупку в расчёт выбранного горизонта, добавьте ожидаемые текущие расходы за этот же срок. Не учитывайте первоначальную закупку повторно в каждом году. Укажите, что остаётся вне сметы: например, существующие средства наблюдения или отдельная лабораторная инфраструктура. Это сделает результат воспроизводимым для коллег и закупочной комиссии.</p>
+<h2>Когда окупаются дополнительные функции</h2>
+<p>Представим, что независимое управление стоит на 50 000 ₽ дороже и уменьшает занятость оператора на 15 минут в каждой из 200 серий в год. Если условная стоимость часа работы для сметы равна 1 000 ₽, освобождается 50 часов в год, что соответствует 50 000 ₽. Такой расчёт показывает условный порог окупаемости за год, только если время действительно освобождается и может быть использовано для другой работы. При 100 сериях экономия времени составит 25 часов, то есть 25 000 ₽ в заданных условиях.</p>
+<p>Проверьте это сравнением одного реального рабочего цикла. Не переносите в смету время ожидания, во время которого сотрудник и так может заниматься другими задачами. Если новая конфигурация требует дополнительных расходников или обслуживания, вычтите эти затраты из расчётной экономии. Если главным ограничением является общая камера или доступ к образцам, автоматизация подачи сама по себе может не увеличить число завершённых серий.</p>
+<h2>Сколько стоит установка из компонентов открытого проекта</h2>
+<p>Описание открытого оборудования полезно для понимания состава. В научной публикации Booeshaghi и соавторов 2019 года о Poseidon приведён исторический ориентир менее 400 долларов на систему из трёх насосов и микроскопа. Это стоимость компонентов опубликованной конструкции в условиях работы её разработчиков, не современная цена готовой станции на российском рынке. Пересчитывать её в рубли по сегодняшнему курсу и принимать за цену заказа некорректно.</p>
+<p>Для самостоятельной сборки посчитайте актуальные предложения на детали, доставку, расходные материалы для изготовления, доступность инструмента и время инженера. Уточните, кто сможет проверить работу собранного стенда и устранять неисправности. Для готовой установки сравните фактический состав, условия настройки и обслуживания. Подробнее различия разобраны в материале <a class="inline-link" href="/blog/sobrat-ili-kupit-stend/">«Микрофлюидный стенд: собрать самому или купить готовый»</a>.</p>
+<h2>Чек-лист для запроса коммерческого предложения</h2>
+<ul><li><span>Задача лаборатории, требуемые диапазоны расхода и число независимых линий.</span></li>
+<li><span>Данные о жидкостях и материалах тракта, геометрия портов чипа или его чертёж.</span></li>
+<li><span>Существующие насосы, оптика, контроллеры и интерфейсы, которые нужно сохранить.</span></li>
+<li><span>Ожидаемое число серий в месяц и критерии пригодной записи.</span></li>
+<li><span>Требования к демонстрации, документации и подключению; желаемая комплектация.</span></li>
+<li><span>Отдельные строки на запас расходников, запасные части, сервис и возможный дополнительный канал.</span></li></ul>
+<p>По этому списку попросите предложить минимально достаточную и расширенную комплектации с одинаковой постановкой задачи. Сравните не только цену перед оплатой, но и содержимое поставки, список недостающих узлов, сроки и ответственность за проверку. Если коммерческое предложение содержит слова «комплект» или «универсальный», не считайте это доказательством совместимости.</p>
+<h2>Частые вопросы</h2><h3>Сколько стоит микрофлюидная установка в 2026 году?</h3><p>Единой цены нет: опубликованные каталожные позиции отличаются по составу. Для бюджета проекта требуется смета выбранной станции, принадлежностей, подготовки и эксплуатации. Актуальные цены отдельных изделий смотрите в карточках.</p><h3>Почему цена чипа за штуку меняется?</h3><p>Для индивидуальной конструкции часть расходов может приходиться на подготовку проекта. Запросите отдельно стоимость первой партии и повторного заказа при согласованной конструкции.</p><h3>Можно ли начать с одного шприцевого насоса?</h3><p>Да, если под задачу подходит один канал подачи, а остальное оборудование имеется или входит в комплектацию. Независимые потоки потребуют отдельной проверки числа каналов и интерфейсов.</p><h3>Как сравнить варианты при неизвестной загрузке?</h3><p>Рассчитайте минимальное и максимальное ожидаемое число серий, цену регулярной работы и число пригодных записей. Не переносите на весь год вывод, сделанный только для максимальной загрузки.</p><h3>Что включить в цену готовой станции?</h3><p>Запросите перечень узлов и принадлежностей, условия доставки, настройки и демонстрации; добавьте ожидаемый расход сменных элементов и обслуживание. Точный состав зависит от заказа.</p><h2>Главное</h2><p>Цена микрофлюидной установки складывается из оборудования, соединения узлов и затрат на работу всей системы. Сравнивайте предложения при одинаковой задаче, учитывайте имеющиеся приборы и рассчитывайте стоимость пригодного результата. Для подбора оборудования посмотрите <a class="inline-link" href="/pumps/syringe/">шприцевые насосы</a> и <a class="inline-link" href="/stations/">микрофлюидные станции</a>. Если уже есть схема, приложите перечень установленных узлов и параметры задачи к запросу цены.</p>
+<h2 id="sources">Источники</h2><ol><li><span><a class="inline-link" target="_blank" rel="noopener" href="https://www.nature.com/articles/s41598-019-48815-9">Booeshaghi и соавторы — устройство Poseidon</a></span></li><li><span><a class="inline-link" target="_blank" rel="noopener" href="https://www.microfluidic-chipshop.com/wp-content/uploads/2019/10/Lab-on-a-Chip-Catalogue-10-2019.pdf">Оборудование и чертежи портов microfluidic ChipShop</a></span></li></ol>
+<div class="article-cta" data-reveal><div class="placeholder-title">Обсудить оснащение лаборатории?</div><p>Укажите ожидаемое число серий, параметры задачи и оборудование, которое уже есть. Поможем подобрать состав установки и уточнить стоимость.</p><a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B5%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8#request" class="btn-primary">Запросить комплектацию</a></div></div></section>
+<section class="related"><div class="article-wrap"><div class="related-title">Читать дальше</div><div class="related-links">
+<a href="/blog/chto-takoe-mikroflyuidika/">Введение в микрофлюидику</a>
+<a href="/blog/shpricevye-nasosy-svoimi-rukami-ili-gotovyy-pribor/">Самостоятельная сборка насоса</a>
+<a href="/blog/kak-vybrat-shpricevye-nasosy-cheklist-parametrov/">Выбор шприцевого насоса</a>
+<a href="/blog/soprotivlenie-mikrokanalov/">Как работает микрофлюидная система и куда уходит давление</a>
+<a href="/blog/otkrytye-proekty-mikroflyuidiki/">Открытые проекты для микрофлюидики: насос и микроскоп</a>
+<a class="inline-link" href="/stations/">Микрофлюидные станции</a>
+<a href="/blog/">Все статьи блога</a></div></div></section></article>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+        <p>Открытые научные приборы, собранные и готовые к работе.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Каталог</div>
+        <a href="/#catalog">Насосы</a>
+        <a href="/#catalog">Микроскопы</a>
+        <a href="/#catalog">Станции</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Компания</div>
+        <a href="/#why">О нас</a>
+        <a href="/#why">Открытый код</a>
+        <a href="/blog/">Блог</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Контакты</div>
+        <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>
+        <a href="tel:+79853169104">+7 985 316-91-04</a>
+        <div class="contact-row">
+          <a href="tel:+79888777295">+7 988 877-72-95</a>
+          <span class="contact-icons">
+            <a href="tel:+79888777295" class="icon-link" aria-label="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="tel:+79888777295" class="icon-link" aria-label="MAX">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </span>
+        </div>
+        <a href="tel:+77021394489">+7 702 139-44-89</a>
+        <a href="https://t.me/tandelovtat" class="contact-row-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          @tandelovtat
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluidica. Совместимо с открытым проектом Poseidon.</span>
+    </div>
+    <div class="footer-legal">
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/oferta/">Публичная оферта</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/requisites/">Реквизиты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = el.getAttribute('data-scroll');
+      if(id === 'top'){
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
+      const target = document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/contact-copy.js" defer></script>
+
+</body>
+</html>
