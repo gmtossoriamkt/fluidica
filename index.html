@@ -423,7 +423,16 @@
   .picker-actions a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
   .picker-note{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0 0;}
   .picker-field :focus-visible,.picker-actions :focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
-  #picker,#request{scroll-margin-top:90px;}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px;gap:12px;}
+  .hero-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:48px;padding:14px;white-space:normal;overflow-wrap:anywhere;}
+  .hero-actions .hero-request{grid-column:1/-1;}
+  #catalog,#picker,#request{scroll-margin-top:90px;}
+  @media (max-width:560px){
+    .hero-inner{display:flex;flex-direction:column;}
+    .hero-actions{order:1;max-width:none;gap:10px;margin:0 0 18px;}
+    .hero-sub{order:2;margin-bottom:0;}
+    .hero-actions a{padding:12px 10px;font-size:14px;}
+  }
   @media (max-width:700px){
     .picker-panel{padding:20px;}
     .picker-fields{grid-template-columns:1fr;gap:14px;}
@@ -491,7 +500,8 @@
       <h1>Лабораторные насосы и <span class="accent-word">микроскопы</span></h1>
       <p class="hero-sub">Fluidica (Флюидика) — собранные и откалиброванные приборы на базе открытых проектов. В каталоге также есть микрофлюидные станции и расходные материалы. Поможем подобрать конфигурацию для лаборатории.</p>
       <div class="hero-actions">
-        <a href="javascript:void(0)" data-scroll="catalog" class="btn-primary">Смотреть каталог</a>
+        <a href="#request" class="btn-primary hero-request">Оставить заявку</a>
+        <a href="#catalog" data-scroll="catalog" class="btn-ghost">Смотреть каталог</a>
         <a href="#picker" class="btn-ghost">Подобрать оборудование</a>
       </div>
     </div>
