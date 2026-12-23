@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Пусконаладка, калибровка, обучение — Fluidica</title>
-<meta name="description" content="Услуги Fluidica: 10 товаров — пусконаладка, калибровка расхода, обучение, разработка конфигурации, сервисный контракт и модернизация насоса.">
+<title>Сервис лабораторных насосов и микрофлюидики — Fluidica</title>
+<meta name="description" content="Инженерные услуги Fluidica: калибровка расхода лабораторного насоса, пусконаладка, модернизация, обучение и сервисный контракт. Смотрите услуги и цены.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/services/">
-<meta property="og:title" content="Пусконаладка, калибровка, обучение — Fluidica">
-<meta property="og:description" content="Услуги Fluidica: 10 товаров — пусконаладка, калибровка расхода, обучение, разработка конфигурации, сервисный контракт и модернизация насоса.">
+<meta property="og:title" content="Сервис лабораторных насосов и микрофлюидики — Fluidica">
+<meta property="og:description" content="Инженерные услуги Fluidica: калибровка расхода лабораторного насоса, пусконаладка, модернизация, обучение и сервисный контракт. Смотрите услуги и цены.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/services/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,14 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #service-intake{scroll-margin-top:100px;background:var(--surface);}
+  .service-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .service-route{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0;}
+  .service-route h3{font-family:var(--font-display);color:var(--primary);font-size:18px;margin:0 0 8px;}
+  .service-route p{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 12px;overflow-wrap:anywhere;}
+  .service-route a{color:var(--primary-2);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+  .service-route a:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}
+  @media(max-width:700px){.service-routes{grid-template-columns:1fr;}.service-route{padding:18px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -288,9 +296,9 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Пусконаладка, калибровка, обучение",
+      "name": "Сервис и калибровка лабораторного оборудования",
       "url": "https://fluidica.ru/services/",
-      "description": "Услуги Fluidica: 10 товаров — пусконаладка, калибровка расхода, обучение, разработка конфигурации, сервисный контракт и модернизация насоса.",
+      "description": "Инженерные услуги Fluidica: калибровка расхода лабораторного насоса, пусконаладка, модернизация, обучение и сервисный контракт. Смотрите услуги и цены.",
       "inLanguage": "ru"
     },
     {
@@ -318,7 +326,7 @@
     },
     {
       "@type": "ItemList",
-      "name": "Пусконаладка, калибровка, обучение",
+      "name": "Сервис и калибровка лабораторного оборудования",
       "numberOfItems": 10,
       "itemListElement": [
         {
@@ -417,12 +425,30 @@
         <a href="javascript:void(0)" data-scroll="top">Услуги</a>
       </nav>
       <span class="eyebrow">Каталог</span>
-      <h1>Пусконаладка, калибровка, обучение</h1>
-      <p class="hero-sub">Пусконаладка, калибровка, обучение: конфигурации, цены, сроки, доставка по РФ.</p>
+      <h1>Сервис и калибровка лабораторного оборудования</h1>
+      <p class="hero-sub">Услуги для лабораторных насосов и микрофлюидных установок: пусконаладка, калибровка расхода, модернизация, обучение и сопровождение. Выберите работу по своей задаче.</p>
       <div class="hero-actions">
-        <a href="/#request" class="btn-primary">Оставить заявку</a>
-        <a href="/#catalog" class="btn-ghost">Весь каталог</a>
+        <a href="#service-intake" class="btn-primary">Выбрать услугу</a>
+        <a href="/#request" class="btn-ghost">Описать задачу</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="service-intake" aria-labelledby="service-intake-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор услуги</span>
+        <h2 id="service-intake-title">Что нужно сделать с вашей установкой?</h2>
+        <p class="section-desc">Выберите задачу до заказа. У каждого вида работ — отдельная карточка с действующей каталожной ценой. Возможность работ, конкретный состав и сроки уточняются после заявки.</p>
+      </div>
+      <div class="service-routes">
+        <div class="service-route"><h3>Проверить фактический расход</h3><p>Насос работает, но нужно сравнить подачу с заданием. Укажите модель, рабочий диапазон, жидкость и условия измерения.</p><a href="/product/kalibrovka-raskhoda/">Калибровка расхода →</a></div>
+        <div class="service-route"><h3>Доработать имеющийся насос</h3><p>Нужны другие функции, управление или конструкция. Укажите производителя, модель, текущий режим и желаемое изменение. Если насос неисправен, опишите симптом отдельно: возможность работ зависит от прибора.</p><a href="/product/modernizatsiya-nasosa-zakazchika/">Модернизация насоса заказчика →</a></div>
+        <div class="service-route"><h3>Запустить оборудование в лаборатории</h3><p>Нужно согласовать включение нового оборудования в существующую установку. Опишите место работы, имеющиеся модули, питание и подключения.</p><a href="/product/puskonaladka-na-meste/">Пусконаладка на месте →</a></div>
+        <div class="service-route"><h3>Сопровождать оборудование в течение года</h3><p>Нужна регулярная поддержка. Перечислите приборы, текущие условия эксплуатации и желаемый формат сервиса; перечень работ и условия договора уточняются индивидуально.</p><a href="/product/godovoy-servisnyy-kontrakt/">Годовой сервисный контракт →</a></div>
+        <div class="service-route"><h3>Подобрать конфигурацию нового стенда</h3><p>Нужно совместить насосы, чип, измерительные и оптические узлы. Опишите задачу и уже имеющиеся приборы.</p><a href="/product/razrabotka-kastomnoy-konfiguratsii/">Разработка кастомной конфигурации →</a></div>
+      </div>
+      <p class="grid-note">Работы с конкретным прибором другого производителя оцениваются по модели; ремонт любых насосов, поверка или обслуживание медицинских инфузионных приборов здесь не заявлены. <a href="/#request">Описать задачу инженеру</a>, если пока не ясно, какая услуга подходит.</p>
     </div>
   </section>
 
@@ -430,8 +456,8 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="section-label">Товары категории</span>
-        <h2>Услуги</h2>
-        <p class="section-desc">10 товаров категории — цена и краткое описание на карточке.</p>
+        <h2>Все услуги и цены</h2>
+        <p class="section-desc">10 услуг — пусконаладка, калибровка расхода, обучение, модернизация и сопровождение. Условия конкретного заказа уточняйте в карточке и заявке.</p>
       </div>
       <div class="product-grid" data-reveal>
         <a href="/product/puskonaladka-na-meste/" class="product-card">
@@ -482,7 +508,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите модель оборудования, задачу и желаемый результат. Уточним подходящую услугу, состав работ и сроки.</p>
       <div class="final-actions">
         <a href="/#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
