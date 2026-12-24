@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Капельная микрофлюидика single-cell: анализ данных — Fluidica</title>
-<meta name="description" content="Как оценивать данные капельной микрофлюидики: видео, штрихкоды, пустые капли и пригодные профили. Пример расчёта и чек-лист для лаборатории.">
+<title>Анализ одиночных клеток в каплях: как читать данные — Fluidica</title>
+<meta name="description" content="Анализ одиночных клеток (single-cell): как читать видео капель, штрихкоды и итоговые профили, учитывать пустые и двойные события. Пример расчёта.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/blog/kapli-single-cell-kak-chitat-dannye/">
-<meta property="og:title" content="Капельная микрофлюидика single-cell: анализ данных — Fluidica">
-<meta property="og:description" content="Как оценивать данные капельной микрофлюидики: видео, штрихкоды, пустые капли и пригодные профили. Пример расчёта и чек-лист для лаборатории.">
+<meta property="og:title" content="Анализ одиночных клеток в каплях: как читать данные — Fluidica">
+<meta property="og:description" content="Анализ одиночных клеток (single-cell): как читать видео капель, штрихкоды и итоговые профили, учитывать пустые и двойные события. Пример расчёта.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fluidica.ru/blog/kapli-single-cell-kak-chitat-dannye/">
 <meta property="og:locale" content="ru_RU">
@@ -327,6 +327,15 @@
   .seo-table-wrap caption{text-align:left;font-weight:700;padding:.5rem 0;}
   .seo-table-wrap th,.seo-table-wrap td{padding:.7rem;text-align:left;vertical-align:top;border:1px solid #c8d4dc;}
   .seo-table-wrap thead th{background:#eef4f7;}
+
+  .data-map{margin:1.7rem 0 1.8rem;padding:clamp(14px,3vw,22px);border:1px solid var(--line);border-radius:18px;background:var(--surface);}
+  .data-map figcaption{font-family:var(--font-display);font-weight:800;font-size:1.1rem;line-height:1.35;color:var(--primary);margin-bottom:.85rem;}
+  .data-map .data-map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;}
+  .data-map .data-map-grid li{min-width:0;margin:0;padding:15px;background:var(--white);border:1px solid var(--line);border-radius:12px;line-height:1.5;color:var(--ink);font-size:.93rem;}
+  .data-map-label{display:block;font-weight:700;color:var(--primary);margin-bottom:6px;}
+  .data-map-value{display:block;font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:var(--primary-2);margin:0 0 7px;overflow-wrap:anywhere;}
+  .data-map .data-map-note{margin:13px 0 0;padding:11px 13px;border-left:4px solid var(--accent);background:var(--white);font-size:.91rem;line-height:1.5;}
+  @media(max-width:560px){.data-map .data-map-grid{grid-template-columns:1fr;}}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -334,7 +343,7 @@
     {
       "@type": "Article",
       "headline": "Капельная микрофлюидика в single-cell: как читать данные",
-      "description": "Как оценивать данные капельной микрофлюидики: видео, штрихкоды, пустые капли и пригодные профили. Пример расчёта и чек-лист для лаборатории.",
+      "description": "Анализ одиночных клеток (single-cell): как читать видео капель, штрихкоды и итоговые профили, учитывать пустые и двойные события. Пример расчёта.",
       "datePublished": "2026-12-24",
       "dateModified": "2026-12-24",
       "author": {
@@ -451,13 +460,24 @@
 
 <main id="top">
 
-  <article><section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span><span>Обзор</span></nav><span class="eyebrow">Обзор</span><h1>Капельная микрофлюидика в single-cell: как читать данные</h1><p class="hero-sub">Как оценивать данные капельной микрофлюидики: видео, штрихкоды, пустые капли и пригодные профили. Пример расчёта и чек-лист для лаборатории.</p><div class="article-meta"><span>24 декабря 2026</span><span>~11 мин чтения</span><span>Микрофлюидика</span></div></div></section><section class="article-body"><div class="article-wrap"><p>В отчёте о капельной микрофлюидике для single-cell анализа рядом нередко оказываются три разных числа: количество капель на видео, число зарегистрированных молекулярных меток и число записей в итоговой матрице. Делить последнее на первое без пояснений нельзя. Камера могла видеть только короткий фрагмент серии, а итоговая таблица могла пройти несколько этапов отбора. Прежде чем сравнивать установки или результаты лабораторий, нужно разобраться, что именно было посчитано.</p>
+  <article><section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span><span>Обзор</span></nav><span class="eyebrow">Обзор</span><h1>Капельная микрофлюидика в single-cell: как читать данные</h1><p class="hero-sub">Анализ одиночных клеток (single-cell): как читать видео капель, штрихкоды и итоговые профили, учитывать пустые и двойные события. Пример расчёта.</p><div class="article-meta"><span>24 декабря 2026</span><span>~11 мин чтения</span><span>Микрофлюидика</span></div></div></section><section class="article-body"><div class="article-wrap"><p>В отчёте о капельной микрофлюидике для анализа одиночных клеток (single-cell) рядом нередко оказываются три разных числа: количество капель на видео, число зарегистрированных молекулярных меток и число записей в итоговой матрице. Делить последнее на первое без пояснений нельзя. Камера могла видеть только короткий фрагмент серии, а итоговая таблица могла пройти несколько этапов отбора. Прежде чем сравнивать установки или результаты лабораторий, нужно разобраться, что именно было посчитано.</p>
 <p><strong>Как читать материал.</strong> Ниже разбирается интерпретация уже полученных данных и отчётов. Основа — научные работы по формированию капель, Drop-seq и распознаванию пустых капель в данных секвенирования. Примеры чисел условные, это не результаты испытаний Fluidica и не нормативы качества. Речь о научном лабораторном оборудовании, а не о диагностике или медицинском применении.</p>
 <h2>Что такое капельная микрофлюидика в single-cell анализе</h2>
 <p>Капельная микрофлюидика разделяет жидкость на отдельные микроскопические объёмы. В научных работах с анализом отдельных клеток эти объёмы служат средствами пространственного разделения. Например, в статье Macosko и соавторов о Drop-seq описана связь РНК отдельных клеток с молекулярными штрихкодами, позволяющая различать профили после совместного секвенирования. Это принцип конкретного научного подхода, а не утверждение о возможностях любого прибора для формирования капель.</p>
 <p>У микрофлюидной установки есть физический уровень наблюдения: изображение капель и движение объектов в канале. У исследовательского анализа — информационный уровень: метки, считывания, матрица признаков и результаты фильтрации. Каждый уровень имеет собственные правила подсчёта. Ровная последовательность капель на кадре подтверждает только то, что можно измерить на этом кадре, но не доказывает, что каждая капля содержит одну клетку или что полученный молекулярный профиль пригоден для дальнейшего анализа.</p>
 <p>Если задача лаборатории связана с выбором отдельных компонентов, уже опубликованные материалы о <a class="inline-link" href="/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/">шприцевых насосах для капельной микрофлюидики</a> и <a class="inline-link" href="/blog/peristalticheskie-nasosy-single-cell-kapelnaya-mikroflyuidika/">границах применения перистальтических насосов</a> объясняют именно физическую часть стенда. Здесь нас интересует другой вопрос: какие выводы допускает отчёт, а какие он не подтверждает.</p>
 <h2>Четыре уровня данных: что можно сравнивать</h2>
+<figure class="data-map" aria-labelledby="data-map-caption">
+<figcaption id="data-map-caption">Карта данных: четыре области контроля, а не цепочка «одна капля = одна клетка»</figcaption>
+<ul class="data-map-grid" role="list">
+<li><span class="data-map-label">Видео · физические события</span><span class="data-map-value">240 капель</span>Уникальные видимые события только в записанном фрагменте; не число клеток всей серии.</li>
+<li><span class="data-map-label">Молекулярные метки</span><span class="data-map-value">Штрихкод ≠ клетка</span>Метки связывают считывания с профилями; одна метка не доказывает наличие ровно одной клетки.</li>
+<li><span class="data-map-label">Пустые и двойные события</span><span class="data-map-value">Отдельная проверка</span>Пустая капля может иметь фоновый сигнал; двойное событие требует уточнения метода выявления. Число таких событий в примере не задано.</li>
+<li><span class="data-map-label">Итоговая матрица</span><span class="data-map-value">800 из 1000 = 80%</span>Доля профилей, сохранённых после отбора по всему набору, а не выход клеток исходной пробы.</li>
+</ul>
+<p class="data-map-note"><strong>Условные числа из примера ниже.</strong> Видео и матрица охватывают разные объёмы наблюдения. Связь между ними не установлена, поэтому делить 800 на 240 для оценки выхода клеток нельзя.</p>
+</figure>
+
 <div class="seo-table-wrap" role="region" aria-label="Уровни данных single-cell" tabindex="0"><table class="compare"><caption>Единицы учёта в отчёте</caption><thead><tr><th scope="col">Уровень</th><th scope="col">Что посчитано</th><th scope="col">Что нельзя автоматически заключать</th></tr></thead><tbody>
 <tr><th scope="row">Изображение</th><td>Уникальные видимые события в пределах записи</td><td>Количество клеток во всей серии</td></tr>
 <tr><th scope="row">Метки</th><td>Различимые штрихкоды, зарегистрированные системой анализа</td><td>Одна метка соответствует одной клетке</td></tr>
