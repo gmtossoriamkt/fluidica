@@ -1,10 +1,10 @@
 name: Request product allowlist
 on:
   pull_request:
-    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', '.github/workflows/request-product-allowlist.yml']
+    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', 'scripts/check_blog.py', '.github/workflows/request-product-allowlist.yml']
   push:
     branches: [main]
-    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', '.github/workflows/request-product-allowlist.yml']
+    paths: ['**/*.html', 'request-form.js', 'scripts/check_request_products.py', 'scripts/check_blog.py', '.github/workflows/request-product-allowlist.yml']
 permissions:
   contents: read
 jobs:
@@ -15,3 +15,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_request_products.py
+      - name: Проверка внутренних ссылок и SEO блога
+        run: python3 scripts/check_blog.py
