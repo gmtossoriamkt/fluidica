@@ -61,7 +61,7 @@
       .mobile-lead-bar { gap: 8px; padding-right: 12px; padding-left: 12px; }
       .mobile-lead-bar a { font-size: 13px; }
     }
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       header .header-inner { position: relative; justify-content: flex-start; }
       header .header-actions { margin-left: auto; }
       header .header-actions + .mobile-menu-toggle { margin-left: 10px; }
@@ -138,6 +138,14 @@
   `;
   document.head.appendChild(style);
 
+  // The generated inner-page header links used to stop at the homepage hero.
+  // Keep real same-origin destinations and leave unrelated links untouched.
+  document.querySelectorAll('header .header-inner > nav a[href="/"], header .header-actions > a.cta-small[href="/"]').forEach((link) => {
+    const label = link.textContent.trim();
+    if (label === 'Каталог') link.setAttribute('href', '/#catalog');
+    if (label === 'Почему мы') link.setAttribute('href', '/#why');
+  });
+
   document.querySelectorAll('header .header-inner > nav').forEach((nav, index) => {
     const toggle = document.createElement('button');
     const navId = nav.id || `site-mobile-nav-${index + 1}`;
@@ -170,7 +178,7 @@
       if (event.target.closest('a')) closeMenu();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         closeMenu();
         toggle.focus();
       }
@@ -179,7 +187,7 @@
       if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 880) closeMenu();
+      if (window.innerWidth > 900) closeMenu();
     });
   });
 

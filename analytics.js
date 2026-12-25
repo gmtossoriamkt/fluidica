@@ -58,6 +58,8 @@
       var target = new URL(href, window.location.href);
       if (target.origin === window.location.origin &&
           /^\/(?:microscopes|stations|kits|consumables|chips)\/?$/.test(target.pathname)) return 'go_catalog';
+      if (target.origin === window.location.origin &&
+          target.pathname === '/' && !target.search && target.hash === '#catalog') return 'go_catalog';
     } catch (e) { /* Некорректная ссылка не мешает проверке data-scroll. */ }
     return null;
   }
