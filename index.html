@@ -48,6 +48,7 @@
 
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
   body{
     margin:0;
     font-family:var(--font-body);
@@ -426,7 +427,7 @@
   .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px;gap:12px;}
   .hero-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:48px;padding:14px;white-space:normal;overflow-wrap:anywhere;}
   .hero-actions .hero-request{grid-column:1/-1;}
-  #catalog,#picker,#request{scroll-margin-top:90px;}
+  #why,#catalog,#picker,#request{scroll-margin-top:90px;}
   @media (max-width:560px){
     .hero-inner{display:flex;flex-direction:column;}
     .hero-actions{order:1;max-width:none;gap:10px;margin:0 0 18px;}
@@ -478,15 +479,15 @@
   <div class="header-inner">
     <a href="javascript:void(0)" data-scroll="top" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
     <nav>
-      <a href="javascript:void(0)" data-scroll="catalog">Каталог</a>
-      <a href="javascript:void(0)" data-scroll="why">Почему мы</a>
+      <a href="#catalog" data-scroll="catalog">Каталог</a>
+      <a href="#why" data-scroll="why">Почему мы</a>
       <a href="/blog/">Блог</a>
       <a href="/contacts/">Контакты</a>
     </nav>
     <div class="header-actions">
       <a href="mailto:info@fluidica.ru" class="header-contact header-mail">info@fluidica.ru</a>
       <a href="tel:+79853169104" class="header-contact header-phone" aria-label="Позвонить: +7 985 316-91-04"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 985 316-91-04</span></a>
-      <a href="javascript:void(0)" data-scroll="catalog" class="cta-small">Каталог</a>
+      <a href="#catalog" data-scroll="catalog" class="cta-small">Каталог</a>
     </div>
   </div>
 </header>
@@ -764,14 +765,16 @@
 
   document.querySelectorAll('[data-scroll]').forEach(el=>{
     el.addEventListener('click', (e)=>{
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const id = el.getAttribute('data-scroll');
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
       if(id === 'top'){
-        window.scrollTo({top:0, behavior:'smooth'});
+        window.scrollTo({top:0, behavior});
         return;
       }
       const target = document.getElementById(id);
-      if(target) target.scrollIntoView({behavior:'smooth'});
+      if(target) target.scrollIntoView({behavior});
     });
   });
 </script>

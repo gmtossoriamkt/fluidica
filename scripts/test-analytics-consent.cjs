@@ -122,6 +122,8 @@ test('all established navigation/click goals still work outside the form bridge 
     [{href:null,scroll:'request'},'click_write_us'],
     ...['/devices/', '/pumps/syringe/', '/pumps/peristaltic/', '/microscopes/', '/stations/', '/kits/', '/consumables/', '/chips/'].map(href=>[{href},'go_catalog']),
     [{href:'javascript:void(0)',scroll:'catalog'},'go_catalog'],
+    [{href:'/#catalog'},'go_catalog'],
+    [{href:'#catalog',scroll:'catalog'},'go_catalog'],
     [{href:'mailto:info@example.invalid'},'click_email']
   ];
   for(const [link] of paths)h.clickGoal(link);
@@ -129,6 +131,8 @@ test('all established navigation/click goals still work outside the form bridge 
   assert.deepEqual(h.goals(),expected);
   assert.equal(h.payloads.length,0);
   h.clickGoal({href:'https://unrelated.invalid/stations/'});
+  h.clickGoal({href:'https://unrelated.invalid/#catalog'});
+  h.clickGoal({href:'/?junk=synthetic#catalog'});
   assert.deepEqual(h.goals(),expected);
   h.choice(null);
   for(const [link] of paths)h.clickGoal(link);
