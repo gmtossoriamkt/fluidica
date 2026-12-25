@@ -1,10 +1,10 @@
 name: Request product allowlist
 on:
   pull_request:
-    paths: ['**/*.html', 'request-form.js', 'analytics.js', 'js/mobile-menu.js', 'scripts/test-analytics-consent.cjs', 'scripts/test-request-captcha.cjs', 'scripts/check_request_products.py', 'scripts/check_blog.py', 'scripts/build_products.py', 'data/products.json', '.github/workflows/request-product-allowlist.yml']
+    paths: ['**/*.html', 'request-form.js', 'analytics.js', 'js/mobile-menu.js', 'scripts/test-analytics-consent.cjs', 'scripts/test-request-captcha.cjs', 'scripts/check_request_products.py', 'scripts/check_blog.py', 'scripts/build_products.py', 'scripts/build_catalog.py', 'scripts/build_seo.py', 'data/products.json', 'data/catalog_sections.json', 'data/seo.json', '.github/workflows/request-product-allowlist.yml']
   push:
     branches: [main]
-    paths: ['**/*.html', 'request-form.js', 'analytics.js', 'js/mobile-menu.js', 'scripts/test-analytics-consent.cjs', 'scripts/test-request-captcha.cjs', 'scripts/check_request_products.py', 'scripts/check_blog.py', 'scripts/build_products.py', 'data/products.json', '.github/workflows/request-product-allowlist.yml']
+    paths: ['**/*.html', 'request-form.js', 'analytics.js', 'js/mobile-menu.js', 'scripts/test-analytics-consent.cjs', 'scripts/test-request-captcha.cjs', 'scripts/check_request_products.py', 'scripts/check_blog.py', 'scripts/build_products.py', 'scripts/build_catalog.py', 'scripts/build_seo.py', 'data/products.json', 'data/catalog_sections.json', 'data/seo.json', '.github/workflows/request-product-allowlist.yml']
 permissions:
   contents: read
 jobs:
@@ -21,5 +21,9 @@ jobs:
       - run: python3 scripts/check_request_products.py
       - name: Проверка метаданных карточек товаров
         run: python3 scripts/build_products.py --check
+      - name: Проверка генераторов каталога и SEO
+        run: |
+          python3 scripts/build_catalog.py --check
+          python3 scripts/build_seo.py --check
       - name: Проверка внутренних ссылок и SEO блога
         run: python3 scripts/check_blog.py
