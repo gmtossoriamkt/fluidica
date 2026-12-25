@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ошибки микрофлюидики: нестабильный поток — Fluidica</title>
+<meta name="description" content="Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3B4E">
+<link rel="canonical" href="https://fluidica.ru/blog/oshibki-mikroflyuidnogo-stenda/">
+<meta property="og:title" content="Ошибки микрофлюидики: нестабильный поток — Fluidica">
+<meta property="og:description" content="Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fluidica.ru/blog/oshibki-mikroflyuidnogo-stenda/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://fluidica.ru/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Fluidica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fluidica.ru/img/og-default.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+  :root{
+    --primary:#0B3B4E;
+    --primary-2:#10566E;
+    --accent:#17B9C4;
+    --accent-2:#F2A03D;
+    --ink:#16232B;
+    --muted:#56676F;
+    --line:#D8E2E6;
+    --surface:#F4F8F9;
+    --white:#FFFFFF;
+    --success:#2E9E6B;
+
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --container: 1160px;
+    --article: 760px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .article-wrap{max-width:var(--article);margin:0 auto;padding:0 28px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,59,78,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--container);margin:0 auto;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:22px;
+    color:var(--white);
+    display:flex;align-items:baseline;letter-spacing:-0.01em;
+  }
+  .logo .dot-i{position:relative;padding-right:1px;}
+  .logo .droplet{
+    position:absolute;top:-1px;left:6px;width:7px;height:9px;
+    background:var(--accent);
+    border-radius:70% 70% 70% 0% / 70% 70% 60% 60%;
+    transform:rotate(45deg);
+  }
+  nav{display:flex;gap:32px;align-items:center;}
+  nav a{
+    color:rgba(255,255,255,0.82);
+    font-size:14.5px;font-weight:500;
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--white);}
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .header-contact{
+    display:inline-flex;align-items:center;gap:7px;
+    color:rgba(255,255,255,0.82);font-size:14px;font-weight:600;
+    white-space:nowrap;transition:color .15s ease;
+  }
+  .header-contact:hover{color:var(--white);}
+  .header-phone svg{flex-shrink:0;color:var(--accent);}
+  @media (max-width:1100px){.header-mail{display:none;}}
+  @media (max-width:560px){
+    .header-actions{gap:14px;}
+    .header-phone span{display:none;}
+    .header-phone svg{width:20px;height:20px;}
+  }
+  .cta-small{
+    background:var(--accent);color:var(--primary);
+    font-size:14px;font-weight:700;
+    padding:9px 18px;border-radius:8px;
+    white-space:nowrap;
+  }
+
+  .hero{
+    position:relative;
+    background:linear-gradient(165deg, var(--primary) 0%, var(--primary-2) 62%, #0e4a5f 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding:88px 0 64px;
+  }
+  .hero-inner{
+    max-width:var(--article);margin:0 auto;padding:0 28px;
+    position:relative;z-index:2;
+  }
+  .breadcrumb{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    font-size:13.5px;color:rgba(255,255,255,0.55);margin:0 0 22px;
+  }
+  .breadcrumb a{color:rgba(255,255,255,0.75);transition:color .15s ease;}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span{color:rgba(255,255,255,0.35);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(30px, 4.2vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    margin:0 0 22px;
+  }
+  .hero-sub{
+    font-size:17px;line-height:1.6;
+    color:rgba(255,255,255,0.82);
+    margin:0 0 28px;
+    font-weight:400;
+  }
+  .article-meta{
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+    font-family:var(--font-mono);font-size:12.5px;
+    color:rgba(255,255,255,0.6);
+  }
+  .article-meta span{display:flex;align-items:center;gap:7px;}
+
+  .article-body{padding:72px 0 40px;}
+  .article-body p{
+    font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;
+  }
+  .article-body h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(22px,2.6vw,28px);letter-spacing:-0.01em;
+    color:var(--primary);margin:48px 0 18px;
+  }
+  .article-body h2:first-of-type{margin-top:0;}
+  .article-body h3{
+    font-family:var(--font-display);font-weight:700;
+    font-size:19px;color:var(--ink);margin:32px 0 12px;
+  }
+  .article-body ul, .article-body ol{
+    margin:0 0 22px;padding-left:22px;color:var(--ink);
+  }
+  .article-body li{font-size:16.5px;line-height:1.7;margin-bottom:10px;}
+  .article-body li strong{color:var(--primary);}
+  .article-body a.inline-link{color:var(--primary-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .article-body a.inline-link:hover{color:var(--accent);}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:22px 26px;margin:0 0 32px;
+  }
+  .callout p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.65;}
+  .callout p strong{color:var(--ink);}
+
+  .formula{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:20px 26px;margin:0 0 26px;text-align:center;
+  }
+  .formula p{margin:0;font-family:var(--font-mono);font-size:17px;color:var(--primary);}
+
+  .checklist{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:32px;margin:40px 0;
+  }
+  .checklist-title{
+    font-family:var(--font-display);font-weight:700;font-size:18px;
+    color:var(--primary);margin:0 0 18px;
+  }
+  .checklist ul, .checklist ol{margin:0;padding-left:0;list-style:none;}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:14px;
+  }
+  .checklist li:last-child{margin-bottom:0;}
+  .checklist li::before{
+    content:'';flex:0 0 auto;width:16px;height:16px;margin-top:2px;
+    border-radius:5px;border:1.5px solid var(--accent);
+  }
+  .checklist li > span{min-width:0;overflow-wrap:break-word;}
+
+  table.compare{
+    width:100%;border-collapse:collapse;margin:0 0 32px;
+    font-size:14.5px;
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;
+  }
+  table.compare th{
+    background:var(--surface);font-family:var(--font-mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:500;
+  }
+  table.compare td{color:var(--ink);line-height:1.55;}
+  table.compare td.checkbox-col{text-align:center;font-size:18px;color:var(--line);width:48px;}
+
+
+  .article-cta{
+    background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+    padding:40px 36px;text-align:center;margin:48px 0 0;
+  }
+  .article-cta .placeholder-title{
+    font-family:var(--font-display);font-weight:700;font-size:19px;
+    color:var(--ink);margin:0 0 10px;
+  }
+  .article-cta p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;max-width:440px;margin-left:auto;margin-right:auto;}
+
+  .btn-primary{
+    background:var(--accent);color:var(--primary);
+    font-weight:700;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(23,185,196,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--primary);
+    font-weight:600;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-ghost:hover{background:var(--surface);}
+
+  .related{padding:24px 0 88px;}
+  .related-title{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 20px;
+  }
+  .related-links{display:flex;flex-direction:column;gap:14px;}
+  .related-links a{
+    font-size:15.5px;font-weight:600;color:var(--primary);
+    padding:16px 20px;border:1px solid var(--line);border-radius:10px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .related-links a:hover{border-color:var(--accent);color:var(--primary-2);}
+
+  footer{background:var(--primary);color:rgba(255,255,255,0.7);padding:64px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.6);}
+  .footer-col-title{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(255,255,255,0.4);margin-bottom:16px;
+  }
+  .footer-col a{display:block;font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:12px;transition:color .15s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:28px;
+    font-size:13px;color:rgba(255,255,255,0.45);flex-wrap:wrap;gap:14px;
+  }
+  .footer-legal{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    margin-top:14px;
+    font-size:12px;color:rgba(255,255,255,0.4);
+  }
+  .footer-legal a{color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-legal a:hover{color:var(--accent);}
+
+  .footer-col .contact-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .footer-col .contact-row a{margin-bottom:0;}
+  .footer-col .contact-icons{display:flex;align-items:center;gap:8px;}
+  .footer-col .icon-link{display:inline-flex;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .icon-link:hover{color:var(--accent);}
+  .footer-col .icon-link svg{width:16px;height:16px;}
+  .footer-col .contact-row-link{display:inline-flex;align-items:center;gap:8px;}
+  .footer-col .contact-row-link svg{width:15px;height:15px;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .contact-row-link:hover svg{color:var(--accent);}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  @media (max-width:900px){
+    nav{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    table.compare{display:block;overflow-x:auto;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding-top:76px;}
+    .checklist{padding:24px;}
+  }
+.article-wrap,.hero-inner,.blog-card{overflow-wrap:anywhere} .article-body h2{line-height:1.22}   .seo-table-wrap{overflow-x:auto;max-width:100%;margin:1.15rem 0 1.5rem;}
+  .seo-table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+  .seo-table-wrap .compare{width:100%;min-width:530px;border-collapse:collapse;font-size:.94rem;}
+  .seo-table-wrap caption{text-align:left;font-weight:700;padding:.5rem 0;}
+  .seo-table-wrap th,.seo-table-wrap td{padding:.7rem;text-align:left;vertical-align:top;border:1px solid #c8d4dc;}
+  .seo-table-wrap thead th{background:#eef4f7;}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Ошибки микрофлюидики: как найти причину нестабильного потока",
+      "description": "Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fluidica.ru/img/og-default.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fluidica.ru/blog/oshibki-mikroflyuidnogo-stenda/"
+      },
+      "image": "https://fluidica.ru/img/og-default.png",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://fluidica.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://fluidica.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ошибки микрофлюидики: как найти причину нестабильного потока",
+          "item": "https://fluidica.ru/blog/oshibki-mikroflyuidnogo-stenda/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему расход по графику меняется, хотя насос показывает одно и то же?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Заданное значение насоса, зарегистрированный сигнал и реальный поток могут различаться. Сначала сопоставьте исходные файлы, место наблюдения и конфигурацию системы, не делая вывода о поломке по одному графику."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Достаточно ли сравнить средний расход?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Ряды с одинаковым средним могут иметь разные минимумы, максимумы и колебания. Важны длительность и интервалы наблюдения, а также пригодность метода измерения."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли устранить неполадку повышением давления?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Не следует компенсировать неизвестную причину повышением давления. При утечке, повреждении или неизвестном пределе остановите оборудование и руководствуйтесь документацией производителя."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему расходные материалы одинакового размера работают по-разному?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Размер соединения не определяет материал, внутренний просвет или совместимость с рабочей средой. Сверяйте маркировку, документацию и реальную конфигурацию."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что передать для оценки неисправности?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Модель и ревизию, схему стенда, описание симптома, условия его появления, список изменений и сопоставимые исходные записи. Границы работ и совместимость нужно уточнить до заказа."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<script defer src="/js/mobile-menu.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+    <nav>
+      <a href="/">Каталог</a>
+      <a href="/">Почему мы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="mailto:info@fluidica.ru" class="header-contact header-mail">info@fluidica.ru</a>
+      <a href="tel:+79853169104" class="header-contact header-phone" aria-label="Позвонить: +7 985 316-91-04"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 985 316-91-04</span></a>
+      <a href="/" class="cta-small">Каталог</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <article><section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span><span>Разбор</span></nav><span class="eyebrow">Разбор</span><h1>Ошибки микрофлюидики: как найти причину нестабильного потока</h1><p class="hero-sub">Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.</p><div class="article-meta"><span>25 декабря 2026</span><span>~12 мин чтения</span><span>Микрофлюидика</span></div></div></section><section class="article-body"><div class="article-wrap"><p>На микрофлюидном стенде одновременно изменили трубки, установили другой чип и обновили программу камеры. После запуска на графике расхода появился излом. Это не доказывает, что виноват насос или чип: изменились сразу три стороны системы, включая способ получения данных. Как найти причину нестабильного потока, не заменяя весь стенд наугад?</p>
+<p><strong>Как читать материал.</strong> Это разбор типичных ошибок при выборе и эксплуатации лабораторной микрофлюидной установки. На примерах условных данных покажем, как отделить проблему измерения от изменения физического потока и собрать информацию для сервиса. В основе — первоисточники по гидравлическим сетям, малым расходам и совместимости материалов. Числа не являются нормами приёмки или характеристиками приборов Fluidica. Для работ с оборудованием важны его руководство и допустимые режимы; материал не относится к медицинскому применению.</p>
+<h2>С чего начать: три уровня неполадки</h2>
+<p>Сначала запишите, что именно произошло. «Насос работает нестабильно» — пока слишком широкая формулировка. Симптом может относиться к показанию датчика, перемещению видимого объекта в микроканале или итогу обработки сохранённого файла. Если расхождение появилось только в отчёте, начинать с демонтажа исправной системы неразумно. Если есть видимая утечка, разгерметизация или неизвестный безопасный предел давления, остановите стенд и действуйте по руководству производителя.</p>
+<div class="seo-table-wrap" role="region" aria-label="Три уровня поиска причины" tabindex="0"><table class="compare"><caption>Признак, возможное объяснение и первая проверка</caption><thead><tr><th scope="col">Уровень</th><th scope="col">Что наблюдаем</th><th scope="col">Что проверить без предположения о причине</th></tr></thead><tbody>
+<tr><th scope="row">Данные</th><td>Разрыв на графике, ступенька, пропуск времени</td><td>Исходный файл, единицы, временные метки и версия программы</td></tr>
+<tr><th scope="row">Гидравлический тракт</th><td>Изменение наблюдаемого движения или распределения по ветвям</td><td>Схему соединений, состояние трубок, конфигурацию выходов и историю изменений</td></tr>
+<tr><th scope="row">Оборудование</th><td>Сообщение об ошибке, нетипичный шум, видимые повреждения или несоответствие движения программе</td><td>Журнал устройства, модель и ревизию, руководство и границы допустимой работы</td></tr>
+</tbody></table></div>
+<p>Один признак может относиться сразу к нескольким уровням. Например, запоздавший сигнал камеры не всегда означает запаздывание жидкости, а плавный график не гарантирует отсутствия кратковременных скачков. В карточке неисправности лучше разделить наблюдение и гипотезу. Вместо «неисправен насос» пишите «после смены трубки время появления заметного сигнала в ветви увеличилось; причина не установлена». Это помогает следующему специалисту начать с фактов.</p>
+<h2>Ошибка 1. Принять сбой отображения за изменение потока</h2>
+<p>Сохраните исходные данные до их редактирования. Экспорт графика в виде картинки не заменяет таблицу с числовыми значениями и временем. Если файл содержит секунды, а программа подписала ось в миллисекундах, физическая величина не меняется, но масштаб графика сдвигается. Если программа соединяет последние точки до разрыва и первые после него, может появиться наклон, которого измеритель не наблюдал.</p>
+<p>Условный пример: в последовательно записанных строках показания равны 9,8, 10,1 и 9,9 мкл/мин. Интервалы между двумя первыми метками составляют одну секунду, а между второй и третьей — тридцать секунд. Соединение точек линией не даёт сведений о том, что происходило в течение пропуска. Для вывода о стабильном потоке нужно явно обозначить этот интервал как не наблюдавшийся. Одинаковое число записей в двух файлах также не означает одинаковую продолжительность измерения.</p>
+<p>При сравнении показаний камеры и расходомера проверьте, относятся ли они к одному участку системы и согласованному отрезку времени. Если сопоставление пока невозможно, храните два ряда отдельно. О правилах интерпретации видеозаписей подробнее в статье <a class="inline-link" href="/blog/kapli-single-cell-kak-chitat-dannye/">«Капельная микрофлюидика в single-cell: как читать данные»</a>.</p>
+<h2>Ошибка 2. Оценивать поток по показанию насоса, не учитывая весь контур</h2>
+<p>Записанный в программе расход — заданное значение, а не универсальное подтверждение фактического расхода через все микроканалы. Между источником подачи и наблюдаемой областью находятся соединения, трубки, чип и выходы. Участки могут иметь разные гидравлические сопротивления. Именно поэтому выбор насоса из начала проекта нельзя рассматривать отдельно от последующих изменений стенда.</p>
+<p>Научная работа о моделировании капельных микрофлюидных сетей (RSC Advances, 2018) показывает важность взаимосвязи участков сети, размеров каналов и давления для поведения конкретной системы. Это не означает, что сложный капельный поток можно во всех случаях заменить простой формулой. Для понимания базовой гидравлической модели полезен материал <a class="inline-link" href="/blog/soprotivlenie-mikrokanalov/">о сопротивлении микроканалов и перепаде давления</a>.</p>
+<p>Если после разветвления одна линия отстаёт, начните с документирования текущей схемы. Сравнивайте установленную конфигурацию с последней исправной: число переходников, обозначения трубок, длину и внутренний диаметр по маркировке или документации, положение ёмкостей, направление соединений. Одинаковая внешняя толщина трубок не доказывает равенство их внутреннего сечения. До осмотра соединений остановите оборудование и сбросьте давление в порядке, описанном изготовителем.</p>
+<h2>Ошибка 3. Считать хороший средний расход доказательством стабильности</h2>
+<p>Среднее значение может скрывать изменения в обе стороны. Для условной серии с равными интервалами записи рассмотрим два ряда показаний в мкл/мин. Сравнение иллюстрирует смысл показателя, но не задаёт допусков и не подтверждает точность конкретного оборудования.</p>
+<div class="seo-table-wrap" role="region" aria-label="Сравнение двух условных рядов" tabindex="0"><table class="compare"><caption>Два ряда с одинаковым средним расходом</caption><thead><tr><th scope="col">Показатель</th><th scope="col">Ряд А</th><th scope="col">Ряд Б</th></tr></thead><tbody>
+<tr><th scope="row">Четыре значения, мкл/мин</th><td>10, 10, 10, 10</td><td>8, 12, 8, 12</td></tr>
+<tr><th scope="row">Среднее арифметическое</th><td>10</td><td>10</td></tr>
+<tr><th scope="row">Минимум / максимум</th><td>10 / 10</td><td>8 / 12</td></tr>
+<tr><th scope="row">Размах, мкл/мин</th><td>0</td><td>4</td></tr>
+</tbody></table></div>
+<p>Ряд А выглядит ровным в зарегистрированных точках, во втором заметно чередование. Но даже в первом случае сигнал между точками неизвестен. Если интервалы записи неравны, простое среднее измерений может не совпадать со средним по времени. Сохраняйте длительность наблюдения, частоту записи, исходные значения и описание способа усреднения. При выборе оборудования уточняйте, какими данными поставщик подтверждает важные для вашей задачи характеристики: средняя подача и кратковременные колебания описывают разные стороны работы.</p>
+<h2>Ошибка 4. Не учитывать испарение и неопределённость весового контроля</h2>
+<p>При измерении небольших расходов по изменению массы приёмной ёмкости испарение может уменьшать зарегистрированный прирост. В описании гравиметрического эталона малых жидкостных расходов NIST прямо учитывает испарение. Метод эталона нельзя автоматически переносить на обычные лабораторные весы: необходимы подходящие условия, оценка неопределённости и подтверждение пригодности метода для задачи.</p>
+<p>Простой условный пример арифметики: если за десять минут масса приёмника выросла на 90 мг, измеренный средний прирост равен 9 мг/мин. Отдельная запись фона при сопоставимых условиях показывает потерю массы 10 мг за те же десять минут. При обоснованном допущении, что потери сопоставимы, оценка поступившей массы составит 100 мг, или 10 мг/мин. Это не означает, что расход измерен без ошибки: учитываются неопределённость фона, весов, времени и другие условия. Перевод массового расхода в объёмный требует плотности жидкости при соответствующих условиях.</p>
+<p>Не исправляйте данные на произвольный процент «для компенсации». Зафиксируйте сам фон, условия и ограничения. Если пригодность измерения не подтверждена, отметьте результат как предварительный. При необходимости сопоставления показаний насосов можно обсудить <a class="inline-link" href="/product/kalibrovka-raskhoda/">контроль и калибровку расхода</a>, отдельно уточнив состав работ и формат результата. Это не предложение обязательной поверки или аккредитованного свидетельства.</p>
+<h2>Ошибка 5. Подбирать трубки и чип только по размерам и цене</h2>
+<p>Совпадение геометрии соединения не подтверждает совместимость материала с жидкостью. Исследование Lee, Park и Whitesides о поли(диметилсилоксане), или ПДМС, рассматривает набухание полимера в растворителях и другие аспекты совместимости. Результаты зависят от состава среды и материала; из одного исследования нельзя вывести пригодность любого чипа либо трубки для всех жидкостей.</p>
+<p>Укажите в заявке точный материал, если он известен, и рабочую среду в объёме, нужном для проверки совместимости. Если состав неизвестен или действуют требования безопасности, не начинайте пробный запуск без подтверждения пригодности. При заказе расходных материалов проверьте обозначение портов, соединений и другие присоединительные параметры по документации. Сравнить существующие категории можно в разделах <a class="inline-link" href="/consumables/">«Расходные материалы»</a> и <a class="inline-link" href="/chips/">«Микрофлюидные чипы»</a>, но каталожная категория не заменяет проверку конкретного изделия.</p>
+<h2>Ошибка 6. Менять сразу несколько параметров и терять историю</h2>
+<p>При повторном возникновении проблемы особенно полезна хронология: когда изменили оборудование, когда запустили программу и когда впервые появилось расхождение. Сохраните снимок исходной схемы, список компонентов, версию программы и данные последней исправной серии. Если изменение только одно, сопоставить записи проще. Если несколько изменений уже произошли, не делайте вывод о виновнике только по их порядку.</p>
+<p>Например, в понедельник лаборатория сохранила исходный файл с привычным результатом. Во вторник заменила трубку, чип и версию программы. Во вторник же заметила разницу между отчётами. Для исходной гипотезы нужны сравнимые исходные файлы, схема и сведения о каждой замене. До выяснения причины нельзя компенсировать расхождение повышением давления, превышать документированные режимы или обходить защиту. При опасном признаке работу прекращают.</p>
+<h2>Как оформить карточку неисправности перед обращением в сервис</h2>
+<ol><li><span>Назовите задачу установки, модель, ревизию и узел, для которого наблюдается отклонение.</span></li><li><span>Приложите понятную схему с обозначением входов, выходов и мест наблюдения.</span></li><li><span>Запишите момент первого отклонения, единицы, настройки и условия наблюдения.</span></li><li><span>Сохраните исходные файлы последней исправной и первой проблемной серий, а снимки сравнивайте на одинаковых масштабах.</span></li><li><span>Перечислите изменения и состояние работы: остановлена ли установка, были ли видимые повреждения или утечка.</span></li><li><span>Разделите факты, предположения и вопросы к поставщику. Не отправляйте избыточные конфиденциальные данные.</span></li></ol>
+<p>При выборе новой установки можно воспользоваться той же карточкой как основой технического задания. На этапе согласования полезно заранее определить наблюдаемые критерии приёмки, состав компонентов и виды сохраняемых данных. Подробнее — <a class="inline-link" href="/blog/vybor-mikroflyuidnoy-stantsii/">как выбрать микрофлюидную станцию</a>. Если уже есть стенд, опишите его в обращении через <a class="inline-link" href="/services/">раздел услуг Fluidica</a>: возможность помощи, совместимость и конкретный состав работ уточняются по задаче.</p><h2>Частые вопросы</h2><h3>Почему расход по графику меняется, хотя насос показывает одно и то же?</h3><p>Заданное значение насоса, зарегистрированный сигнал и реальный поток могут различаться. Сначала сопоставьте исходные файлы, место наблюдения и конфигурацию системы, не делая вывода о поломке по одному графику.</p>
+<h3>Достаточно ли сравнить средний расход?</h3><p>Нет. Ряды с одинаковым средним могут иметь разные минимумы, максимумы и колебания. Важны длительность и интервалы наблюдения, а также пригодность метода измерения.</p>
+<h3>Можно ли устранить неполадку повышением давления?</h3><p>Не следует компенсировать неизвестную причину повышением давления. При утечке, повреждении или неизвестном пределе остановите оборудование и руководствуйтесь документацией производителя.</p>
+<h3>Почему расходные материалы одинакового размера работают по-разному?</h3><p>Размер соединения не определяет материал, внутренний просвет или совместимость с рабочей средой. Сверяйте маркировку, документацию и реальную конфигурацию.</p>
+<h3>Что передать для оценки неисправности?</h3><p>Модель и ревизию, схему стенда, описание симптома, условия его появления, список изменений и сопоставимые исходные записи. Границы работ и совместимость нужно уточнить до заказа.</p><h2>Главное</h2><p>Ошибки микрофлюидики удобнее искать по исходным данным, хронологии и конкретному участку стенда. Не смешивайте заданный расход с результатом независимого наблюдения, проверяйте сопоставимость измерений и материалы. Выбирайте оборудование с учётом всей системы и критериев приёмки, а при опасном признаке остановите работу по инструкции.</p><h2 id="sources">Источники</h2><p>Научные первоисточники и документация национальной метрологической организации. Они описывают методы и закономерности, но не подтверждают характеристики отдельных продуктов Fluidica. Числовые примеры выше условны.</p><ol><li><span><a class="inline-link" target="_blank" rel="noopener" href="https://www.nist.gov/laboratories/tools-instruments/gravimetric-standard-liquid-micro-flow">NIST. Gravimetric Standard for Liquid Micro-Flow.</a> Описание весового измерения малых расходов и контроля испарения.</span></li><li><span><a class="inline-link" target="_blank" rel="noopener" href="https://pubs.acs.org/doi/10.1021/ac0346712">Lee J. N., Park C., Whitesides G. M. Solvent Compatibility of Poly(dimethylsiloxane)-Based Microfluidic Devices, Analytical Chemistry, 2003.</a> DOI: 10.1021/ac0346712. Исследование совместимости ПДМС с растворителями, включая набухание.</span></li><li><span><a class="inline-link" target="_blank" rel="noopener" href="https://pubs.rsc.org/en/content/articlelanding/2018/ra/c8ra05531a">Simulation before fabrication: a case study on the utilization of simulators for the design of droplet microfluidic networks, RSC Advances, 2018.</a> DOI: 10.1039/C8RA05531A. Исследование связи гидравлических параметров и поведения сети каналов.</span></li></ol><div class="article-cta" data-reveal><div class="placeholder-title">Нужно подобрать или проверить микрофлюидный стенд?</div><p>Опишите конфигурацию, наблюдаемое отклонение и имеющиеся записи. Обсудим подходящий состав лабораторного оборудования или работ.</p><a href="/#request" class="btn-primary">Оставить заявку</a></div></div></section><section class="related"><div class="article-wrap"><div class="related-title">Читать дальше</div><div class="related-links"><a href="/blog/soprotivlenie-mikrokanalov/">Сопротивление микроканалов и перепад давления</a>
+<a href="/blog/vybor-mikroflyuidnoy-stantsii/">Как выбрать микрофлюидную станцию</a>
+<a href="/blog/sobrat-ili-kupit-stend/">Собрать или купить микрофлюидный стенд</a>
+<a href="/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/">Калибровка шприцевого насоса</a>
+<a href="/blog/kapli-single-cell-kak-chitat-dannye/">Как читать данные капельной микрофлюидики</a>
+<a href="/consumables/">Расходные материалы</a>
+<a href="/services/">Услуги Fluidica</a>
+<a href="/blog/">Все статьи блога</a></div></div></section></article>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+        <p>Открытые научные приборы, собранные и готовые к работе.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Каталог</div>
+        <a href="/#catalog">Насосы</a>
+        <a href="/#catalog">Микроскопы</a>
+        <a href="/#catalog">Станции</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Компания</div>
+        <a href="/#why">О нас</a>
+        <a href="/#why">Открытый код</a>
+        <a href="/blog/">Блог</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Контакты</div>
+        <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>
+        <a href="tel:+79853169104">+7 985 316-91-04</a>
+        <div class="contact-row">
+          <a href="tel:+79888777295">+7 988 877-72-95</a>
+          <span class="contact-icons">
+            <a href="tel:+79888777295" class="icon-link" aria-label="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="tel:+79888777295" class="icon-link" aria-label="MAX">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </span>
+        </div>
+        <a href="tel:+77021394489">+7 702 139-44-89</a>
+        <a href="https://t.me/tandelovtat" class="contact-row-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          @tandelovtat
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluidica. Совместимо с открытым проектом Poseidon.</span>
+    </div>
+    <div class="footer-legal">
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/oferta/">Публичная оферта</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/requisites/">Реквизиты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = el.getAttribute('data-scroll');
+      if(id === 'top'){
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
+      const target = document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/contact-copy.js" defer></script>
+
+</body>
+</html>
