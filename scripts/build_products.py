@@ -4,7 +4,9 @@
 Для каждого товара из data/products.json правится product/<slug>/index.html:
   - <meta name="description"> и <meta property="og:description"> (а также
     <meta name="twitter:description">, если такой тег есть на странице);
-  - блок <script type="application/ld+json"> (Product + BreadcrumbList).
+  - блок <script type="application/ld+json"> (Product + BreadcrumbList);
+  - og:image и twitter:image с размерами/alt видимого изображения товара,
+    если оно уже есть на карточке (карточки без изображения не меняются).
 
 Ничего не придумывается. Источники:
   - data/products.json: name, slug, category_slug, price (поле note - внутреннее, не используется);
@@ -41,7 +43,7 @@ RE_HERO_SUB = re.compile(r'<p class="hero-sub">([^<]*)</p>')
 RE_PRICE = re.compile(r'<span class="price-value">([^<]*)</span>')
 RE_CRUMBS = re.compile(r'<nav class="breadcrumb"[^>]*>([\s\S]*?)</nav>')
 RE_CRUMB_LINK = re.compile(r'<a href="([^"]+)"[^>]*>([^<]*)</a>')
-RE_HERO_IMG = re.compile(r'<div class="hero-media">\s*<img src="\./([^"]+)"')
+RE_HERO_IMG = re.compile(r'<div class="hero-media">\s*<img src="\./([^"]+)"([^>]*)>')
 RE_CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"')
 RE_OG_URL = re.compile(r'<meta property="og:url" content="([^"]+)"')
 RE_SENTENCES = re.compile(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z])")
@@ -99,6 +101,34 @@ def build_description(name, price_text, sentences):
             if fits(cand):
                 return cand, "предложение %d, обрыв на обороте + предложение %d" % (i + 1, i + 2)
     return None, None
+
+
+def social_image(text, image_url, width, height, image_alt, eol):
+    """Согласуем карточку ссылки с уже видимой иллюстрацией товара."""
+    tags = [
+        ("property", "og:image", image_url),
+        ("property", "og:image:width", width),
+        ("property", "og:image:height", height),
+        ("name", "twitter:image", image_url),
+    ]
+    for kind, name, value in tags:
+        rx = re.compile(r'(<meta ' + kind + '="' + re.escape(name) + r'" content=")[^"]*(">)')
+        text, count = rx.subn(lambda m: m.group(1) + attr(str(value)) + m.group(2), text)
+        if count != 1:
+            raise ValueError("ожидается один метатег " + name)
+    for kind, name, after in [
+        ("property", "og:image:alt", "og:image:height"),
+        ("name", "twitter:image:alt", "twitter:image"),
+    ]:
+        rx = re.compile(r'(<meta ' + kind + '="' + re.escape(name) + r'" content=")[^"]*(">)')
+        text, count = rx.subn(lambda m: m.group(1) + attr(image_alt) + m.group(2), text)
+        if count > 1:
+            raise ValueError("дублирован метатег " + name)
+        if count == 0:
+            target = re.compile(r'<meta ' + kind + '="' + re.escape(after) + r'" content="[^"]*">')
+            text = target.sub(lambda m: m.group() + eol +
+                              '<meta ' + kind + '="' + name + '" content="' + attr(image_alt) + '">', text)
+    return text
 
 
 def ld_block(product, description, price, category_href, category_label, image_url, eol):
@@ -184,10 +214,19 @@ def process(root, product):
 
     image_url = None
     img = RE_HERO_IMG.search(text)
-    if img and (page.parent / img.group(1)).is_file():
-        image_url = "%s/product/%s/%s" % (ORIGIN, slug, img.group(1))
-
     new = text
+    if img:
+        if not (page.parent / img.group(1)).is_file():
+            return None, text, None, None, ["файл изображения товара отсутствует"]
+        image_url = "%s/product/%s/%s" % (ORIGIN, slug, img.group(1))
+        fields = {k: html.unescape(v) for k, v in re.findall(r'\b(width|height|alt)="([^"]*)"', img.group(2))}
+        if not (fields.get("width", "").isdigit() and fields.get("height", "").isdigit() and
+                int(fields["width"]) > 0 and int(fields["height"]) > 0 and fields.get("alt")):
+            return None, text, None, None, ["у изображения товара нужны размеры и alt"]
+        try:
+            new = social_image(new, image_url, fields["width"], fields["height"], fields["alt"], eol)
+        except ValueError as exc:
+            return None, text, None, None, [str(exc)]
     for rx in (RE_META_DESC, RE_OG_DESC, RE_TW_DESC):
         found = rx.findall(new)
         if rx is RE_TW_DESC and not found:
