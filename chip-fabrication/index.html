@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оборудование для изготовления чипов — Fluidica</title>
-<meta name="description" content="Раздел каталога Fluidica об оборудовании для изготовления микрофлюидных чипов: карточки товаров готовятся. Опишите задачу — подберём конфигурацию.">
+<title>Оборудование для изготовления микрофлюидных чипов — Fluidica</title>
+<meta name="description" content="Подбор оборудования и материалов для изготовления микрофлюидных чипов: набор для литья ПДМС, чипы на заказ, расходники. Что указать в заявке.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/chip-fabrication/">
-<meta property="og:title" content="Оборудование для изготовления чипов — Fluidica">
-<meta property="og:description" content="Раздел каталога Fluidica об оборудовании для изготовления микрофлюидных чипов: карточки товаров готовятся. Опишите задачу — подберём конфигурацию.">
+<meta property="og:title" content="Оборудование для изготовления микрофлюидных чипов — Fluidica">
+<meta property="og:description" content="Подбор оборудования и материалов для изготовления микрофлюидных чипов: набор для литья ПДМС, чипы на заказ, расходники. Что указать в заявке.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/chip-fabrication/">
 <meta property="og:locale" content="ru_RU">
@@ -184,6 +184,20 @@
   }
   .section-desc{color:var(--muted);font-size:16px;line-height:1.65;margin:0;}
 
+  .fabrication-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;}
+  .fabrication-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .fabrication-card h3{font-family:var(--font-display);font-size:19px;line-height:1.35;color:var(--primary);margin:0;overflow-wrap:anywhere;}
+  .fabrication-card p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .fabrication-card a{margin-top:auto;color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;}
+  .fabrication-brief{max-width:850px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);}
+  .fabrication-brief ol{margin:0;padding-left:24px;display:grid;gap:15px;color:var(--muted);line-height:1.65;}
+  .fabrication-brief strong{color:var(--ink);}
+  .fabrication-brief li a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  .fabrication-brief .btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin-top:24px;}
+  #products,#selection{scroll-margin-top:88px;}
+  .fabrication-card a:focus-visible,.fabrication-brief a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  .hero h1{overflow-wrap:anywhere;}
+  @media(max-width:560px){.fabrication-card{padding:20px}.section{padding:56px 0}.section-head{margin-bottom:26px}.fabrication-brief .btn-primary{width:100%;text-align:center;white-space:normal}}
   .placeholder-card{
     border:1px dashed var(--line);border-radius:16px;
     background:var(--surface);
@@ -265,9 +279,9 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Оборудование для изготовления чипов",
+      "name": "Оборудование для изготовления микрофлюидных чипов",
       "url": "https://fluidica.ru/chip-fabrication/",
-      "description": "Раздел каталога Fluidica об оборудовании для изготовления микрофлюидных чипов: карточки товаров готовятся. Опишите задачу — подберём конфигурацию.",
+      "description": "Подбор оборудования и материалов для изготовления микрофлюидных чипов: набор для литья ПДМС, чипы на заказ, расходники. Что указать в заявке.",
       "inLanguage": "ru"
     },
     {
@@ -327,29 +341,72 @@
         <a href="javascript:void(0)" data-scroll="top">Оборудование для чипов</a>
       </nav>
       <span class="eyebrow">Каталог</span>
-      <h1>Оборудование для изготовления чипов</h1>
-      <p class="hero-sub">Оборудование для изготовления чипов: конфигурации, цены, сроки, доставка по РФ.</p>
+      <h1>Оборудование для изготовления микрофлюидных чипов</h1>
+      <p class="hero-sub">Планируете изготовление чипов в собственной лаборатории? Начните с материала, геометрии каналов и способа подключения. Сравните доступные позиции каталога или опишите задачу для подбора комплекта.</p>
       <div class="hero-actions">
-        <a href="/#request" class="btn-primary">Оставить заявку</a>
-        <a href="/#catalog" class="btn-ghost">Весь каталог</a>
+        <a href="/#request" class="btn-primary">Запросить подбор комплекта</a>
+        <a href="#products" class="btn-ghost">Посмотреть варианты</a>
       </div>
     </div>
   </section>
 
   <section class="section" id="products">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <span class="section-label">Товары категории</span>
-        <h2>Оборудование для чипов</h2>
-        <p class="section-desc">Наполняем карточки товаров этой категории конфигурациями, ценами и сроками сборки.</p>
+      <div class="section-head">
+        <span class="section-label">Связанные позиции каталога</span>
+        <h2>Что можно подобрать уже сейчас</h2>
+        <p class="section-desc">Отдельные карточки оборудования для изготовления пока не опубликованы. Ниже — существующие позиции Fluidica, с которых можно начать подготовку проекта; они не заменяют полноценную комплектацию производственного участка.</p>
       </div>
-      <div class="placeholder-card" data-reveal>
-        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
-        <div class="placeholder-title">Товары скоро появятся</div>
-        <p class="placeholder-text">Мы собираем карточки для этой категории. Расскажите о задаче — подберём конфигурацию и посчитаем стоимость вручную.</p>
-        <a href="/#request" class="btn-primary">Написать нам</a>
+      <div class="fabrication-grid">
+        <article class="fabrication-card">
+          <h3>Набор для литья ПДМС с формой</h3>
+          <p>Если в лаборатории планируется самостоятельное литьё, посмотрите существующую карточку набора. Уточните, подходит ли форма для вашей геометрии и что нужно дополнительно для выбранного процесса.</p>
+          <a href="/product/nabor-dlya-litya-pdms-s-formoy/">Карточка набора и цена →</a>
+        </article>
+        <article class="fabrication-card">
+          <h3>Микрофлюидные чипы на заказ</h3>
+          <p>Если нужен чип по своему чертежу, а не оборудование для его изготовления, сравните варианты из ПДМС (PDMS), стекла и кварца. В карточках указаны цены; параметры изготовления уточняются по задаче.</p>
+          <a href="/chips/">Сравнить варианты чипов →</a>
+        </article>
+        <article class="fabrication-card">
+          <h3>Подключение к лабораторной установке</h3>
+          <p>Чтобы подготовить чип к эксперименту, заранее согласуйте тип портов и трубок. В каталоге есть наборы трубок, шприцев, фитингов и другие расходные материалы.</p>
+          <a href="/consumables/">Посмотреть расходные материалы →</a>
+        </article>
       </div>
-      <p class="grid-note">Фото могут отличаться от оригинала. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-surface" id="selection">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подготовка проекта</span>
+        <h2>Что указать для подбора оборудования и материалов</h2>
+        <p class="section-desc">Достаточно исходных данных, которые уже известны. Если чертежа пока нет, опишите эксперимент и сообщите, какие этапы хотите выполнять самостоятельно.</p>
+      </div>
+      <div class="fabrication-brief">
+        <ol>
+          <li><strong>Материал и назначение.</strong> Укажите предпочтительный материал чипа, контактирующие жидкости, рабочую температуру и необходимость оптического наблюдения.</li>
+          <li><strong>Геометрия.</strong> Приложите эскиз или чертёж с габаритами, шириной и глубиной каналов, расположением входов и выходов. Если есть обязательные допуски, выделите их отдельно.</li>
+          <li><strong>Объём изготовления.</strong> Сообщите, нужен ли единичный прототип, несколько образцов для сравнения или повторяемые партии. Это помогает определить, какой комплект операций обсуждать.</li>
+          <li><strong>Текущая оснащённость.</strong> Перечислите оборудование и материалы, которые уже есть в лаборатории. Отметьте, требуется ли только расходный набор, подбор формы или более широкая комплектация.</li>
+          <li><strong>Приёмка и подключение.</strong> Опишите требования к герметичности, порты, ограничения по расходу и давлению, если они известны. Для связанного эксперимента можно посмотреть <a href="/stations/">микрофлюидные станции</a>.</li>
+        </ol>
+        <a href="/#request" class="btn-primary">Обсудить оборудование и материалы</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="choice-h2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="choice-h2">Изготавливать чип в лаборатории или заказать готовый образец?</h2>
+        <p class="section-desc">Если нужно часто менять конструкцию, имеет смысл обсудить собственный процесс изготовления и набор оснастки. Когда задача — получить конкретную геометрию для эксперимента, можно начать с заказа небольшого числа образцов по чертежу. Сравнение зависит от материала, сложности и числа повторов; универсального комплекта нет.</p>
+      </div>
+      <div class="fabrication-grid">
+        <article class="fabrication-card"><h3>Собственный процесс</h3><p>Согласуйте, какие операции будут выполняться внутри лаборатории, и какие инструменты или расходники уже доступны. Запросите конкретную комплектацию.</p><a href="/#request">Запросить подбор →</a></article>
+        <article class="fabrication-card"><h3>Чип по чертежу</h3><p>Передайте параметры каналов, материал, требования к подключению и количество образцов. Уточните условия изготовления и критерии приёмки до заказа.</p><a href="/chips/#selection">Что указать в заявке на чип →</a></article>
+      </div>
     </div>
   </section>
 
