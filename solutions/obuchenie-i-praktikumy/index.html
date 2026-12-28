@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оборудование для обучения и практикумов - Fluidica</title>
-<meta name="description" content="Подборка для обучения и практикумов: статьи блога о запуске и выборе насосов и разделы каталога с наборами, приборами и услугами обучения.">
+<title>Лабораторное оборудование для учебных практикумов - Fluidica</title>
+<meta name="description" content="Оборудование для учебной лаборатории: киты и собранные насосы, микроскопы, обучение и калибровка. Подбор по программе и числу рабочих мест.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/solutions/obuchenie-i-praktikumy/">
-<meta property="og:title" content="Оборудование для обучения и практикумов - Fluidica">
-<meta property="og:description" content="Подборка для обучения и практикумов: статьи блога о запуске и выборе насосов и разделы каталога с наборами, приборами и услугами обучения.">
+<meta property="og:title" content="Лабораторное оборудование для учебных практикумов - Fluidica">
+<meta property="og:description" content="Оборудование для учебной лаборатории: киты и собранные насосы, микроскопы, обучение и калибровка. Подбор по программе и числу рабочих мест.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/solutions/obuchenie-i-praktikumy/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,33 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .blog-more{display:flex;justify-content:center;margin-top:28px;}
+  .blog-more[hidden],.blog-grid .blog-card[hidden]{display:none !important;}
+  .blog-more button{
+    border:1px solid var(--line);border-radius:9px;padding:12px 22px;
+    background:var(--white);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;
+  }
+  .blog-more button:hover{border-color:var(--primary-2);}
+  .blog-more button:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+
+  #selection,#catalog,#posts{scroll-margin-top:96px;}
+  .solution-guide{background:var(--white);}
+  .breadcrumb [aria-current="page"]{color:rgba(255,255,255,.82);}
+  .solution-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 12px;}
+  .solution-guide p,.solution-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .solution-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .solution-guide .guide-card,.solution-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .solution-guide .guide-card p{margin:0 0 14px;}
+  .solution-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .solution-guide .guide-links a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;min-height:44px;display:inline-flex;align-items:center;}
+  .solution-guide .guide-brief{margin-top:24px;}
+  .solution-guide .guide-brief ul{margin:12px 0 20px;padding-left:22px;}
+  .solution-guide .btn-primary,.hero-actions a,.final-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  .solution-guide a:focus-visible,.hero-actions a:focus-visible,.final-actions a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+  @media(max-width:960px){.solution-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:640px){.solution-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -298,54 +325,60 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Оборудование для задачи: Обучение и практикумы",
+          "name": "Оборудование для учебных лабораторий и практикумов",
           "item": "https://fluidica.ru/solutions/obuchenie-i-praktikumy/"
         }
       ]
     },
     {
       "@type": "CollectionPage",
-      "name": "Оборудование для задачи: Обучение и практикумы",
-      "description": "Подборка для обучения и практикумов: статьи блога о запуске и выборе насосов и разделы каталога с наборами, приборами и услугами обучения.",
+      "name": "Оборудование для учебных лабораторий и практикумов",
+      "description": "Оборудование для учебной лаборатории: киты и собранные насосы, микроскопы, обучение и калибровка. Подбор по программе и числу рабочих мест.",
       "url": "https://fluidica.ru/solutions/obuchenie-i-praktikumy/",
       "inLanguage": "ru",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 6,
+        "numberOfItems": 7,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
+            "name": "Микрофлюидный стенд: собрать самому или купить готовый",
+            "url": "https://fluidica.ru/blog/sobrat-ili-kupit-stend/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "name": "Шприцевые насосы для новичка: с чего начать работу в лаборатории",
             "url": "https://fluidica.ru/blog/shpricevye-nasosy-dlya-novichka-s-chego-nachat/"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "name": "Перистальтические насосы для новичка: с чего начать",
             "url": "https://fluidica.ru/blog/peristalticheskie-nasosy-dlya-novichka-s-chego-nachat/"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "name": "Пошаговый запуск шприцевого насоса в лаборатории",
             "url": "https://fluidica.ru/blog/zapusk-shpricevogo-nasosa-poshagovaya-instrukciya/"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "name": "Пошаговый запуск перистальтического насоса в лаборатории",
             "url": "https://fluidica.ru/blog/zapusk-peristalticheskogo-nasosa-poshagovaya-instrukciya/"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
             "name": "Что такое шприцевые насосы: простыми словами",
             "url": "https://fluidica.ru/blog/chto-takoe-shpricevye-nasosy/"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "name": "Конфигурации шприцевых насосов под разные бюджеты: шесть сценариев",
             "url": "https://fluidica.ru/blog/konfiguracii-shpricevyh-nasosov-pod-byudzhet/"
           }
@@ -382,22 +415,89 @@
     <div class="hero-inner">
       <nav class="breadcrumb" aria-label="Хлебные крошки">
         <a href="/">Главная</a><span>/</span>
-        <a href="javascript:void(0)" data-scroll="top">Оборудование для задачи: Обучение и практикумы</a>
+        <span aria-current="page">Оборудование для учебных лабораторий и практикумов</span>
       </nav>
-      <span class="eyebrow">Подборка</span>
-      <h1>Оборудование для задачи: Обучение и практикумы</h1>
-      <p class="hero-sub">Подборка для обучения и практикумов: статьи блога о запуске и выборе насосов и разделы каталога с наборами, приборами и услугами обучения.</p>
+      <span class="eyebrow">Подбор оборудования</span>
+      <h1>Оборудование для учебных лабораторий и практикумов</h1>
+      <p class="hero-sub">Подберите оборудование для учебной лаборатории, курса или практикума: наборы для сборки, готовые приборы и обучение. Сравните состав поставки и число рабочих мест.</p>
+      <div class="hero-actions">
+        <a href="/#request" class="btn-primary">Обсудить учебный комплект</a>
+        <a href="#catalog" class="btn-ghost">Посмотреть оборудование</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solution-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Как комплектовать учебную лабораторию</h2>
+        <p class="section-desc">Определите формат занятий: сборка оборудования студентами, наблюдение на готовом приборе или работа с экспериментальным стендом. От этого зависит состав комплекта, число одинаковых рабочих мест, запас расходников и время на подготовку.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Наборы для самостоятельной сборки</h3>
+          <p>Если учебная цель — понять устройство прибора, уточните набор входящих деталей и инструментов, группу участников и требования к проверке после сборки. Учитывайте время преподавателя на подготовку и сопровождение.</p>
+          <div class="guide-links"><a href="/kits/">Наборы для сборки лабораторных приборов</a><a href="/blog/sobrat-ili-kupit-stend/">Микрофлюидный стенд: собрать самому или купить готовый</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Готовые приборы для практикума</h3>
+          <p>Если первична работа с измерениями или наблюдением, сравните собранные насосы и микроскопы по числу рабочих мест, требованиям к режимам, подключению и документации. Запланируйте принадлежности и расходники для всей группы.</p>
+          <div class="guide-links"><a href="/devices/">Насосы</a><a href="/microscopes/">Микроскопы</a><a href="/consumables/">Расходные материалы для микрофлюидики</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Пусконаладка и обучение</h3>
+          <p>Уточните, будет ли лаборатория самостоятельно запускать и проверять приборы или требуется сопровождение. В каталоге есть базовое и расширенное обучение, а также услуги калибровки и пусконаладки; их состав необходимо согласовать отдельно.</p>
+          <div class="guide-links"><a href="/product/obuchenie-bazovoe-poldnya/">Обучение базовое (полдня)</a><a href="/product/obuchenie-rasshirennoe-2-dnya/">Обучение расширенное (2 дня)</a><a href="/services/">Сервис и калибровка лабораторного оборудования</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Что передать для оценки учебного комплекта</h3>
+        <ul><li>Программа занятия и результат, который должен получить участник.</li><li>Размер группы, число рабочих мест, имеющиеся приборы и расходные материалы.</li><li>Нужны ли сборка, запуск, проверка, документация, обучение преподавателей и расходники.</li></ul>
+        <p>Не сравнивайте только стоимость одного прибора: согласуйте комплект на одно рабочее место, количество мест и дополнительные работы на одинаковых условиях.</p>
+        <a href="/#request" class="btn-primary">Обсудить учебный комплект</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Каталог</span>
+        <h2>Приборы и расходные материалы Fluidica</h2>
+      </div>
+      <div class="product-grid">
+        <a href="/product/obuchenie-bazovoe-poldnya/" class="product-card">
+          <span class="product-name">Обучение базовое (полдня)</span>
+        </a>
+        <a href="/product/obuchenie-rasshirennoe-2-dnya/" class="product-card">
+          <span class="product-name">Обучение расширенное (2 дня)</span>
+        </a>
+        <a href="/kits/" class="product-card">
+          <span class="product-name">Наборы для сборки лабораторных приборов</span>
+        </a>
+        <a href="/microscopes/" class="product-card">
+          <span class="product-name">Микроскопы</span>
+        </a>
+        <a href="/pumps/syringe/" class="product-card">
+          <span class="product-name">Шприцевые насосы для лаборатории</span>
+        </a>
+        <a href="/services/" class="product-card">
+          <span class="product-name">Сервис и калибровка лабораторного оборудования</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="posts">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <span class="section-label">Материалы блога</span>
         <h2>Статьи по теме</h2>
         <p class="section-desc">Выбор, запуск и проверка оборудования: материалы блога.</p>
       </div>
-      <div class="blog-grid" data-reveal>
+      <div class="blog-grid">
+        <a href="/blog/sobrat-ili-kupit-stend/" class="blog-card"><div class="blog-card-meta"><span>21 декабря 2026</span><span>~6 мин чтения</span><span>Сравнение</span></div><h3 class="blog-card-title">Микрофлюидный стенд: собрать самому или купить готовый</h3><p class="blog-card-excerpt">Как выбрать между сборкой микрофлюидного стенда и готовой станцией: сравниваем затраты, стыковку узлов и приёмку. Пример расчёта и чек-лист.</p><span class="blog-card-link">Читать статью →</span></a>
         <a href="/blog/shpricevye-nasosy-dlya-novichka-s-chego-nachat/" class="blog-card">
           <div class="blog-card-meta">
             <span>13 октября 2026</span>
@@ -462,36 +562,13 @@
     </div>
   </section>
 
-  <section class="section section-surface" id="catalog">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <span class="section-label">Каталог</span>
-        <h2>Приборы и расходные материалы Fluidica</h2>
-      </div>
-      <div class="product-grid" data-reveal>
-        <a href="/kits/" class="product-card">
-          <span class="product-name">Наборы для сборки</span>
-        </a>
-        <a href="/microscopes/" class="product-card">
-          <span class="product-name">Микроскопы</span>
-        </a>
-        <a href="/pumps/syringe/" class="product-card">
-          <span class="product-name">Шприцевые насосы на заказ</span>
-        </a>
-        <a href="/services/" class="product-card">
-          <span class="product-name">Пусконаладка, калибровка, обучение</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="final-cta">
     <div class="wrap">
-      <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <h2>Обсудите комплектацию под вашу задачу</h2>
+      <p class="section-desc">Сообщите программу практикума, число рабочих мест и уже имеющееся оборудование. Поможем уточнить варианты комплектации.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
-        <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
+        <a href="/#request" class="btn-primary">Обсудить учебный комплект</a>
+        <a href="#catalog" class="btn-ghost">Смотреть оборудование</a>
       </div>
     </div>
   </section>

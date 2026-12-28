@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { chromium } = require('playwright-core')
+const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
 const TYPES = {
@@ -20,6 +21,8 @@ const TYPES = {
 async function checks() {
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
+  let solutionVisits = 0
+  let catalogVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -80,12 +83,55 @@ async function checks() {
         }
         console.log(slug, width, 'px OK')
       }
+      for (const cfg of solutions) {
+        const url = ORIGIN + '/' + cfg.path + '/'
+        await page.goto(url)
+        await page.evaluate(() => document.fonts.ready)
+        assert.equal(await page.locator('#catalog .product-card').count(), cfg.catalog_links.length)
+        assert.equal(await page.locator('#selection .guide-card').count(), cfg.guide.cards.length)
+        assert.equal(await page.locator('#posts .blog-card').count(), cfg.articles.length)
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), cfg.path + ' overflow ' + width)
+        assert(await page.locator('h1').isVisible())
+        await page.locator('.hero-actions a[href="#catalog"]').click()
+        await page.waitForURL(url + '#catalog')
+        await page.waitForFunction(() => {
+          const h = document.querySelector('#catalog h2').getBoundingClientRect()
+          const header = document.querySelector('header').getBoundingClientRect()
+          return h.top >= 0 && h.bottom <= innerHeight && h.top >= header.bottom - 1
+        }, null, { timeout: 5000 })
+        const firstProduct = page.locator('#catalog .product-card').first()
+        const productPath = await firstProduct.getAttribute('href')
+        await firstProduct.click()
+        await page.waitForURL(ORIGIN + productPath)
+        assert(await page.locator('h1').isVisible())
+        catalogVisits++
+        const actions = width === 1440 ? ['.hero-actions .btn-primary', '#selection .guide-brief .btn-primary', '.final-actions .btn-primary'] : ['.hero-actions .btn-primary']
+        for (const selector of actions) {
+          await page.goto(url)
+          const action = page.locator(selector)
+          const href = await action.getAttribute('href')
+          const destination = new URL(href, ORIGIN)
+          assert.equal(destination.searchParams.get('product'), cfg.guide.request_product)
+          assert.equal(destination.hash, '#request')
+          await action.click()
+          await page.waitForURL(destination.href)
+          assert(await page.locator('#request form').isVisible())
+          const expected = cfg.guide.request_product ? 'Изделие: ' + cfg.guide.request_product : ''
+          assert.equal(await page.locator('#rf-task').inputValue(), expected)
+          await page.locator('#rf-task').fill('Моя лабораторная задача')
+          assert.equal(await page.locator('#rf-task').inputValue(), 'Моя лабораторная задача')
+          assert(!(await page.locator('#rf-consent').isChecked()))
+          assert(await page.locator('#form-submit-button').isDisabled())
+          solutionVisits++
+        }
+        console.log(cfg.path, width, 'px OK')
+      }
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })

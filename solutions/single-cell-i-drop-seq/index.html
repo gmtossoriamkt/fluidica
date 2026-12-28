@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оборудование для single-cell и drop-seq: подборка - Fluidica</title>
-<meta name="description" content="Материалы блога о роли насосов в single-cell и капельной микрофлюидике и разделы каталога Fluidica с приборами и расходными материалами.">
+<title>Оборудование для single-cell и Drop-seq - Fluidica</title>
+<meta name="description" content="Оборудование для капельного single-cell и Drop-seq: насосы, чипы, регистрация потока и расходники. Что указать при подборе лабораторного стенда.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/solutions/single-cell-i-drop-seq/">
-<meta property="og:title" content="Оборудование для single-cell и drop-seq: подборка - Fluidica">
-<meta property="og:description" content="Материалы блога о роли насосов в single-cell и капельной микрофлюидике и разделы каталога Fluidica с приборами и расходными материалами.">
+<meta property="og:title" content="Оборудование для single-cell и Drop-seq - Fluidica">
+<meta property="og:description" content="Оборудование для капельного single-cell и Drop-seq: насосы, чипы, регистрация потока и расходники. Что указать при подборе лабораторного стенда.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/solutions/single-cell-i-drop-seq/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,33 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .blog-more{display:flex;justify-content:center;margin-top:28px;}
+  .blog-more[hidden],.blog-grid .blog-card[hidden]{display:none !important;}
+  .blog-more button{
+    border:1px solid var(--line);border-radius:9px;padding:12px 22px;
+    background:var(--white);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;
+  }
+  .blog-more button:hover{border-color:var(--primary-2);}
+  .blog-more button:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+
+  #selection,#catalog,#posts{scroll-margin-top:96px;}
+  .solution-guide{background:var(--white);}
+  .breadcrumb [aria-current="page"]{color:rgba(255,255,255,.82);}
+  .solution-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 12px;}
+  .solution-guide p,.solution-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .solution-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .solution-guide .guide-card,.solution-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .solution-guide .guide-card p{margin:0 0 14px;}
+  .solution-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .solution-guide .guide-links a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;min-height:44px;display:inline-flex;align-items:center;}
+  .solution-guide .guide-brief{margin-top:24px;}
+  .solution-guide .guide-brief ul{margin:12px 0 20px;padding-left:22px;}
+  .solution-guide .btn-primary,.hero-actions a,.final-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  .solution-guide a:focus-visible,.hero-actions a:focus-visible,.final-actions a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+  @media(max-width:960px){.solution-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:640px){.solution-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -298,42 +325,48 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Оборудование для задачи: Single-cell и drop-seq",
+          "name": "Оборудование для капельных single-cell и Drop-seq",
           "item": "https://fluidica.ru/solutions/single-cell-i-drop-seq/"
         }
       ]
     },
     {
       "@type": "CollectionPage",
-      "name": "Оборудование для задачи: Single-cell и drop-seq",
-      "description": "Материалы блога о роли насосов в single-cell и капельной микрофлюидике и разделы каталога Fluidica с приборами и расходными материалами.",
+      "name": "Оборудование для капельных single-cell и Drop-seq",
+      "description": "Оборудование для капельного single-cell и Drop-seq: насосы, чипы, регистрация потока и расходники. Что указать при подборе лабораторного стенда.",
       "url": "https://fluidica.ru/solutions/single-cell-i-drop-seq/",
       "inLanguage": "ru",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 4,
+        "numberOfItems": 5,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
+            "name": "Капельная микрофлюидика в single-cell: как читать данные",
+            "url": "https://fluidica.ru/blog/kapli-single-cell-kak-chitat-dannye/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "name": "Шприцевые насосы для single-cell и капельной микрофлюидики",
             "url": "https://fluidica.ru/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "name": "Перистальтические насосы для single-cell и капельной микрофлюидики",
             "url": "https://fluidica.ru/blog/peristalticheskie-nasosy-single-cell-kapelnaya-mikroflyuidika/"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "name": "Как выбрать шприцевые насосы: чек-лист параметров",
             "url": "https://fluidica.ru/blog/kak-vybrat-shpricevye-nasosy-cheklist-parametrov/"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "name": "Калибровка и валидация шприцевых насосов: как проверить фактический расход",
             "url": "https://fluidica.ru/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/"
           }
@@ -370,22 +403,86 @@
     <div class="hero-inner">
       <nav class="breadcrumb" aria-label="Хлебные крошки">
         <a href="/">Главная</a><span>/</span>
-        <a href="javascript:void(0)" data-scroll="top">Оборудование для задачи: Single-cell и drop-seq</a>
+        <span aria-current="page">Оборудование для капельных single-cell и Drop-seq</span>
       </nav>
-      <span class="eyebrow">Подборка</span>
-      <h1>Оборудование для задачи: Single-cell и drop-seq</h1>
-      <p class="hero-sub">Материалы блога о роли насосов в single-cell и капельной микрофлюидике и разделы каталога Fluidica с приборами и расходными материалами.</p>
+      <span class="eyebrow">Подбор оборудования</span>
+      <h1>Оборудование для капельных single-cell и Drop-seq</h1>
+      <p class="hero-sub">Подбор оборудования для капельной части single-cell исследований: согласование насосов, чипа, расходников и способа наблюдения. Не заменяет выбор и валидацию исследовательского протокола.</p>
+      <div class="hero-actions">
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B5%D0%BD%D0%B4#request" class="btn-primary">Подобрать стенд для single-cell</a>
+        <a href="#catalog" class="btn-ghost">Посмотреть оборудование</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solution-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Подбор оборудования для капельного этапа</h2>
+        <p class="section-desc">Для single-cell важно различать инженерную комплектацию стенда, исследовательский протокол и последующий анализ. При выборе оборудования уточните, какая часть системы требуется лаборатории и что уже есть.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Подача и чип</h3>
+          <p>Уточните существующий формат чипа, присоединения, требуемые независимые каналы, ограничения по расходу и допустимому режиму. Подбирайте насосы и расходные компоненты как согласованный комплект, а не по общему названию.</p>
+          <div class="guide-links"><a href="/pumps/syringe/">Шприцевые насосы для лаборатории</a><a href="/pumps/peristaltic/">Лабораторные перистальтические насосы</a><a href="/chips/">Микрофлюидные чипы на заказ</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Наблюдение и контроль</h3>
+          <p>Укажите, какие данные нужно сохранять, какие оптические компоненты уже используются и как результаты контроля сопоставляются с настройками оборудования. Возможность записи данных зависит от конкретной конфигурации и интерфейсов.</p>
+          <div class="guide-links"><a href="/microscopes/">Микроскопы</a><a href="/blog/kapli-single-cell-kak-chitat-dannye/">Капельная микрофлюидика в single-cell: как читать данные</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Расходники и границы поставки</h3>
+          <p>Согласуйте перечень расходных материалов, соединений, принадлежностей и документов для конкретного стенда. Капельная станция не означает автоматически готовность полного Drop-seq процесса или соответствие конкретному исследовательскому протоколу.</p>
+          <div class="guide-links"><a href="/stations/">Микрофлюидные станции для лаборатории</a><a href="/consumables/">Расходные материалы для микрофлюидики</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Что указать в запросе на подбор</h3>
+        <ul><li>Исследовательская задача и требуемая инженерная часть: весь стенд или отдельные узлы.</li><li>Модель имеющегося чипа и оборудования, формат соединений, требуемые каналы и рабочие ограничения.</li><li>Состав комплекта, требования к регистрации наблюдений и проверке согласованных параметров.</li></ul>
+        <p>Оборудование и расходники подбираются по конкретным требованиям. Необходимые лабораторные протоколы, разрешения и проверка аналитического результата остаются самостоятельными этапами.</p>
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B5%D0%BD%D0%B4#request" class="btn-primary">Подобрать стенд для single-cell</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Каталог</span>
+        <h2>Приборы и расходные материалы Fluidica</h2>
+      </div>
+      <div class="product-grid">
+        <a href="/stations/" class="product-card">
+          <span class="product-name">Микрофлюидные станции для лаборатории</span>
+        </a>
+        <a href="/pumps/syringe/" class="product-card">
+          <span class="product-name">Шприцевые насосы для лаборатории</span>
+        </a>
+        <a href="/pumps/peristaltic/" class="product-card">
+          <span class="product-name">Лабораторные перистальтические насосы</span>
+        </a>
+        <a href="/chips/" class="product-card">
+          <span class="product-name">Микрофлюидные чипы на заказ</span>
+        </a>
+        <a href="/consumables/" class="product-card">
+          <span class="product-name">Расходные материалы для микрофлюидики</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="posts">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <span class="section-label">Материалы блога</span>
         <h2>Статьи по теме</h2>
         <p class="section-desc">Выбор, запуск и проверка оборудования: материалы блога.</p>
       </div>
-      <div class="blog-grid" data-reveal>
+      <div class="blog-grid">
+        <a href="/blog/kapli-single-cell-kak-chitat-dannye/" class="blog-card"><div class="blog-card-meta"><span>24 декабря 2026</span><span>~11 мин чтения</span><span>Обзор</span></div><h3 class="blog-card-title">Капельная микрофлюидика в single-cell: как читать данные</h3><p class="blog-card-excerpt">Анализ одиночных клеток (single-cell): как читать видео капель, штрихкоды и итоговые профили, учитывать пустые и двойные события. Пример расчёта.</p><span class="blog-card-link">Читать статью →</span></a>
         <a href="/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/" class="blog-card">
           <div class="blog-card-meta">
             <span>17 сентября 2026</span>
@@ -430,39 +527,13 @@
     </div>
   </section>
 
-  <section class="section section-surface" id="catalog">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <span class="section-label">Каталог</span>
-        <h2>Приборы и расходные материалы Fluidica</h2>
-      </div>
-      <div class="product-grid" data-reveal>
-        <a href="/stations/" class="product-card">
-          <span class="product-name">Станции для микрофлюидики</span>
-        </a>
-        <a href="/pumps/syringe/" class="product-card">
-          <span class="product-name">Шприцевые насосы на заказ</span>
-        </a>
-        <a href="/pumps/peristaltic/" class="product-card">
-          <span class="product-name">Перистальтические насосы</span>
-        </a>
-        <a href="/chips/" class="product-card">
-          <span class="product-name">Микрофлюидные чипы на заказ</span>
-        </a>
-        <a href="/consumables/" class="product-card">
-          <span class="product-name">Расходка для микрофлюидики</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="final-cta">
     <div class="wrap">
-      <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <h2>Обсудите комплектацию под вашу задачу</h2>
+      <p class="section-desc">Укажите нужную часть стенда, имеющиеся компоненты и требования к контролю. Обсудим инженерную комплектацию.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
-        <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B5%D0%BD%D0%B4#request" class="btn-primary">Подобрать стенд для single-cell</a>
+        <a href="/#request" class="btn-ghost">Задать другой вопрос</a>
       </div>
     </div>
   </section>
