@@ -8,6 +8,7 @@ const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
 const microscopeProducts = require('../data/products.json').filter(product => product.category_slug === 'microscopes')
+const pumpProducts = require('../data/products.json').filter(product => product.category_slug === 'devices' && product.slug !== 'nasos-1-kanalnyy-v-sbore')
 const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'razrabotka-kastomnoy-konfiguratsii', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
@@ -32,6 +33,7 @@ async function checks() {
   let stationDetailVisits = 0
   let serviceDetailVisits = 0
   let microscopeDetailVisits = 0
+  let pumpDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -188,8 +190,8 @@ async function checks() {
       }
       // All five actual stations: follow the visible price card into its
       // individual buyer guide, then the unchanged protected product request.
-      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts]) {
-        await page.goto(ORIGIN + '/' + product.category_slug + '/')
+      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts, ...pumpProducts]) {
+        await page.goto(ORIGIN + (product.slug.startsWith('peristalticheskiy-') ? '/pumps/peristaltic/' : '/' + product.category_slug + '/'))
         const productPath = '/product/' + product.slug + '/'
         if (product.category_slug === 'microscopes') {
           await page.locator('.hero-actions a[href="#products"]').click()
@@ -225,15 +227,16 @@ async function checks() {
         assert(await page.locator('#form-submit-button').isDisabled())
         if (product.category_slug === 'stations') stationDetailVisits++
         else if (product.category_slug === 'services') serviceDetailVisits++
-        else microscopeDetailVisits++
+        else if (product.category_slug === 'microscopes') microscopeDetailVisits++
+        else pumpDetailVisits++
       }
-      console.log('Station, service and microscope product guides', width, 'px OK')
+      console.log('Station, service, microscope and pump product guides', width, 'px OK')
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
