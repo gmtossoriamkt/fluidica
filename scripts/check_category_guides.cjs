@@ -7,6 +7,7 @@ const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
+const microscopeProducts = require('../data/products.json').filter(product => product.category_slug === 'microscopes')
 const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'razrabotka-kastomnoy-konfiguratsii', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
@@ -30,6 +31,7 @@ async function checks() {
   let fullPhotoVisits = 0
   let stationDetailVisits = 0
   let serviceDetailVisits = 0
+  let microscopeDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -186,10 +188,16 @@ async function checks() {
       }
       // All five actual stations: follow the visible price card into its
       // individual buyer guide, then the unchanged protected product request.
-      for (const product of [...stationProducts, ...serviceProducts]) {
+      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts]) {
         await page.goto(ORIGIN + '/' + product.category_slug + '/')
         const productPath = '/product/' + product.slug + '/'
-        await page.locator('#products .product-card[href="' + productPath + '"]').click()
+        if (product.category_slug === 'microscopes') {
+          await page.locator('.hero-actions a[href="#products"]').click()
+          assert.equal(await page.locator('#selection .microscope-compare li').count(), microscopeProducts.length)
+          await page.locator('#selection .microscope-compare a[href="' + productPath + '"]').click()
+        } else {
+          await page.locator('#products .product-card[href="' + productPath + '"]').click()
+        }
         await page.waitForURL(ORIGIN + productPath)
         await page.evaluate(() => document.fonts.ready)
         assert.equal(await page.locator('h1').innerText(), product.name)
@@ -216,15 +224,16 @@ async function checks() {
         assert(!(await page.locator('#rf-consent').isChecked()))
         assert(await page.locator('#form-submit-button').isDisabled())
         if (product.category_slug === 'stations') stationDetailVisits++
-        else serviceDetailVisits++
+        else if (product.category_slug === 'services') serviceDetailVisits++
+        else microscopeDetailVisits++
       }
-      console.log('Station and service product guides', width, 'px OK')
+      console.log('Station, service and microscope product guides', width, 'px OK')
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
