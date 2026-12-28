@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Обучение базовое (полдня) — Fluidica</title>
-<meta name="description" content="Обучение базовое (полдня) — 20 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta name="description" content="Обучение базовое (полдня) — 20 000 ₽. Базовое обучение работе с микрофлюидным оборудованием: полдня, программа по составу установки и опыту участников.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/obuchenie-bazovoe-poldnya/">
 <meta property="og:title" content="Обучение базовое (полдня) — Fluidica">
-<meta property="og:description" content="Обучение базовое (полдня) — 20 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta property="og:description" content="Обучение базовое (полдня) — 20 000 ₽. Базовое обучение работе с микрофлюидным оборудованием: полдня, программа по составу установки и опыту участников.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/obuchenie-bazovoe-poldnya/">
 <meta property="og:locale" content="ru_RU">
@@ -279,6 +279,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -287,7 +298,7 @@
     {
       "@type": "Product",
       "name": "Обучение базовое (полдня)",
-      "description": "Обучение базовое (полдня) — 20 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.",
+      "description": "Обучение базовое (полдня) — 20 000 ₽. Базовое обучение работе с микрофлюидным оборудованием: полдня, программа по составу установки и опыту участников.",
       "url": "https://fluidica.ru/product/obuchenie-bazovoe-poldnya/",
       "offers": {
         "@type": "Offer",
@@ -357,10 +368,31 @@
         <span class="price-label">Цена</span>
         <span class="price-value">20 000 ₽</span>
       </div>
-      <p class="hero-sub">Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи. Уточним детали и сроки после заявки.</p>
+      <p class="hero-sub">Базовое обучение работе с микрофлюидным оборудованием: полдня, программа по составу установки и опыту участников.</p>
       <div class="hero-actions">
-        <a href="/?product=%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20(%D0%BF%D0%BE%D0%BB%D0%B4%D0%BD%D1%8F)#request" class="btn-primary">Уточнить комплектацию</a>
-        <a href="/services/" class="btn-ghost">Все товары категории</a>
+        <a href="/?product=%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20(%D0%BF%D0%BE%D0%BB%D0%B4%D0%BD%D1%8F)#request" class="btn-primary">Запросить программу обучения</a>
+        <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подготовка заявки</span>
+        <h2 id="before-order-title">Как подготовить базовое обучение на полдня</h2>
+        <p class="section-desc">Этот формат стоит рассмотреть для знакомства с конкретным оборудованием и повседневными операциями. Программу предварительно согласуют.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Участники</h3><p>Число сотрудников, их опыт и сменный график.</p></div>
+        <div class="order-guide-card"><h3>Установка</h3><p>Название приборов и доступные инструкции, условия доступа, конфигурация рабочего места.</p></div>
+        <div class="order-guide-card"><h3>Задачи</h3><p>Какие операции нужно разобрать: подготовка, обычная работа, завершение сеанса, обращение с расходниками.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Запросите перечень тем, формат занятия, требования к рабочему месту и порядок передачи материалов. Длительность в каталоге — полдня, состав программы и возможный выезд уточняются.</p>
+        <div class="order-guide-links"><a href="/product/obuchenie-rasshirennoe-2-dnya/">Сравнить с расширенным обучением</a><a href="/product/puskonaladka-na-meste/">Пусконаладка на месте</a></div>
+        <a href="/?product=%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20(%D0%BF%D0%BE%D0%BB%D0%B4%D0%BD%D1%8F)#request" class="btn-primary">Запросить программу обучения</a>
       </div>
     </div>
   </section>
@@ -391,9 +423,9 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Укажите исходные данные и требуемый результат. Состав услуги, условия выполнения и сроки согласуются перед заказом.</p>
       <div class="final-actions">
-        <a href="/?product=%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20(%D0%BF%D0%BE%D0%BB%D0%B4%D0%BD%D1%8F)#request" class="btn-primary">Уточнить комплектацию</a>
+        <a href="/?product=%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B5%20(%D0%BF%D0%BE%D0%BB%D0%B4%D0%BD%D1%8F)#request" class="btn-primary">Запросить программу обучения</a>
         <a href="/services/" class="btn-ghost">Смотреть категорию</a>
       </div>
     </div>
