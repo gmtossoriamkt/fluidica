@@ -1,11 +1,15 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const queue=require('../data/daily.json')
+const {snapshotArticle,assertPublishedArticle,normalize}=require('./daily-expect.cjs')
 const origin='https://fluidica.ru'
 const slug=process.env.SLUG
 const item=queue.find(a=>a.slug===slug)
 const key=fs.readdirSync('.').find(f=>/^[a-f0-9]{32}\.txt$/.test(f)).slice(0,-4)
 const route='/blog/'+(slug||'chto-takoe-mikroflyuidika')+'/'
+const expected=snapshotArticle(fs.readFileSync(route.slice(1)+'index.html','utf8'))
+assert.equal(expected.canonical,origin+route)
+if(item)assert(expected.faqNames.length>0,'released article has no FAQ')
 const get=async path=>{
  const res=await fetch(origin+path,{signal:AbortSignal.timeout(15000)})
  assert.equal(res.status,200,path)
@@ -15,7 +19,8 @@ async function live(){
  for(let i=0;i<32;i++){
    try{
      const [home,blog,article,map,robots,token]=await Promise.all(['/','/blog/',route,'/sitemap.xml','/robots.txt','/'+key+'.txt'].map(get))
-     assert(home.includes('Fluidica')&&blog.includes('href="'+route+'"')&&article.includes('href="'+origin+route+'"'))
+     assert(home.includes('Fluidica')&&blog.includes('href="'+route+'"'))
+     assertPublishedArticle(expected,snapshotArticle(article))
      assert(map.includes('<loc>'+origin+route+'</loc>')&&robots.includes('Sitemap: '+origin+'/sitemap.xml')&&token.trim()===key)
      const hidden=await fetch(origin+'/data/daily.json',{signal:AbortSignal.timeout(12000)})
      assert.equal(hidden.status,404,'queue exposure')
@@ -37,9 +42,23 @@ async function live(){
        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width)
        if(path===route){
          assert(await p.locator('.article-body p').first().isVisible())
-         if(item){
-           assert.equal(await p.locator('h1').innerText(),item.title)
-           assert.equal(await p.locator('.article-body h3').count(),item.faq.length)
+         assertPublishedArticle(expected,snapshotArticle(await p.content()))
+         assert.equal(normalize(await p.locator('h1').innerText()),expected.h1)
+         if(expected.faqNames.length){
+           const faqHeadings=await p.locator('.article-body h2, .article-body h3').evaluateAll(elements=>{
+             let inFaq=false
+             const questions=[]
+             for(const element of elements){
+               const text=element.innerText.replace(/\s+/gu,' ').trim()
+               if(element.tagName==='H2')inFaq=text==='Частые вопросы'
+               else if(inFaq){
+                 if(!element.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))throw Error('FAQ heading hidden: '+text)
+                 questions.push(text)
+               }
+             }
+             return questions
+           })
+           assert.deepEqual(faqHeadings,expected.faqNames,'rendered FAQ differs from released article')
          }
        }else if(item)assert(await p.locator('a.blog-card[href="'+route+'"]').first().isVisible())
      }

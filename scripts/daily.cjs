@@ -150,3 +150,6 @@ if(process.argv[2]==='check'){
  console.log(result)
  for(const [key,value] of Object.entries(result))fs.appendFileSync(process.env.GITHUB_OUTPUT,key+'='+value+'\n')
 }
+
+// Export the actual generator for the network-free live-verifier regression test.
+module.exports = { render }

@@ -26,6 +26,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/daily.cjs check
+      - run: node --test scripts/daily-live.test.cjs
   publish:
     if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     needs: preview
