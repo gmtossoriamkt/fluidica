@@ -341,6 +341,15 @@
         <h2>Все материалы</h2>
         <p class="section-desc">47 статей — обновляем по мере выхода новых материалов.</p>
       </div>
+      <div id="blog-search" hidden>
+        <label for="blog-search-input">Найти статью</label>
+        <div class="blog-search-fields">
+          <input type="search" id="blog-search-input" placeholder="Например, шприцевой насос" maxlength="120" autocomplete="off" spellcheck="false" aria-controls="blog-posts" aria-describedby="blog-search-count">
+          <button type="button" id="blog-search-clear">Очистить</button>
+        </div>
+        <p id="blog-search-count" role="status" aria-live="polite"></p>
+        <p id="blog-search-empty" hidden>По этому запросу ничего не найдено. Попробуйте другое слово или очистите поиск.</p>
+      </div>
       <div class="blog-grid">
         <a href="/blog/sravnenie-stantsiy-rossiya-kitay-es/" class="blog-card"><div class="blog-card-meta"><span>28 декабря 2026</span><span>~15 мин чтения</span><span>Сравнение</span></div><h3 class="blog-card-title">Микрофлюидные станции из России, Китая и ЕС</h3><p class="blog-card-excerpt">Как сравнить микрофлюидные станции из России, Китая и ЕС: независимые каналы, расход, комплектность, ПО, сервис и стоимость владения. Таблица и чек-лист.</p><span class="blog-card-link">Читать статью →</span></a>
         <a href="/blog/oshibki-mikroflyuidnogo-stenda/" class="blog-card"><div class="blog-card-meta"><span>25 декабря 2026</span><span>~12 мин чтения</span><span>Разбор</span></div><h3 class="blog-card-title">Ошибки микрофлюидики: как найти причину нестабильного потока</h3><p class="blog-card-excerpt">Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.</p><span class="blog-card-link">Читать статью →</span></a>
@@ -749,31 +758,7 @@
       <div class="blog-more" hidden>
         <button type="button" aria-expanded="false" aria-controls="blog-posts">Показать все статьи</button>
       </div>
-      <script>
-        (function () {
-          var grid = document.querySelector('#posts .blog-grid');
-          grid.id = 'blog-posts';
-          var more = grid.nextElementSibling;
-          var button = more.querySelector('button');
-          var cards = Array.from(grid.querySelectorAll('.blog-card'));
-          if (cards.length <= 5) return;
-          function setExpanded(expanded) {
-            cards.forEach(function (card, index) { card.hidden = !expanded && index >= 5; });
-            button.setAttribute('aria-expanded', String(expanded));
-            button.textContent = expanded ? 'Свернуть до 5 статей' : 'Показать все статьи';
-          }
-          setExpanded(false);
-          more.hidden = false;
-          button.addEventListener('click', function () {
-            var expanded = button.getAttribute('aria-expanded') !== 'true';
-            setExpanded(expanded);
-            if (!expanded) {
-              var bounds = button.getBoundingClientRect();
-              if (bounds.top < 0 || bounds.bottom > window.innerHeight) button.scrollIntoView({block: 'nearest'});
-            }
-          });
-        })();
-      </script>
+      <script src="/js/blog-search.js" defer></script>
     </div>
   </section>
 
