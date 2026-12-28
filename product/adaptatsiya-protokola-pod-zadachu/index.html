@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Адаптация протокола под задачу — Fluidica</title>
-<meta name="description" content="Адаптация протокола под задачу — 24 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta name="description" content="Адаптация протокола под задачу — 24 000 ₽. Инженерная адаптация рабочего протокола под лабораторную установку: согласуем исходный процесс и критерии результата.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/adaptatsiya-protokola-pod-zadachu/">
 <meta property="og:title" content="Адаптация протокола под задачу — Fluidica">
-<meta property="og:description" content="Адаптация протокола под задачу — 24 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta property="og:description" content="Адаптация протокола под задачу — 24 000 ₽. Инженерная адаптация рабочего протокола под лабораторную установку: согласуем исходный процесс и критерии результата.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/adaptatsiya-protokola-pod-zadachu/">
 <meta property="og:locale" content="ru_RU">
@@ -279,6 +279,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -287,7 +298,7 @@
     {
       "@type": "Product",
       "name": "Адаптация протокола под задачу",
-      "description": "Адаптация протокола под задачу — 24 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.",
+      "description": "Адаптация протокола под задачу — 24 000 ₽. Инженерная адаптация рабочего протокола под лабораторную установку: согласуем исходный процесс и критерии результата.",
       "url": "https://fluidica.ru/product/adaptatsiya-protokola-pod-zadachu/",
       "offers": {
         "@type": "Offer",
@@ -357,10 +368,31 @@
         <span class="price-label">Цена</span>
         <span class="price-value">24 000 ₽</span>
       </div>
-      <p class="hero-sub">Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи. Уточним детали и сроки после заявки.</p>
+      <p class="hero-sub">Инженерная адаптация рабочего протокола под лабораторную установку: согласуем исходный процесс и критерии результата.</p>
       <div class="hero-actions">
-        <a href="/?product=%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83#request" class="btn-primary">Уточнить комплектацию</a>
-        <a href="/services/" class="btn-ghost">Все товары категории</a>
+        <a href="/?product=%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83#request" class="btn-primary">Запросить обсуждение протокола</a>
+        <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подготовка заявки</span>
+        <h2 id="before-order-title">Что подготовить для адаптации протокола</h2>
+        <p class="section-desc">Если исходный порядок работы нужно перенести на другую установку или адаптировать под приборы лаборатории, важно описать исходный процесс и ограничения.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Исходные материалы</h3><p>Версия протокола без конфиденциальных данных, список оборудования, цель изменения и технические ограничения.</p></div>
+        <div class="order-guide-card"><h3>Различия</h3><p>Какие узлы, материалы, способы измерения и последовательности отличаются между исходной и целевой установками.</p></div>
+        <div class="order-guide-card"><h3>Результат</h3><p>Что нужно получить на выходе: перечень изменений, согласованную редакцию рабочего документа или план проверки.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>До начала работ согласуйте объём документации, ответственность за проверку результатов и критерии приёмки. Услуга не является подтверждением клинической применимости, валидации или соблюдения специальных нормативных требований.</p>
+        <div class="order-guide-links"><a href="/product/razrabotka-kastomnoy-konfiguratsii/">Подбор конфигурации стенда</a><a href="/product/obuchenie-rasshirennoe-2-dnya/">Расширенное обучение</a></div>
+        <a href="/?product=%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83#request" class="btn-primary">Запросить обсуждение протокола</a>
       </div>
     </div>
   </section>
@@ -391,9 +423,9 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Укажите исходные данные и требуемый результат. Состав услуги, условия выполнения и сроки согласуются перед заказом.</p>
       <div class="final-actions">
-        <a href="/?product=%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83#request" class="btn-primary">Уточнить комплектацию</a>
+        <a href="/?product=%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83#request" class="btn-primary">Запросить обсуждение протокола</a>
         <a href="/services/" class="btn-ghost">Смотреть категорию</a>
       </div>
     </div>

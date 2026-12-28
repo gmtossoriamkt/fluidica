@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Пусконаладка на месте — Fluidica</title>
-<meta name="description" content="Пусконаладка на месте — 16 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta name="description" content="Пусконаладка на месте — 16 000 ₽. Пусконаладка микрофлюидной установки в лаборатории: согласуем состав оборудования, место, условия запуска и проверку.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/puskonaladka-na-meste/">
 <meta property="og:title" content="Пусконаладка на месте — Fluidica">
-<meta property="og:description" content="Пусконаладка на месте — 16 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta property="og:description" content="Пусконаладка на месте — 16 000 ₽. Пусконаладка микрофлюидной установки в лаборатории: согласуем состав оборудования, место, условия запуска и проверку.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/puskonaladka-na-meste/">
 <meta property="og:locale" content="ru_RU">
@@ -279,6 +279,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -287,7 +298,7 @@
     {
       "@type": "Product",
       "name": "Пусконаладка на месте",
-      "description": "Пусконаладка на месте — 16 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.",
+      "description": "Пусконаладка на месте — 16 000 ₽. Пусконаладка микрофлюидной установки в лаборатории: согласуем состав оборудования, место, условия запуска и проверку.",
       "url": "https://fluidica.ru/product/puskonaladka-na-meste/",
       "offers": {
         "@type": "Offer",
@@ -357,10 +368,31 @@
         <span class="price-label">Цена</span>
         <span class="price-value">16 000 ₽</span>
       </div>
-      <p class="hero-sub">Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи. Уточним детали и сроки после заявки.</p>
+      <p class="hero-sub">Пусконаладка микрофлюидной установки в лаборатории: согласуем состав оборудования, место, условия запуска и проверку.</p>
       <div class="hero-actions">
-        <a href="/?product=%D0%9F%D1%83%D1%81%D0%BA%D0%BE%D0%BD%D0%B0%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5#request" class="btn-primary">Уточнить комплектацию</a>
-        <a href="/services/" class="btn-ghost">Все товары категории</a>
+        <a href="/?product=%D0%9F%D1%83%D1%81%D0%BA%D0%BE%D0%BD%D0%B0%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5#request" class="btn-primary">Согласовать пусконаладку</a>
+        <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подготовка заявки</span>
+        <h2 id="before-order-title">Что подготовить к выезду инженера</h2>
+        <p class="section-desc">Если комплект уже доставлен, перечислите компоненты и состояние установки, чтобы согласовать границы пусконаладки.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Оборудование</h3><p>Модели насоса и остальных узлов, состояние монтажа, доступные инструкции и комплектующие.</p></div>
+        <div class="order-guide-card"><h3>Площадка</h3><p>Город и адрес лаборатории, правила доступа, доступные подключения и ответственный специалист.</p></div>
+        <div class="order-guide-card"><h3>Приёмка</h3><p>Какие функции надо продемонстрировать, при каких режимах и как зафиксировать результат.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Уточните, входит ли в предложение выезд, монтаж, проверка и обучение, нужны ли дополнительные материалы. Срок и транспортные расходы согласуются отдельно до заказа.</p>
+        <div class="order-guide-links"><a href="/product/obuchenie-bazovoe-poldnya/">Базовое обучение пользователей</a><a href="/product/kalibrovka-raskhoda/">Проверка расхода насоса</a></div>
+        <a href="/?product=%D0%9F%D1%83%D1%81%D0%BA%D0%BE%D0%BD%D0%B0%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5#request" class="btn-primary">Согласовать пусконаладку</a>
       </div>
     </div>
   </section>
@@ -391,9 +423,9 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Укажите исходные данные и требуемый результат. Состав услуги, условия выполнения и сроки согласуются перед заказом.</p>
       <div class="final-actions">
-        <a href="/?product=%D0%9F%D1%83%D1%81%D0%BA%D0%BE%D0%BD%D0%B0%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5#request" class="btn-primary">Уточнить комплектацию</a>
+        <a href="/?product=%D0%9F%D1%83%D1%81%D0%BA%D0%BE%D0%BD%D0%B0%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5#request" class="btn-primary">Согласовать пусконаладку</a>
         <a href="/services/" class="btn-ghost">Смотреть категорию</a>
       </div>
     </div>

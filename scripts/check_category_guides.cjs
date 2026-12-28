@@ -7,6 +7,7 @@ const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
+const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'razrabotka-kastomnoy-konfiguratsii', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
 const TYPES = {
@@ -28,6 +29,7 @@ async function checks() {
   let renderedThumbnails = 0
   let fullPhotoVisits = 0
   let stationDetailVisits = 0
+  let serviceDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -184,8 +186,8 @@ async function checks() {
       }
       // All five actual stations: follow the visible price card into its
       // individual buyer guide, then the unchanged protected product request.
-      for (const product of stationProducts) {
-        await page.goto(ORIGIN + '/stations/')
+      for (const product of [...stationProducts, ...serviceProducts]) {
+        await page.goto(ORIGIN + '/' + product.category_slug + '/')
         const productPath = '/product/' + product.slug + '/'
         await page.locator('#products .product-card[href="' + productPath + '"]').click()
         await page.waitForURL(ORIGIN + productPath)
@@ -213,15 +215,16 @@ async function checks() {
         assert.equal(await page.locator('#rf-task').inputValue(), 'Уточнить состав и параметры')
         assert(!(await page.locator('#rf-consent').isChecked()))
         assert(await page.locator('#form-submit-button').isDisabled())
-        stationDetailVisits++
+        if (product.category_slug === 'stations') stationDetailVisits++
+        else serviceDetailVisits++
       }
-      console.log('Station product guides', width, 'px OK')
+      console.log('Station and service product guides', width, 'px OK')
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
