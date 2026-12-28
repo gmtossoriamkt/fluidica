@@ -1,0 +1,314 @@
+{
+  "nasos-1-kanalnyy-v-sbore": {
+    "source": "product/nasos-1-kanalnyy-v-sbore/pump.webp",
+    "source_sha256": "1b300581aff778cfcdf232f87185c6293e56bac43ec7a4f8040022601f800fc9",
+    "path": "product/nasos-1-kanalnyy-v-sbore/catalog-thumb.webp",
+    "sha256": "3e38e00b9133f5a3e6a0aa71a73b577f1e1466cdfecdda1023fb07fff492c927",
+    "width": 420,
+    "height": 280
+  },
+  "nasos-2-kanalnyy-v-sbore": {
+    "source": "product/nasos-2-kanalnyy-v-sbore/pump-2.webp",
+    "source_sha256": "0493b21f68abec379c3d142dd4a5bf96f5eb31f99b1cd7e727b494766844f10b",
+    "path": "product/nasos-2-kanalnyy-v-sbore/catalog-thumb.webp",
+    "sha256": "7ba017a3c6ad0d78663b9053acaec83b7d0b0cb8946d048e30f27f23101ce46f",
+    "width": 420,
+    "height": 280
+  },
+  "nasos-3-kanalnyy-v-sbore": {
+    "source": "product/nasos-3-kanalnyy-v-sbore/pump-3.webp",
+    "source_sha256": "778cdddfc0b31c124b0683df3b2ac14218732f66c856b8b7061146f6d50cb9d5",
+    "path": "product/nasos-3-kanalnyy-v-sbore/catalog-thumb.webp",
+    "sha256": "952c5faef524e52e08787a9f0cadfe92b3e7105049bf72675ca962aadfe39fa2",
+    "width": 280,
+    "height": 280
+  },
+  "nasos-vysokogo-davleniya-1-kan": {
+    "source": "product/nasos-vysokogo-davleniya-1-kan/nasos-vysokogo-davleniya-1-kan.webp",
+    "source_sha256": "1b300581aff778cfcdf232f87185c6293e56bac43ec7a4f8040022601f800fc9",
+    "path": "product/nasos-vysokogo-davleniya-1-kan/catalog-thumb.webp",
+    "sha256": "3e38e00b9133f5a3e6a0aa71a73b577f1e1466cdfecdda1023fb07fff492c927",
+    "width": 420,
+    "height": 280
+  },
+  "nasos-vysokogo-davleniya-3-kan": {
+    "source": "product/nasos-vysokogo-davleniya-3-kan/nasos-vysokogo-davleniya-3-kan.webp",
+    "source_sha256": "778cdddfc0b31c124b0683df3b2ac14218732f66c856b8b7061146f6d50cb9d5",
+    "path": "product/nasos-vysokogo-davleniya-3-kan/catalog-thumb.webp",
+    "sha256": "952c5faef524e52e08787a9f0cadfe92b3e7105049bf72675ca962aadfe39fa2",
+    "width": 280,
+    "height": 280
+  },
+  "nasos-s-avtonomnym-kontrollerom": {
+    "source": "product/nasos-s-avtonomnym-kontrollerom/nasos-s-avtonomnym-kontrollerom.webp",
+    "source_sha256": "d7cbe83cf79c50bcb75c2c02cafd119d3bda6c74a0a71d238e21628aeb4e61ac",
+    "path": "product/nasos-s-avtonomnym-kontrollerom/catalog-thumb.webp",
+    "sha256": "e9ab83974e95108ad7769647319e48f5fbe169404daa4b3cf3854d5a9593db78",
+    "width": 187,
+    "height": 280
+  },
+  "nasos-s-zhk-displeem-i-enkoderom": {
+    "source": "product/nasos-s-zhk-displeem-i-enkoderom/nasos-s-zhk-displeem-i-enkoderom.webp",
+    "source_sha256": "84bb03580c53ad450a8be69874d736a9344095cfead68e182e11d22886060875",
+    "path": "product/nasos-s-zhk-displeem-i-enkoderom/catalog-thumb.webp",
+    "sha256": "8968e6e5463996dc63bc908ffee75a2d2b396fd5ebef7bc418a2f65a36e50345",
+    "width": 420,
+    "height": 280
+  },
+  "nasos-dlya-vyazkikh-zhidkostey": {
+    "source": "product/nasos-dlya-vyazkikh-zhidkostey/nasos-dlya-vyazkikh-zhidkostey.webp",
+    "source_sha256": "316142106f53ca561ce185c7679cf2a9bc711c353107d1e9565602f496f54911",
+    "path": "product/nasos-dlya-vyazkikh-zhidkostey/catalog-thumb.webp",
+    "sha256": "08ee711867fb927890d6426e7b60a186ccc852dc75021c6d9807c773b94a126e",
+    "width": 420,
+    "height": 140
+  },
+  "nasos-termostatiruemyy": {
+    "source": "product/nasos-termostatiruemyy/nasos-termostatiruemyy.webp",
+    "source_sha256": "bb7b8ca2688a76639e17007aed14b46ee40ca29e6d6fe3856221c7267a532cd7",
+    "path": "product/nasos-termostatiruemyy/catalog-thumb.webp",
+    "sha256": "f0aff30e3cc2e32db9ae70d27e1916c698243c753d443bc6b4efeef1855c11e6",
+    "width": 280,
+    "height": 280
+  },
+  "peristalticheskiy-nasos-1-kan": {
+    "source": "product/peristalticheskiy-nasos-1-kan/nasos-peristalticheskiy-1-kanalnyy.webp",
+    "source_sha256": "4f8898b4541f8839f0ac55f6b6c0c10a6685b10df0ef36f7ef5ee8a95cbae580",
+    "path": "product/peristalticheskiy-nasos-1-kan/catalog-thumb.webp",
+    "sha256": "67fbd64c751e12054741efc457f92cd530a63b71243b2df238a922cb9923f7ee",
+    "width": 280,
+    "height": 280
+  },
+  "peristalticheskiy-mnogokanalnyy": {
+    "source": "product/peristalticheskiy-mnogokanalnyy/nasos-peristalticheskiy-mnogokanalnyy.webp",
+    "source_sha256": "37bc82e7a860c14ec6c6209e2339093a7699f0ade5ee06ce0edfb98c6387b06d",
+    "path": "product/peristalticheskiy-mnogokanalnyy/catalog-thumb.webp",
+    "sha256": "f7aa1025bf6a9d9ed5a994628a3725923126b2d3db32ea035555442891c8af1e",
+    "width": 280,
+    "height": 280
+  },
+  "usb-mikroskop-na-raspberry-pi": {
+    "source": "product/usb-mikroskop-na-raspberry-pi/usb-mikroskop-raspberry-pi.webp",
+    "source_sha256": "05bfbff2c7583a08bd43c64a24df0256c658d7766d3a38c3b86790212dbc578c",
+    "path": "product/usb-mikroskop-na-raspberry-pi/catalog-thumb.webp",
+    "sha256": "5b7172ef4adcdd4655a81f347d9e151d73bffe2451de315fba04f46c68f0c8e3",
+    "width": 420,
+    "height": 280
+  },
+  "mikroskop-s-sensornym-ekranom-7": {
+    "source": "product/mikroskop-s-sensornym-ekranom-7/mikroskop-s-sensornym-ekranom-7.webp",
+    "source_sha256": "b60e21c3788f429cd2164f52191bf4b1aba4acc82f4ce338ebad53693ade32ca",
+    "path": "product/mikroskop-s-sensornym-ekranom-7/catalog-thumb.webp",
+    "sha256": "9b97311188528a205a56e6521d7390251b65490d37a3f09d8f5528274d6d588e",
+    "width": 420,
+    "height": 280
+  },
+  "invertirovannyy-mikroskop": {
+    "source": "product/invertirovannyy-mikroskop/invertirovannyy-mikroskop.webp",
+    "source_sha256": "1eb7018f8a52ccea6b2a228b561d85258bb66f360194eb3fe3c006f979b3dd92",
+    "path": "product/invertirovannyy-mikroskop/catalog-thumb.webp",
+    "sha256": "b61a510f2fe30131f2e42cddb22435182d0cd4e825f15d4a1f940856077c5d7b",
+    "width": 420,
+    "height": 280
+  },
+  "mikroskop-s-motorizovannym-stolikom": {
+    "source": "product/mikroskop-s-motorizovannym-stolikom/mikroskop-s-motorizovannym-stolikom.webp",
+    "source_sha256": "894a5b6194eafdbd26f9482a311fba6cfd9aaf5ff476ee2df32858658b85e65e",
+    "path": "product/mikroskop-s-motorizovannym-stolikom/catalog-thumb.webp",
+    "sha256": "90930515ef83c48d970021a5fc2b87f66c1f10df59abf7e73f34479d4de9d04c",
+    "width": 420,
+    "height": 280
+  },
+  "mikroskop-fluorestsentnyy": {
+    "source": "product/mikroskop-fluorestsentnyy/mikroskop-fluorescentnyy.webp",
+    "source_sha256": "0d77ef2fff487173ffc41ec455017d644e7920632e49ed9ea8b9e4fbef0241d5",
+    "path": "product/mikroskop-fluorestsentnyy/catalog-thumb.webp",
+    "sha256": "7cc3445ce12aa4a285e2a19ef03da2d6b61450c82d3821d4afbc4701bca159d4",
+    "width": 306,
+    "height": 280
+  },
+  "stantsiya-kapelnoy-mikroflyuidiki": {
+    "source": "product/stantsiya-kapelnoy-mikroflyuidiki/stanciya-kapelnoy-mikrofluidiki.webp",
+    "source_sha256": "981670018c900d17ffa487b64c2d9fef7a193c62bd1be9ab74d7aa77795bc8ff",
+    "path": "product/stantsiya-kapelnoy-mikroflyuidiki/catalog-thumb.webp",
+    "sha256": "207498c61a7a4f36e3ea23c7077f961439ab87e862d27fea632d185304feef05",
+    "width": 420,
+    "height": 280
+  },
+  "stantsiya-perfuzii-kletok": {
+    "source": "product/stantsiya-perfuzii-kletok/stanciya-perfuzii-kletok.webp",
+    "source_sha256": "6f509ac43b51fb4751469fb6449be95e871b268420ef8722b2ac831d27f288ac",
+    "path": "product/stantsiya-perfuzii-kletok/catalog-thumb.webp",
+    "sha256": "88ea9bf1f61b658408681053d1d2f50c12248ab9f9dea535a4af618d32950eb9",
+    "width": 420,
+    "height": 280
+  },
+  "stantsiya-mikrosinteza": {
+    "source": "product/stantsiya-mikrosinteza/stanciya-mikrosinteza.webp",
+    "source_sha256": "58d6e70e67da37c80b1cf9b73c1ab44142d6fb0937c7cc1fcb990f4464bea55c",
+    "path": "product/stantsiya-mikrosinteza/catalog-thumb.webp",
+    "sha256": "c7b23b05424a7455b6437927e8feeed7a9e85e869469f13e427a7082c9f3958b",
+    "width": 420,
+    "height": 280
+  },
+  "polnyy-laboratornyy-kompleks": {
+    "source": "product/polnyy-laboratornyy-kompleks/polnyy-laboratornyy-kompleks.webp",
+    "source_sha256": "39334fbc6b3631710b112b1d40e00c7449c651cc0b79073f2cfa7a9ce8dee66b",
+    "path": "product/polnyy-laboratornyy-kompleks/catalog-thumb.webp",
+    "sha256": "cef3a85bfa42731d4137c82d332479b085c0a4f34e12be96639d0d29a424b845",
+    "width": 330,
+    "height": 280
+  },
+  "mobilnyy-polevoy-komplekt-keys": {
+    "source": "product/mobilnyy-polevoy-komplekt-keys/mobilnyy-polevoy-komplekt-keys.webp",
+    "source_sha256": "1d43565b3a43507632955348f1d576dd26d5614bfbd86fd0f2e026934a3118b9",
+    "path": "product/mobilnyy-polevoy-komplekt-keys/catalog-thumb.webp",
+    "sha256": "58281f87ab369ef9ca0fb99cb505587f21acada311090d8f51709262226e06be",
+    "width": 420,
+    "height": 280
+  },
+  "kit-nasosa-1-kanalnogo": {
+    "source": "product/kit-nasosa-1-kanalnogo/kit-nasosa-1-kanalnogo.webp",
+    "source_sha256": "93621a581f8f7ac055159f809cf0ecebfab6d0932587c1315f6015ea281dabc7",
+    "path": "product/kit-nasosa-1-kanalnogo/catalog-thumb.webp",
+    "sha256": "ab66ec281a6ff34a1e152ce1f3f606679893e5bc70d4311b5a00055660742e26",
+    "width": 420,
+    "height": 280
+  },
+  "kit-nasosa-3-kanalnogo": {
+    "source": "product/kit-nasosa-3-kanalnogo/kit-nasosa-3-kanalnogo.webp",
+    "source_sha256": "8afbd2642ca9e9d5d616e84d8f05e42f8ad1b124d9ba6171081fbc6d4e8865b3",
+    "path": "product/kit-nasosa-3-kanalnogo/catalog-thumb.webp",
+    "sha256": "7c84b77defeedf572896d53a8be00dcd2ee78332c430686160756d2dcf066cb3",
+    "width": 420,
+    "height": 280
+  },
+  "kit-mikroskopa": {
+    "source": "product/kit-mikroskopa/kit-mikroskopa.webp",
+    "source_sha256": "27d457570f0e188083f836c146aea5a14a6e9051f644a51d3a41eb690eb447ba",
+    "path": "product/kit-mikroskopa/catalog-thumb.webp",
+    "sha256": "738d0e17b134c12a39282c90b6593b159d013e429596e15d93177197cbe84ad0",
+    "width": 420,
+    "height": 280
+  },
+  "kit-elektroniki-prednastroennyy": {
+    "source": "product/kit-elektroniki-prednastroennyy/kit-elektroniki-prednastroennyy.webp",
+    "source_sha256": "8a9e1ba7cdbf00fcd2fb7ac424a6acb8e8ba874639b4e9798f63f4283cab52d4",
+    "path": "product/kit-elektroniki-prednastroennyy/catalog-thumb.webp",
+    "sha256": "b5bb9606845c2bb941e58b7e3bd2645b3259c270c5e3868267fbdb146dc2d1cd",
+    "width": 420,
+    "height": 280
+  },
+  "kit-apgreyda-do-3-kanalov": {
+    "source": "product/kit-apgreyda-do-3-kanalov/kit-apgreyda-do-3-kanalov.webp",
+    "source_sha256": "cf4b2ced097fb491b57db851606191cb5dd0d7a87645460d62905a9cf54abf03",
+    "path": "product/kit-apgreyda-do-3-kanalov/catalog-thumb.webp",
+    "sha256": "45f63eba289396b8c51b1984c15245ba20eb97b529ce00ac8fce41141aed060e",
+    "width": 420,
+    "height": 280
+  },
+  "remkomplekt-nasosa-zip": {
+    "source": "product/remkomplekt-nasosa-zip/remkomplekt-nasosa-zip.webp",
+    "source_sha256": "285244dab42b9a8b4ab7c468faf8487495e3cc668823365534e439d7365b75bf",
+    "path": "product/remkomplekt-nasosa-zip/catalog-thumb.webp",
+    "sha256": "98c1475a023863e31e72cb38e74f14a0737ccb23ef6eb3a6f266b82fbe27a795",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-trubok-assorti-fasovka": {
+    "source": "product/nabor-trubok-assorti-fasovka/nabor-trubok-assorti-fasovka.webp",
+    "source_sha256": "b42674706f7a22f5452f7729012f5f0c8f2e1947b83e74bc13b720a3daaaea75",
+    "path": "product/nabor-trubok-assorti-fasovka/catalog-thumb.webp",
+    "sha256": "463f99b14c8918add6fe2078e063c39cc6642c9add2d99a159cb0fb5a06d3751",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-fitingov-luer-startovyy": {
+    "source": "product/nabor-fitingov-luer-startovyy/nabor-fitingov-luer-startovyy.webp",
+    "source_sha256": "e7fc07f70b2038240f5e79cc24e878774f0d05f4f48d494bacbcd402fd87f493",
+    "path": "product/nabor-fitingov-luer-startovyy/catalog-thumb.webp",
+    "sha256": "005d37cf395c763044912c5420726be207fcc88b67bf0bcc21ad46001913ecd2",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-igl-tupykh-assorti": {
+    "source": "product/nabor-igl-tupykh-assorti/nabor-igl-tupykh-assorti.webp",
+    "source_sha256": "38cb6c72c8e6563dc9a53e8a23d9d9af0a138fb1bce6b40bca2fe701c60b59ad",
+    "path": "product/nabor-igl-tupykh-assorti/catalog-thumb.webp",
+    "sha256": "bdf681242a99c734a2c5703080907d2d32b657a01216be8bbe6c46c7f6438696",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-shpritsev-luer-lock-assorti": {
+    "source": "product/nabor-shpritsev-luer-lock-assorti/nabor-shpricev-luer-lock-assorti.webp",
+    "source_sha256": "797db3ebf6bd619c4285817bdb5c830201ec3b67626f19b2430d919ecacd4eae",
+    "path": "product/nabor-shpritsev-luer-lock-assorti/catalog-thumb.webp",
+    "sha256": "3574bdd270880a643ac31ef82090fc7b12342cf1e7c62ac9b91437f823275e57",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-dlya-litya-pdms-s-formoy": {
+    "source": "product/nabor-dlya-litya-pdms-s-formoy/nabor-dlya-litya-pdms-s-formoy.webp",
+    "source_sha256": "b062a45684f1b8c4ae2c3a0193d355a7b998771db50e822a1434f6ace402d6be",
+    "path": "product/nabor-dlya-litya-pdms-s-formoy/catalog-thumb.webp",
+    "sha256": "8df03b3a12e12fbf2a4fbcaa71c0b622f98ff46d6816897e44cfcbd0cd0b7211",
+    "width": 420,
+    "height": 280
+  },
+  "raskhodnyy-nabor-kapelnoy-mikroflyuidiki": {
+    "source": "product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/rasskhodnyy-nabor-kapelnoy-mikrofluidiki.webp",
+    "source_sha256": "24597c688a3777f773c1ca082450b064bf96272e6ce88f93ae5c4b4f1a338cb4",
+    "path": "product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/catalog-thumb.webp",
+    "sha256": "2ebc6a7662c7dfd4f698029d15a56f99db6aec87afaf8164eb42edb9ac4d10ed",
+    "width": 420,
+    "height": 280
+  },
+  "raskhodnyy-nabor-perfuzii": {
+    "source": "product/raskhodnyy-nabor-perfuzii/rasskhodnyy-nabor-perfuzii.webp",
+    "source_sha256": "889e875f4f90f793302b905f2b37f9eb23b118654dda4820df4ab1deccea4bc8",
+    "path": "product/raskhodnyy-nabor-perfuzii/catalog-thumb.webp",
+    "sha256": "5e033a3bae9fb6e0ed183b943fa0395a07784aecff2c117714c70f93288fbdc2",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-predmetnykh-styokol-s-chipami": {
+    "source": "product/nabor-predmetnykh-styokol-s-chipami/nabor-predmetnykh-stekol-s-chipami.webp",
+    "source_sha256": "026d576c01a36695cd98d3bb16496babed36d97bb3f9cd5720c8b928c75357ea",
+    "path": "product/nabor-predmetnykh-styokol-s-chipami/catalog-thumb.webp",
+    "sha256": "b899d9c7aadea6a76e0ad4c81641faf9be9f2c326d1eab4bf235380d95609c05",
+    "width": 420,
+    "height": 280
+  },
+  "nabor-shpritsevykh-filtrov-assorti": {
+    "source": "product/nabor-shpritsevykh-filtrov-assorti/nabor-shpritsevykh-filtrov-assorti.webp",
+    "source_sha256": "0a9b1ecc54a377b2731adbd8b87f4b311011425364b933f076739a74e9b02ebf",
+    "path": "product/nabor-shpritsevykh-filtrov-assorti/catalog-thumb.webp",
+    "sha256": "15c12e310dbbf134a71dd5b8e995620114a74360419631b3c9ea5dfc0c02d325",
+    "width": 420,
+    "height": 280
+  },
+  "mikroflyuidnyy-chip-pdms-sht": {
+    "source": "product/mikroflyuidnyy-chip-pdms-sht/mikrofluidnyy-chip-pdms-sht.webp",
+    "source_sha256": "646a522301914baaa945076880122b098b10ac659a7706b77e060999f9f6dfaa",
+    "path": "product/mikroflyuidnyy-chip-pdms-sht/catalog-thumb.webp",
+    "sha256": "69317ba7d377029aa74acec46c79b78a352a6da4607cae9ba7b810fda1d930c4",
+    "width": 420,
+    "height": 280
+  },
+  "mikroflyuidnyy-chip-steklo-autsors-sht": {
+    "source": "product/mikroflyuidnyy-chip-steklo-autsors-sht/mikrofluidnyy-chip-steklo-autsors-sht.webp",
+    "source_sha256": "8314e61b384bef0ff118f5dde4a098ac6c30a31db9f30a863862e4a67ceac9f6",
+    "path": "product/mikroflyuidnyy-chip-steklo-autsors-sht/catalog-thumb.webp",
+    "sha256": "f0874723bfc6e285373639dd5d748b896a08c30f6c55c6d2bee1453373f2042a",
+    "width": 420,
+    "height": 280
+  },
+  "mikroflyuidnyy-chip-kvarts-autsors-sht": {
+    "source": "product/mikroflyuidnyy-chip-kvarts-autsors-sht/mikrofluidnyy-chip-kvarc-autsors-sht.webp",
+    "source_sha256": "bc072a0174828db29478bafe0940c6ee161106320594db5dfea9d70a51da6bc4",
+    "path": "product/mikroflyuidnyy-chip-kvarts-autsors-sht/catalog-thumb.webp",
+    "sha256": "70f3b53718b8c2957e800285a4922f21ee113337df3418975494b818540e271e",
+    "width": 420,
+    "height": 280
+  }
+}

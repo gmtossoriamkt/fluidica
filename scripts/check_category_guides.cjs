@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
+const thumbnails = require('../data/card_thumbnails.json')
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
 const TYPES = {
@@ -23,6 +24,8 @@ async function checks() {
   let visits = 0
   let solutionVisits = 0
   let catalogVisits = 0
+  let renderedThumbnails = 0
+  let fullPhotoVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -126,12 +129,63 @@ async function checks() {
         }
         console.log(cfg.path, width, 'px OK')
       }
+      for (const catalog of ['devices', 'microscopes', 'stations', 'kits', 'consumables', 'chips', 'pumps/peristaltic']) {
+        await page.goto(ORIGIN + '/' + catalog + '/')
+        await page.evaluate(() => document.fonts.ready)
+        const cards = page.locator('#products a.product-card')
+        const count = await cards.count()
+        const images = page.locator('#products .product-card .product-thumb')
+        assert(count > 0 && await images.count() === count, 'missing preview: ' + catalog)
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), catalog + ' preview overflow at ' + width)
+        const selected = width === 1440 ? Array.from({length: count}, (_, i) => i) : [...new Set([0, count - 1])]
+        for (const i of selected) {
+          const card = cards.nth(i)
+          const slug = (await card.getAttribute('href')).split('/')[2]
+          const expected = thumbnails[slug]
+          assert(expected, 'unrecognized photo: ' + slug)
+          const img = images.nth(i)
+          assert.equal(await img.getAttribute('loading'), 'lazy')
+          assert.equal(await img.getAttribute('decoding'), 'async')
+          assert.equal(await img.getAttribute('alt'), '', 'decorative duplicate should not repeat link text')
+          assert.equal(Number(await img.getAttribute('width')), expected.width)
+          assert.equal(Number(await img.getAttribute('height')), expected.height)
+          await img.scrollIntoViewIfNeeded()
+          await page.waitForFunction(index => {
+            const image = document.querySelectorAll('#products .product-card .product-thumb')[index]
+            return image.complete && image.naturalWidth > 0
+          }, i, {timeout: 10000})
+          const shown = await img.evaluate(el => ({
+            src: el.currentSrc, width: el.naturalWidth, height: el.naturalHeight,
+            ratio: el.getBoundingClientRect().width / el.getBoundingClientRect().height,
+            fit: getComputedStyle(el).objectFit
+          }))
+          assert.equal(shown.src, ORIGIN + '/' + expected.path)
+          assert.equal(shown.width, expected.width)
+          assert.equal(shown.height, expected.height)
+          assert(Math.abs(shown.ratio - 1.5) < 0.04 && shown.fit === 'contain', 'preview must fit without cropping')
+          renderedThumbnails++
+        }
+        const full = cards.first()
+        const productPath = await full.getAttribute('href')
+        const productSlug = productPath.split('/')[2]
+        await full.click()
+        await page.waitForURL(ORIGIN + productPath)
+        const hero = page.locator('.hero-media img')
+        await page.waitForFunction(() => {
+          const image = document.querySelector('.hero-media img')
+          return image.complete && image.naturalWidth > 0
+        }, null, {timeout: 10000})
+        assert.equal(await hero.evaluate(el => el.currentSrc), ORIGIN + '/' + thumbnails[productSlug].source,
+          'full-size hero must stay unchanged')
+        fullPhotoVisits++
+        console.log(catalog, width, 'px preview OK')
+      }
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })

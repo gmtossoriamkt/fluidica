@@ -1,0 +1,11 @@
+/* A small preview of the original product photo; name, price and details stay visible. */
+.product-card .product-thumb {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--surface, #f7fafb);
+}

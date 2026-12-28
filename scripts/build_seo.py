@@ -19,7 +19,8 @@
     без поля title заголовок страницы не трогается;
   - robots - значение <meta name="robots"> (например "noindex, follow"), тег ставится
     сразу после meta description; без поля тег robots удаляется.
-H1 и видимый текст не меняются. Скрипт идемпотентен, переводы строк сохраняются.
+H1 и видимый текст не меняются; у карточек коллекций добавляются проверенные миниатюры
+из data/card_thumbnails.json, созданные из существующих фотографий товаров. Скрипт идемпотентен, переводы строк сохраняются.
 Коды возврата: 0 - всё в порядке, 1 - ошибки или (с --check) страницы устарели.
 """
 import argparse
@@ -30,6 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_images import load_thumbs, apply_collection_thumbs  # noqa: E402
 from build_catalog import (  # noqa: E402
     ORIGIN, RE_META_DESC, RE_OG_DESC, RE_H1_TEXT, attr, breadcrumb_ld, crumbs_of,
     ld_script, plural_goods, put_ld, read_text, write_text)
@@ -49,7 +51,7 @@ def meta_description(text):
     return html.unescape(m.group(2)) if m else ""
 
 
-def process_page(root, entry, products):
+def process_page(root, entry, products, thumbs):
     path = root / entry["path"] / "index.html"
     text = read_text(path)
     eol = "\r\n" if "\r\n" in text else "\n"
@@ -112,6 +114,8 @@ def process_page(root, entry, products):
                 for i, p in enumerate(items)],
         })
     new = put_ld(new, ld_script(graph, eol), eol)
+    if entry["kind"] == "collection":
+        new = apply_collection_thumbs(new, items, thumbs, eol)
     info = "%s, описание %d симв.%s%s%s%s" % (
         page["@type"], len(description), "" if entry["description"] is not None else " (не менялось)",
         ", ItemList %d" % len(items) if items else "",
@@ -129,13 +133,14 @@ def main(argv=None):
     root = Path(args.root).resolve()
     products = json.loads(read_text(root / "data" / "products.json"))
     entries = json.loads(read_text(root / "data" / "seo.json"))
+    thumbs = load_thumbs(root, products)
 
     jobs, errors = [], []
     for entry in entries:
         if entry["kind"] == "catalog_section":
             continue
         try:
-            jobs.append(process_page(root, entry, products))
+            jobs.append(process_page(root, entry, products, thumbs))
         except ValueError as e:
             errors.append((entry["path"], str(e)))
 
