@@ -1,0 +1,24 @@
+#catalog-search{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:clamp(14px,3vw,24px);}
+#catalog-search [hidden]{display:none!important;}
+#catalog-search summary{color:var(--primary);font-weight:700;cursor:pointer;min-height:44px;line-height:1.5;padding:10px 0;overflow-wrap:anywhere;}
+#catalog-search summary:focus-visible,#catalog-search :is(input,button,a):focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+#catalog-search .catalog-search-note{font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 14px;}
+#catalog-search label{display:block;color:var(--primary);font-weight:700;margin-bottom:8px;}
+.catalog-search-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch;}
+.catalog-search-fields input,.catalog-search-fields button{font:inherit;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--primary);background:var(--white);}
+.catalog-search-fields button{cursor:pointer;font-weight:700;}
+.catalog-search-fields button:disabled{cursor:default;opacity:.6;}
+#catalog-search-count{font-size:14px;color:var(--muted);margin:10px 0;}
+.catalog-search-results{list-style:none;padding:0;margin:12px 0 0;max-height:460px;overflow:auto;}
+.catalog-search-results li{border-top:1px solid var(--line);}
+.catalog-search-results a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;min-height:52px;padding:10px 8px;align-items:center;color:var(--primary);border-radius:6px;overflow-wrap:anywhere;text-decoration:none;}
+.catalog-search-results a:hover .catalog-search-item-name,.catalog-search-results a:focus-visible .catalog-search-item-name{text-decoration:underline;}
+.catalog-search-item-name{font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.catalog-search-item-cat{color:var(--muted);font-size:13px;}
+.catalog-search-item-price{font-weight:700;white-space:nowrap;}
+#catalog-search-empty{color:var(--muted);font-size:15px;margin:14px 0;}
+@media(max-width:700px){
+ .catalog-search-results a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;}
+ .catalog-search-item-name{grid-column:1/-1;}
+}
+@media(max-width:360px){.catalog-search-fields{grid-template-columns:minmax(0,1fr);}}

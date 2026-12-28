@@ -471,7 +471,9 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/catalog-search.css">
 <script defer src="/js/mobile-menu.js?v=2"></script>
+<script defer src="/js/catalog-search.js"></script>
 </head>
 <body>
 
@@ -573,6 +575,82 @@
         <a href="/solutions/mikroflyuidika/">Посмотреть подборку для микрофлюидики</a>
         <a href="#request">Описать задачу без выбора прибора</a>
       </div>
+      <details id="catalog-search">
+        <summary>Найти конкретный прибор, деталь или услугу</summary>
+        <p class="catalog-search-note">Все позиции каталога Fluidica с указанными ценами. Для поиска начните вводить часть названия или категории; откройте карточку для уточнения состава заказа.</p>
+        <div id="catalog-search-controls" hidden>
+          <label for="catalog-search-input">Название или категория</label>
+          <div class="catalog-search-fields">
+            <input id="catalog-search-input" type="search" maxlength="100" autocomplete="off" placeholder="Например, насос 3-канальный" aria-controls="catalog-search-results">
+            <button type="button" id="catalog-search-clear" disabled>Очистить</button>
+          </div>
+          <p id="catalog-search-count" role="status" aria-live="polite"></p>
+        </div>
+        <!-- catalog-search-list:start -->
+<ul id="catalog-search-results" class="catalog-search-results">
+  <li><a href="/product/nasos-1-kanalnyy-v-sbore/"><span class="catalog-search-item-name">Насос 1-канальный в сборе</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">7 200 ₽</span></a></li>
+  <li><a href="/product/nasos-2-kanalnyy-v-sbore/"><span class="catalog-search-item-name">Насос 2-канальный в сборе</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">12 800 ₽</span></a></li>
+  <li><a href="/product/nasos-3-kanalnyy-v-sbore/"><span class="catalog-search-item-name">Насос 3-канальный в сборе</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">19 200 ₽</span></a></li>
+  <li><a href="/product/nasos-vysokogo-davleniya-1-kan/"><span class="catalog-search-item-name">Насос высокого давления 1-кан.</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">11 900 ₽</span></a></li>
+  <li><a href="/product/nasos-vysokogo-davleniya-3-kan/"><span class="catalog-search-item-name">Насос высокого давления 3-кан.</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">27 200 ₽</span></a></li>
+  <li><a href="/product/nasos-s-avtonomnym-kontrollerom/"><span class="catalog-search-item-name">Насос с автономным контроллером</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">23 800 ₽</span></a></li>
+  <li><a href="/product/nasos-s-zhk-displeem-i-enkoderom/"><span class="catalog-search-item-name">Насос с ЖК-дисплеем и энкодером</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">22 100 ₽</span></a></li>
+  <li><a href="/product/nasos-dlya-vyazkikh-zhidkostey/"><span class="catalog-search-item-name">Насос для вязких жидкостей</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">22 100 ₽</span></a></li>
+  <li><a href="/product/nasos-termostatiruemyy/"><span class="catalog-search-item-name">Насос термостатируемый</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">30 600 ₽</span></a></li>
+  <li><a href="/product/peristalticheskiy-nasos-1-kan/"><span class="catalog-search-item-name">Насос перистальтический 1-канальный</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">8 000 ₽</span></a></li>
+  <li><a href="/product/peristalticheskiy-mnogokanalnyy/"><span class="catalog-search-item-name">Насос перистальтический многоканальный</span><span class="catalog-search-item-cat">Насосы</span><span class="catalog-search-item-price">18 700 ₽</span></a></li>
+  <li><a href="/product/usb-mikroskop-na-raspberry-pi/"><span class="catalog-search-item-name">USB-микроскоп на Raspberry Pi</span><span class="catalog-search-item-cat">Микроскопы</span><span class="catalog-search-item-price">22 500 ₽</span></a></li>
+  <li><a href="/product/mikroskop-s-sensornym-ekranom-7/"><span class="catalog-search-item-name">Микроскоп с сенсорным экраном 7&quot;</span><span class="catalog-search-item-cat">Микроскопы</span><span class="catalog-search-item-price">28 500 ₽</span></a></li>
+  <li><a href="/product/invertirovannyy-mikroskop/"><span class="catalog-search-item-name">Инвертированный микроскоп</span><span class="catalog-search-item-cat">Микроскопы</span><span class="catalog-search-item-price">33 600 ₽</span></a></li>
+  <li><a href="/product/mikroskop-s-motorizovannym-stolikom/"><span class="catalog-search-item-name">Микроскоп с моторизованным столиком</span><span class="catalog-search-item-cat">Микроскопы</span><span class="catalog-search-item-price">41 600 ₽</span></a></li>
+  <li><a href="/product/mikroskop-fluorestsentnyy/"><span class="catalog-search-item-name">Микроскоп флуоресцентный</span><span class="catalog-search-item-cat">Микроскопы</span><span class="catalog-search-item-price">51 000 ₽</span></a></li>
+  <li><a href="/product/stantsiya-kapelnoy-mikroflyuidiki/"><span class="catalog-search-item-name">Станция капельной микрофлюидики</span><span class="catalog-search-item-cat">Станции</span><span class="catalog-search-item-price">64 000 ₽</span></a></li>
+  <li><a href="/product/stantsiya-perfuzii-kletok/"><span class="catalog-search-item-name">Станция перфузии клеток</span><span class="catalog-search-item-cat">Станции</span><span class="catalog-search-item-price">67 200 ₽</span></a></li>
+  <li><a href="/product/stantsiya-mikrosinteza/"><span class="catalog-search-item-name">Станция микросинтеза</span><span class="catalog-search-item-cat">Станции</span><span class="catalog-search-item-price">60 800 ₽</span></a></li>
+  <li><a href="/product/polnyy-laboratornyy-kompleks/"><span class="catalog-search-item-name">Полный лабораторный комплекс</span><span class="catalog-search-item-cat">Станции</span><span class="catalog-search-item-price">88 000 ₽</span></a></li>
+  <li><a href="/product/mobilnyy-polevoy-komplekt-keys/"><span class="catalog-search-item-name">Мобильный полевой комплект (кейс)</span><span class="catalog-search-item-cat">Станции</span><span class="catalog-search-item-price">72 000 ₽</span></a></li>
+  <li><a href="/product/kit-nasosa-1-kanalnogo/"><span class="catalog-search-item-name">Кит насоса 1-канального</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">5 250 ₽</span></a></li>
+  <li><a href="/product/kit-nasosa-3-kanalnogo/"><span class="catalog-search-item-name">Кит насоса 3-канального</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">14 250 ₽</span></a></li>
+  <li><a href="/product/kit-mikroskopa/"><span class="catalog-search-item-name">Кит микроскопа</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">18 000 ₽</span></a></li>
+  <li><a href="/product/kit-elektroniki-prednastroennyy/"><span class="catalog-search-item-name">Кит электроники преднастроенный</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">8 000 ₽</span></a></li>
+  <li><a href="/product/kit-apgreyda-do-3-kanalov/"><span class="catalog-search-item-name">Кит апгрейда до 3 каналов</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">9 600 ₽</span></a></li>
+  <li><a href="/product/remkomplekt-nasosa-zip/"><span class="catalog-search-item-name">Ремкомплект насоса (ЗИП)</span><span class="catalog-search-item-cat">Наборы для сборки</span><span class="catalog-search-item-price">4 500 ₽</span></a></li>
+  <li><a href="/product/karetka-podachi-v-sbore/"><span class="catalog-search-item-name">Каретка подачи в сборе</span><span class="catalog-search-item-cat">Запасные части и субузлы</span><span class="catalog-search-item-price">2 700 ₽</span></a></li>
+  <li><a href="/product/mekhanizm-podachi-v-sbore/"><span class="catalog-search-item-name">Механизм подачи в сборе</span><span class="catalog-search-item-cat">Запасные части и субузлы</span><span class="catalog-search-item-price">6 300 ₽</span></a></li>
+  <li><a href="/product/blok-elektroniki-v-sbore-proshityy/"><span class="catalog-search-item-name">Блок электроники в сборе (прошитый)</span><span class="catalog-search-item-cat">Запасные части и субузлы</span><span class="catalog-search-item-price">6 800 ₽</span></a></li>
+  <li><a href="/product/predmetnyy-stolik-mikroskopa-v-sbore/"><span class="catalog-search-item-name">Предметный столик микроскопа в сборе</span><span class="catalog-search-item-cat">Запасные части и субузлы</span><span class="catalog-search-item-price">3 600 ₽</span></a></li>
+  <li><a href="/product/nabor-trubok-assorti-fasovka/"><span class="catalog-search-item-name">Набор трубок ассорти (фасовка)</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">660 ₽</span></a></li>
+  <li><a href="/product/nabor-fitingov-luer-startovyy/"><span class="catalog-search-item-name">Набор фитингов Luer (стартовый)</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">1 100 ₽</span></a></li>
+  <li><a href="/product/nabor-igl-tupykh-assorti/"><span class="catalog-search-item-name">Набор игл тупых (ассорти)</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">550 ₽</span></a></li>
+  <li><a href="/product/nabor-shpritsev-luer-lock-assorti/"><span class="catalog-search-item-name">Набор шприцев Luer-lock (ассорти)</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">800 ₽</span></a></li>
+  <li><a href="/product/nabor-dlya-litya-pdms-s-formoy/"><span class="catalog-search-item-name">Набор для литья ПДМС (с формой)</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">2 850 ₽</span></a></li>
+  <li><a href="/product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/"><span class="catalog-search-item-name">Расходный набор капельной микрофлюидики</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">3 420 ₽</span></a></li>
+  <li><a href="/product/raskhodnyy-nabor-perfuzii/"><span class="catalog-search-item-name">Расходный набор перфузии</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">3 040 ₽</span></a></li>
+  <li><a href="/product/nabor-predmetnykh-styokol-s-chipami/"><span class="catalog-search-item-name">Набор предметных стёкол с чипами</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">1 800 ₽</span></a></li>
+  <li><a href="/product/nabor-shpritsevykh-filtrov-assorti/"><span class="catalog-search-item-name">Набор шприцевых фильтров ассорти</span><span class="catalog-search-item-cat">Расходные материалы</span><span class="catalog-search-item-price">1 400 ₽</span></a></li>
+  <li><a href="/product/mikroflyuidnyy-chip-pdms-sht/"><span class="catalog-search-item-name">Микрофлюидный чип PDMS (шт.)</span><span class="catalog-search-item-cat">Микрофлюидные чипы</span><span class="catalog-search-item-price">1 000 ₽</span></a></li>
+  <li><a href="/product/mikroflyuidnyy-chip-steklo-autsors-sht/"><span class="catalog-search-item-name">Микрофлюидный чип стекло (аутсорс, шт.)</span><span class="catalog-search-item-cat">Микрофлюидные чипы</span><span class="catalog-search-item-price">9 600 ₽</span></a></li>
+  <li><a href="/product/mikroflyuidnyy-chip-kvarts-autsors-sht/"><span class="catalog-search-item-name">Микрофлюидный чип кварц (аутсорс, шт.)</span><span class="catalog-search-item-cat">Микрофлюидные чипы</span><span class="catalog-search-item-price">22 500 ₽</span></a></li>
+  <li><a href="/product/puskonaladka-na-meste/"><span class="catalog-search-item-name">Пусконаладка на месте</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">16 000 ₽</span></a></li>
+  <li><a href="/product/kalibrovka-raskhoda/"><span class="catalog-search-item-name">Калибровка расхода</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">8 800 ₽</span></a></li>
+  <li><a href="/product/obuchenie-bazovoe-poldnya/"><span class="catalog-search-item-name">Обучение базовое (полдня)</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">20 000 ₽</span></a></li>
+  <li><a href="/product/obuchenie-rasshirennoe-2-dnya/"><span class="catalog-search-item-name">Обучение расширенное (2 дня)</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">60 000 ₽</span></a></li>
+  <li><a href="/product/razrabotka-kastomnoy-konfiguratsii/"><span class="catalog-search-item-name">Разработка кастомной конфигурации</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">30 000 ₽</span></a></li>
+  <li><a href="/product/adaptatsiya-protokola-pod-zadachu/"><span class="catalog-search-item-name">Адаптация протокола под задачу</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">24 000 ₽</span></a></li>
+  <li><a href="/product/godovoy-servisnyy-kontrakt/"><span class="catalog-search-item-name">Годовой сервисный контракт</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">45 000 ₽</span></a></li>
+  <li><a href="/product/rasshirennaya-garantiya-1-god/"><span class="catalog-search-item-name">Расширенная гарантия (+1 год)</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">15 000 ₽</span></a></li>
+  <li><a href="/product/modernizatsiya-nasosa-zakazchika/"><span class="catalog-search-item-name">Модернизация насоса заказчика</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">19 000 ₽</span></a></li>
+  <li><a href="/product/proektirovanie-pechatnoy-detali/"><span class="catalog-search-item-name">Проектирование печатной детали</span><span class="catalog-search-item-cat">Услуги</span><span class="catalog-search-item-price">11 000 ₽</span></a></li>
+  <li><a href="/product/bioreaktor-pioreactor-klassa/"><span class="catalog-search-item-name">Биореактор Pioreactor-класса</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">37 400 ₽</span></a></li>
+  <li><a href="/product/termotsikler-ptsr-pocketpcr-klassa/"><span class="catalog-search-item-name">Термоциклер ПЦР (PocketPCR-класса)</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">16 200 ₽</span></a></li>
+  <li><a href="/product/tsentrifuga-nastolnaya-diy/"><span class="catalog-search-item-name">Центрифуга настольная (DIY)</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">12 600 ₽</span></a></li>
+  <li><a href="/product/potentsiostat-rodeostat-klassa/"><span class="catalog-search-item-name">Потенциостат (Rodeostat-класса)</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">15 200 ₽</span></a></li>
+  <li><a href="/product/spektrometr-vis-opntec-klassa/"><span class="catalog-search-item-name">Спектрометр VIS (OpnTec-класса)</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">25 200 ₽</span></a></li>
+  <li><a href="/product/roboruka-nastolnaya-moveo-klassa/"><span class="catalog-search-item-name">Роборука настольная (Moveo-класса)</span><span class="catalog-search-item-cat">Новое на открытых проектах</span><span class="catalog-search-item-price">59 500 ₽</span></a></li>
+</ul>
+<!-- catalog-search-list:end -->
+        <p id="catalog-search-empty" hidden>Подходящие позиции не найдены. Попробуйте другое название или <a href="#picker">опишите задачу для подбора оборудования</a>.</p>
+      </details>
     </div>
   </section>
 
