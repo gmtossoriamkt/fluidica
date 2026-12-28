@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оборудование для генерации капель: подборка - Fluidica</title>
-<meta name="description" content="Подборка по генерации капель: статьи блога о насосах для капельной микрофлюидики и разделы каталога с приборами и расходными материалами.">
+<title>Оборудование для генерации капель: станция и насосы - Fluidica</title>
+<meta name="description" content="Оборудование для генерации капель в микрофлюидике: станции, насосы, чипы и расходные наборы. Критерии подбора и запрос комплектации.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/solutions/generatsiya-kapel/">
-<meta property="og:title" content="Оборудование для генерации капель: подборка - Fluidica">
-<meta property="og:description" content="Подборка по генерации капель: статьи блога о насосах для капельной микрофлюидики и разделы каталога с приборами и расходными материалами.">
+<meta property="og:title" content="Оборудование для генерации капель: станция и насосы - Fluidica">
+<meta property="og:description" content="Оборудование для генерации капель в микрофлюидике: станции, насосы, чипы и расходные наборы. Критерии подбора и запрос комплектации.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/solutions/generatsiya-kapel/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,33 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .blog-more{display:flex;justify-content:center;margin-top:28px;}
+  .blog-more[hidden],.blog-grid .blog-card[hidden]{display:none !important;}
+  .blog-more button{
+    border:1px solid var(--line);border-radius:9px;padding:12px 22px;
+    background:var(--white);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;
+  }
+  .blog-more button:hover{border-color:var(--primary-2);}
+  .blog-more button:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+
+  #selection,#catalog,#posts{scroll-margin-top:96px;}
+  .solution-guide{background:var(--white);}
+  .breadcrumb [aria-current="page"]{color:rgba(255,255,255,.82);}
+  .solution-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 12px;}
+  .solution-guide p,.solution-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .solution-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .solution-guide .guide-card,.solution-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .solution-guide .guide-card p{margin:0 0 14px;}
+  .solution-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .solution-guide .guide-links a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;min-height:44px;display:inline-flex;align-items:center;}
+  .solution-guide .guide-brief{margin-top:24px;}
+  .solution-guide .guide-brief ul{margin:12px 0 20px;padding-left:22px;}
+  .solution-guide .btn-primary,.hero-actions a,.final-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  .solution-guide a:focus-visible,.hero-actions a:focus-visible,.final-actions a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+  @media(max-width:960px){.solution-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:640px){.solution-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -298,42 +325,54 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Оборудование для задачи: Генерация капель",
+          "name": "Оборудование для генерации капель в микрофлюидике",
           "item": "https://fluidica.ru/solutions/generatsiya-kapel/"
         }
       ]
     },
     {
       "@type": "CollectionPage",
-      "name": "Оборудование для задачи: Генерация капель",
-      "description": "Подборка по генерации капель: статьи блога о насосах для капельной микрофлюидики и разделы каталога с приборами и расходными материалами.",
+      "name": "Оборудование для генерации капель в микрофлюидике",
+      "description": "Оборудование для генерации капель в микрофлюидике: станции, насосы, чипы и расходные наборы. Критерии подбора и запрос комплектации.",
       "url": "https://fluidica.ru/solutions/generatsiya-kapel/",
       "inLanguage": "ru",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 4,
+        "numberOfItems": 6,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
+            "name": "Микрофлюидные станции из России, Китая и ЕС",
+            "url": "https://fluidica.ru/blog/sravnenie-stantsiy-rossiya-kitay-es/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Ошибки микрофлюидики: как найти причину нестабильного потока",
+            "url": "https://fluidica.ru/blog/oshibki-mikroflyuidnogo-stenda/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
             "name": "Шприцевые насосы для single-cell и капельной микрофлюидики",
             "url": "https://fluidica.ru/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 4,
             "name": "Перистальтические насосы для single-cell и капельной микрофлюидики",
             "url": "https://fluidica.ru/blog/peristalticheskie-nasosy-single-cell-kapelnaya-mikroflyuidika/"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 5,
             "name": "Типичные ошибки при выборе и эксплуатации шприцевых насосов",
             "url": "https://fluidica.ru/blog/tipichnye-oshibki-shpricevye-nasosy/"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 6,
             "name": "Калибровка и валидация шприцевых насосов: как проверить фактический расход",
             "url": "https://fluidica.ru/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/"
           }
@@ -370,22 +409,93 @@
     <div class="hero-inner">
       <nav class="breadcrumb" aria-label="Хлебные крошки">
         <a href="/">Главная</a><span>/</span>
-        <a href="javascript:void(0)" data-scroll="top">Оборудование для задачи: Генерация капель</a>
+        <span aria-current="page">Оборудование для генерации капель в микрофлюидике</span>
       </nav>
-      <span class="eyebrow">Подборка</span>
-      <h1>Оборудование для задачи: Генерация капель</h1>
-      <p class="hero-sub">Подборка по генерации капель: статьи блога о насосах для капельной микрофлюидики и разделы каталога с приборами и расходными материалами.</p>
+      <span class="eyebrow">Подбор оборудования</span>
+      <h1>Оборудование для генерации капель в микрофлюидике</h1>
+      <p class="hero-sub">Подберите станцию генерации капель или отдельные компоненты капельного стенда. Согласуйте насосы, чип, расходники, наблюдение и критерии приёмки под вашу задачу.</p>
+      <div class="hero-actions">
+        <a href="/?product=%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%B8%D0%BA%D0%B8#request" class="btn-primary">Запросить станцию для генерации капель</a>
+        <a href="#catalog" class="btn-ghost">Посмотреть оборудование</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solution-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Что согласовать в комплекте для капельной микрофлюидики</h2>
+        <p class="section-desc">Генерация капель требует согласования компонентов всей системы. До заказа сформулируйте задачу, имеющиеся элементы и требования к контролю. Станция, насос и расходный набор решают разные задачи.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Станция в сборе</h3>
+          <p>Если нужен стенд как единая поставка, согласуйте число каналов, требования к управлению, типы подключений, принадлежности и способ наблюдения. Название станции не гарантирует пригодность под любой чип или протокол.</p>
+          <div class="guide-links"><a href="/product/stantsiya-kapelnoy-mikroflyuidiki/">Станция капельной микрофлюидики</a><a href="/stations/">Микрофлюидные станции для лаборатории</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Насосы и микрофлюидный чип</h3>
+          <p>Если часть системы уже есть, уточните требуемые режимы подачи, независимость линий, тип присоединений и материалы чипа. Согласуйте характеристики насоса с документацией используемого контура.</p>
+          <div class="guide-links"><a href="/pumps/syringe/">Шприцевые насосы для лаборатории</a><a href="/chips/">Микрофлюидные чипы на заказ</a><a href="/chip-fabrication/">Оборудование для изготовления микрофлюидных чипов</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Расходные материалы и наблюдение</h3>
+          <p>Передайте перечень трубок, фитингов, шприцев и оптических компонентов. Для оценки пригодности оборудования заранее определите, какие параметры и наблюдения нужно записывать и проверять при приёмке.</p>
+          <div class="guide-links"><a href="/product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/">Расходный набор капельной микрофлюидики</a><a href="/consumables/">Расходные материалы для микрофлюидики</a><a href="/microscopes/">Микроскопы</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Что передать для запроса станции или компонентов</h3>
+        <ul><li>Цель эксперимента, желаемый состав поставки и уже имеющееся оборудование.</li><li>Чип, число потоков, диапазоны режима, жидкости и ограничения по материалам.</li><li>Требуемый формат наблюдения и записи данных, критерии согласованной приёмки.</li></ul>
+        <p>Если точные параметры пока неизвестны, перечислите их как вопросы для подбора. Хотя товар есть в каталоге, итоговые характеристики и совместимость конкретного комплекта требуют согласования.</p>
+        <a href="/?product=%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%B8%D0%BA%D0%B8#request" class="btn-primary">Запросить станцию для генерации капель</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Каталог</span>
+        <h2>Приборы и расходные материалы Fluidica</h2>
+      </div>
+      <div class="product-grid">
+        <a href="/product/stantsiya-kapelnoy-mikroflyuidiki/" class="product-card">
+          <span class="product-name">Станция капельной микрофлюидики</span>
+        </a>
+        <a href="/product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/" class="product-card">
+          <span class="product-name">Расходный набор капельной микрофлюидики</span>
+        </a>
+        <a href="/stations/" class="product-card">
+          <span class="product-name">Микрофлюидные станции для лаборатории</span>
+        </a>
+        <a href="/chips/" class="product-card">
+          <span class="product-name">Микрофлюидные чипы на заказ</span>
+        </a>
+        <a href="/chip-fabrication/" class="product-card">
+          <span class="product-name">Оборудование для изготовления микрофлюидных чипов</span>
+        </a>
+        <a href="/consumables/" class="product-card">
+          <span class="product-name">Расходные материалы для микрофлюидики</span>
+        </a>
+        <a href="/pumps/syringe/" class="product-card">
+          <span class="product-name">Шприцевые насосы для лаборатории</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="posts">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <span class="section-label">Материалы блога</span>
         <h2>Статьи по теме</h2>
         <p class="section-desc">Выбор, запуск и проверка оборудования: материалы блога.</p>
       </div>
-      <div class="blog-grid" data-reveal>
+      <div class="blog-grid">
+        <a href="/blog/sravnenie-stantsiy-rossiya-kitay-es/" class="blog-card"><div class="blog-card-meta"><span>28 декабря 2026</span><span>~15 мин чтения</span><span>Сравнение</span></div><h3 class="blog-card-title">Микрофлюидные станции из России, Китая и ЕС</h3><p class="blog-card-excerpt">Как сравнить микрофлюидные станции из России, Китая и ЕС: независимые каналы, расход, комплектность, ПО, сервис и стоимость владения. Таблица и чек-лист.</p><span class="blog-card-link">Читать статью →</span></a>
+        <a href="/blog/oshibki-mikroflyuidnogo-stenda/" class="blog-card"><div class="blog-card-meta"><span>25 декабря 2026</span><span>~12 мин чтения</span><span>Разбор</span></div><h3 class="blog-card-title">Ошибки микрофлюидики: как найти причину нестабильного потока</h3><p class="blog-card-excerpt">Почему расход микрофлюидного стенда нестабилен: шесть типичных ошибок, примеры сравнения данных, чек-лист диагностики и подбор компонентов.</p><span class="blog-card-link">Читать статью →</span></a>
         <a href="/blog/shpricevye-nasosy-single-cell-kapelnaya-mikroflyuidika/" class="blog-card">
           <div class="blog-card-meta">
             <span>17 сентября 2026</span>
@@ -430,39 +540,13 @@
     </div>
   </section>
 
-  <section class="section section-surface" id="catalog">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <span class="section-label">Каталог</span>
-        <h2>Приборы и расходные материалы Fluidica</h2>
-      </div>
-      <div class="product-grid" data-reveal>
-        <a href="/stations/" class="product-card">
-          <span class="product-name">Станции для микрофлюидики</span>
-        </a>
-        <a href="/chips/" class="product-card">
-          <span class="product-name">Микрофлюидные чипы на заказ</span>
-        </a>
-        <a href="/chip-fabrication/" class="product-card">
-          <span class="product-name">Оборудование для изготовления чипов</span>
-        </a>
-        <a href="/consumables/" class="product-card">
-          <span class="product-name">Расходка для микрофлюидики</span>
-        </a>
-        <a href="/pumps/syringe/" class="product-card">
-          <span class="product-name">Шприцевые насосы на заказ</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="final-cta">
     <div class="wrap">
-      <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <h2>Обсудите комплектацию под вашу задачу</h2>
+      <p class="section-desc">Сообщите, нужен ли полный стенд, насосы или расходный комплект, какие компоненты уже есть и какие требования нужно подтвердить.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
-        <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
+        <a href="/?product=%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%B8%D0%BA%D0%B8#request" class="btn-primary">Запросить станцию для генерации капель</a>
+        <a href="/#request" class="btn-ghost">Задать другой вопрос</a>
       </div>
     </div>
   </section>

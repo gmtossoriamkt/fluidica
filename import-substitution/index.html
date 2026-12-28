@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Импортозамещение: материалы по выбору насосов - Fluidica</title>
-<meta name="description" content="Подборка материалов о выборе насосов российского, китайского и европейского происхождения и о том, что стоит проверять у поставщика.">
+<title>Подбор аналога импортного лабораторного насоса - Fluidica</title>
+<meta name="description" content="Подбор замены импортного насоса для лаборатории: сравнение расхода, каналов, подключений, расходных материалов и условий приёмки.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/import-substitution/">
-<meta property="og:title" content="Импортозамещение: материалы по выбору насосов - Fluidica">
-<meta property="og:description" content="Подборка материалов о выборе насосов российского, китайского и европейского происхождения и о том, что стоит проверять у поставщика.">
+<meta property="og:title" content="Подбор аналога импортного лабораторного насоса - Fluidica">
+<meta property="og:description" content="Подбор замены импортного насоса для лаборатории: сравнение расхода, каналов, подключений, расходных материалов и условий приёмки.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/import-substitution/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,33 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+
+  .blog-more{display:flex;justify-content:center;margin-top:28px;}
+  .blog-more[hidden],.blog-grid .blog-card[hidden]{display:none !important;}
+  .blog-more button{
+    border:1px solid var(--line);border-radius:9px;padding:12px 22px;
+    background:var(--white);color:var(--primary);font:inherit;font-weight:700;cursor:pointer;
+  }
+  .blog-more button:hover{border-color:var(--primary-2);}
+  .blog-more button:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+
+  #selection,#catalog,#posts{scroll-margin-top:96px;}
+  .solution-guide{background:var(--white);}
+  .breadcrumb [aria-current="page"]{color:rgba(255,255,255,.82);}
+  .solution-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 12px;}
+  .solution-guide p,.solution-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .solution-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .solution-guide .guide-card,.solution-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .solution-guide .guide-card p{margin:0 0 14px;}
+  .solution-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .solution-guide .guide-links a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;min-height:44px;display:inline-flex;align-items:center;}
+  .solution-guide .guide-brief{margin-top:24px;}
+  .solution-guide .guide-brief ul{margin:12px 0 20px;padding-left:22px;}
+  .solution-guide .btn-primary,.hero-actions a,.final-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  .solution-guide a:focus-visible,.hero-actions a:focus-visible,.final-actions a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+  @media(max-width:960px){.solution-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:640px){.solution-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -298,15 +325,15 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Импортозамещение",
+          "name": "Подбор замены импортного лабораторного насоса",
           "item": "https://fluidica.ru/import-substitution/"
         }
       ]
     },
     {
       "@type": "CollectionPage",
-      "name": "Импортозамещение",
-      "description": "Подборка материалов о выборе насосов российского, китайского и европейского происхождения и о том, что стоит проверять у поставщика.",
+      "name": "Подбор замены импортного лабораторного насоса",
+      "description": "Подбор замены импортного насоса для лаборатории: сравнение расхода, каналов, подключений, расходных материалов и условий приёмки.",
       "url": "https://fluidica.ru/import-substitution/",
       "inLanguage": "ru",
       "mainEntity": {
@@ -394,22 +421,85 @@
     <div class="hero-inner">
       <nav class="breadcrumb" aria-label="Хлебные крошки">
         <a href="/">Главная</a><span>/</span>
-        <a href="javascript:void(0)" data-scroll="top">Импортозамещение</a>
+        <span aria-current="page">Подбор замены импортного лабораторного насоса</span>
       </nav>
-      <span class="eyebrow">Подборка</span>
-      <h1>Импортозамещение</h1>
-      <p class="hero-sub">Подборка материалов о выборе насосов российского, китайского и европейского происхождения и о том, что стоит проверять у поставщика.</p>
+      <span class="eyebrow">Подбор оборудования</span>
+      <h1>Подбор замены импортного лабораторного насоса</h1>
+      <p class="hero-sub">Сравните насосы и комплектующие по фактической задаче, а не только по происхождению. Подготовьте параметры установленной модели и критерии проверки замены.</p>
+      <div class="hero-actions">
+        <a href="/#request" class="btn-primary">Запросить подбор замены</a>
+        <a href="#catalog" class="btn-ghost">Посмотреть оборудование</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solution-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Что сравнить при подборе замены насоса</h2>
+        <p class="section-desc">При переходе на другой насос сначала зафиксируйте параметры всего контура и текущую конфигурацию. Страна происхождения и внешний вид не подтверждают взаимозаменяемость.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Шприцевой насос</h3>
+          <p>Сравните число независимых линий, рабочий расход, размеры шприцев, допустимое противодавление и интерфейс управления. Уточните, какие компоненты уже есть и какие потребуется заменить.</p>
+          <div class="guide-links"><a href="/pumps/syringe/">Шприцевые насосы для лаборатории</a><a href="/devices/">Насосы</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Перистальтический насос</h3>
+          <p>Укажите материал и размеры трубки, тип головки, требуемый режим, жидкость и способ подключения к стенду. Паспортный расход нужно соотнести с используемым контуром.</p>
+          <div class="guide-links"><a href="/pumps/peristaltic/">Лабораторные перистальтические насосы</a><a href="/consumables/">Расходные материалы для микрофлюидики</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Станция или отдельный узел</h3>
+          <p>Если заменяется система целиком, сопоставьте комплектность, каналы, запись данных, расходники и сервис. Если нужен только отдельный узел, проверьте его идентификацию и ревизию.</p>
+          <div class="guide-links"><a href="/stations/">Микрофлюидные станции для лаборатории</a><a href="/spare-parts/">Запчасти и ЗИП для лабораторных приборов</a><a href="/blog/sravnenie-stantsiy-rossiya-kitay-es/">Микрофлюидные станции из России, Китая и ЕС</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Какие данные нужны для сравнения</h3>
+        <ul><li>Точная модель, ревизия, маркировка и документация действующего оборудования.</li><li>Рабочая жидкость, расход, противодавление, число независимых линий и требования к управлению.</li><li>Критерии успешной замены, необходимые принадлежности и условия обслуживания.</li></ul>
+        <p>Совместимость и пригодность аналога подтверждаются только после проверки конкретных параметров и комплектации. Не переносите паспортные пределы одной модели на другую.</p>
+        <a href="/#request" class="btn-primary">Запросить подбор замены</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Каталог</span>
+        <h2>Насосы, станции и комплектующие Fluidica</h2>
+      </div>
+      <div class="product-grid">
+        <a href="/spare-parts/" class="product-card">
+          <span class="product-name">Запчасти и ЗИП для лабораторных приборов</span>
+        </a>
+        <a href="/stations/" class="product-card">
+          <span class="product-name">Микрофлюидные станции для лаборатории</span>
+        </a>
+        <a href="/devices/" class="product-card">
+          <span class="product-name">Насосы</span>
+        </a>
+        <a href="/pumps/syringe/" class="product-card">
+          <span class="product-name">Шприцевые насосы для лаборатории</span>
+        </a>
+        <a href="/pumps/peristaltic/" class="product-card">
+          <span class="product-name">Лабораторные перистальтические насосы</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="posts">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <span class="section-label">Материалы блога</span>
         <h2>Статьи по теме</h2>
         <p class="section-desc">Выбор, сравнение и стоимость насосов: материалы блога.</p>
       </div>
-      <div class="blog-grid" data-reveal>
+      <div class="blog-grid">
         <a href="/blog/importozameshchenie-shpricevyh-nasosov/" class="blog-card">
           <div class="blog-card-meta">
             <span>12 октября 2026</span>
@@ -494,33 +584,13 @@
     </div>
   </section>
 
-  <section class="section section-surface" id="catalog">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <span class="section-label">Каталог</span>
-        <h2>Насосы Fluidica</h2>
-      </div>
-      <div class="product-grid" data-reveal>
-        <a href="/devices/" class="product-card">
-          <span class="product-name">Насосы</span>
-        </a>
-        <a href="/pumps/syringe/" class="product-card">
-          <span class="product-name">Шприцевые насосы на заказ</span>
-        </a>
-        <a href="/pumps/peristaltic/" class="product-card">
-          <span class="product-name">Перистальтические насосы</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="final-cta">
     <div class="wrap">
-      <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <h2>Обсудите комплектацию под вашу задачу</h2>
+      <p class="section-desc">Передайте модель действующего оборудования, параметры и обязательные условия. Уточним доступные варианты и состав работ.</p>
       <div class="final-actions">
-        <a href="/#request" class="btn-primary">Написать нам</a>
-        <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
+        <a href="/#request" class="btn-primary">Запросить подбор замены</a>
+        <a href="#catalog" class="btn-ghost">Смотреть оборудование</a>
       </div>
     </div>
   </section>
