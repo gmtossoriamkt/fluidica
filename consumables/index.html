@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Расходка для микрофлюидики — Fluidica</title>
-<meta name="description" content="Расходные материалы Fluidica для микрофлюидики: 9 товаров — трубки, фитинги Luer, иглы, шприцы, фильтры и наборы для литья ПДМС.">
+<title>Расходные материалы для микрофлюидики — Fluidica</title>
+<meta name="description" content="Расходные материалы для микрофлюидики: 9 товаров, трубки, фитинги Luer, шприцы, фильтры и наборы. Сравните цены и параметры подбора.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/consumables/">
-<meta property="og:title" content="Расходка для микрофлюидики — Fluidica">
-<meta property="og:description" content="Расходные материалы Fluidica для микрофлюидики: 9 товаров — трубки, фитинги Luer, иглы, шприцы, фильтры и наборы для литья ПДМС.">
+<meta property="og:title" content="Расходные материалы для микрофлюидики — Fluidica">
+<meta property="og:description" content="Расходные материалы для микрофлюидики: 9 товаров, трубки, фитинги Luer, шприцы, фильтры и наборы. Сравните цены и параметры подбора.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/consumables/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,23 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #products,#selection{scroll-margin-top:96px;}
+  .selection-guide{background:var(--surface);}
+  .selection-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 10px;}
+  .selection-guide p,.selection-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .selection-guide ul{padding-left:22px;margin:12px 0 20px;}
+  .selection-guide .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .selection-guide .guide-card,.selection-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .selection-guide .guide-card p{margin:0 0 14px;}
+  .selection-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .selection-guide a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;}
+  .selection-guide a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  .selection-guide .guide-links a,.selection-guide .guide-brief .btn-primary{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;}
+  .selection-guide .guide-action{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);}
+  .selection-guide .guide-brief{margin-top:24px;}
+  .selection-guide .guide-brief .btn-primary{color:var(--primary);text-decoration:none;}
+  @media(max-width:680px){.selection-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -288,9 +305,9 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Расходка для микрофлюидики",
+      "name": "Расходные материалы для микрофлюидики",
       "url": "https://fluidica.ru/consumables/",
-      "description": "Расходные материалы Fluidica для микрофлюидики: 9 товаров — трубки, фитинги Luer, иглы, шприцы, фильтры и наборы для литья ПДМС.",
+      "description": "Расходные материалы для микрофлюидики: 9 товаров, трубки, фитинги Luer, шприцы, фильтры и наборы. Сравните цены и параметры подбора.",
       "inLanguage": "ru"
     },
     {
@@ -318,7 +335,7 @@
     },
     {
       "@type": "ItemList",
-      "name": "Расходка для микрофлюидики",
+      "name": "Расходные материалы для микрофлюидики",
       "numberOfItems": 9,
       "itemListElement": [
         {
@@ -411,11 +428,11 @@
         <a href="javascript:void(0)" data-scroll="top">Расходные материалы</a>
       </nav>
       <span class="eyebrow">Каталог</span>
-      <h1>Расходка для микрофлюидики</h1>
-      <p class="hero-sub">Расходка для микрофлюидики: конфигурации, цены, сроки, доставка по РФ.</p>
+      <h1>Расходные материалы для микрофлюидики</h1>
+      <p class="hero-sub">Трубки, фитинги Luer, шприцы, иглы, фильтры и расходные наборы для микрофлюидного стенда. Подберите позиции по соединениям, рабочей среде и протоколу лаборатории.</p>
       <div class="hero-actions">
         <a href="/#request" class="btn-primary">Оставить заявку</a>
-        <a href="/#catalog" class="btn-ghost">Весь каталог</a>
+        <a href="#products" class="btn-ghost">Смотреть расходники и цены</a>
       </div>
     </div>
   </section>
@@ -469,10 +486,50 @@
     </div>
   </section>
 
+
+  <section class="section selection-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Как подобрать расходники для микрофлюидного стенда</h2>
+        <p class="section-desc">У расходных материалов одинакового внешнего вида могут различаться материал, внутренний диаметр, присоединения и рабочие ограничения. Сначала составьте перечень узлов своего контура, затем подтвердите характеристики и комплектность.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Трубки и соединения</h3>
+          <p>Для трубки укажите внутренний и внешний диаметры, нужную длину, материал, давление и среду. Для соединения сверьте тип присоединения и ответную часть, а не только обозначение Luer.</p>
+          <div class="guide-links"><a href="/product/nabor-trubok-assorti-fasovka/">Набор трубок ассорти (фасовка)</a><a href="/product/nabor-fitingov-luer-startovyy/">Набор фитингов Luer (стартовый)</a> <a class="guide-action" href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D1%84%D0%B8%D1%82%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2%20Luer%20(%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9)#request">Уточнить фитинги</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Шприцы, иглы и фильтры</h3>
+          <p>Укажите нужные объёмы шприцев, присоединение и разрешённый режим использования. Для фильтра важны материал мембраны, размер пор, рабочая среда и допустимое давление. Если для задачи нужны стерильность или особая чистота, запросите письменное подтверждение конкретной позиции.</p>
+          <div class="guide-links"><a href="/product/nabor-shpritsev-luer-lock-assorti/">Набор шприцев Luer-lock (ассорти)</a><a href="/product/nabor-igl-tupykh-assorti/">Набор игл тупых (ассорти)</a><a href="/product/nabor-shpritsevykh-filtrov-assorti/">Набор шприцевых фильтров ассорти</a> <a class="guide-action" href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D1%88%D0%BF%D1%80%D0%B8%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D1%84%D0%B8%D0%BB%D1%8C%D1%82%D1%80%D0%BE%D0%B2%20%D0%B0%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8#request">Уточнить набор фильтров</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Наборы под капли и перфузию</h3>
+          <p>Расходные комплекты под разные задачи сравнивайте по конкретной модели станции, схеме потоков, чипу, материалам и количеству расходников. Приложите используемый протокол или перечень требуемых компонентов без конфиденциальных данных.</p>
+          <div class="guide-links"><a href="/product/raskhodnyy-nabor-kapelnoy-mikroflyuidiki/">Расходный набор капельной микрофлюидики</a><a href="/product/raskhodnyy-nabor-perfuzii/">Расходный набор перфузии</a> <a class="guide-action" href="/?product=%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%B8%D0%BA%D0%B8#request">Уточнить расходный набор для капель</a> <a class="guide-action" href="/?product=%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%20%D0%BF%D0%B5%D1%80%D1%84%D1%83%D0%B7%D0%B8%D0%B8#request">Уточнить набор перфузии</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Материалы для чипов и наблюдения</h3>
+          <p>Перед заказом набора для литья уточните требования к геометрии формы и материалам. Для предметных стёкол с чипами согласуйте размеры, порты и формат наблюдения; комплектность и пригодность под выбранный метод требуют проверки.</p>
+          <div class="guide-links"><a href="/product/nabor-dlya-litya-pdms-s-formoy/">Набор для литья ПДМС (с формой)</a><a href="/product/nabor-predmetnykh-styokol-s-chipami/">Набор предметных стёкол с чипами</a><a href="/chip-fabrication/">Изготовление чипов</a> <a class="guide-action" href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D0%B8%D1%82%D1%8C%D1%8F%20%D0%9F%D0%94%D0%9C%D0%A1%20(%D1%81%20%D1%84%D0%BE%D1%80%D0%BC%D0%BE%D0%B9)#request">Уточнить набор для литья</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Что указать в запросе на расходные материалы</h3>
+        <ul><li>Модель оборудования, чип и схема присоединений; артикулы и маркировка имеющихся материалов.</li><li>Рабочая среда и температура, расход, давление, ограничения по чистоте и химической совместимости.</li><li>Размеры, необходимое количество, периодичность замены и требуемая документация.</li></ul>
+        <p>Если параметры известны не полностью, укажите неизвестные. По одному названию товара нельзя подтвердить пригодность для конкретного протокола, стерильность или совместимость с установленным оборудованием.</p>
+        <p><a href="/blog/oshibki-mikroflyuidnogo-stenda/">Что проверить при нестабильной подаче на стенде</a> · <a href="/chips/">Микрофлюидные чипы</a> · <a href="/stations/">Микрофлюидные станции</a></p>
+        <a href="/#request" class="btn-primary">Обсудить подбор с Fluidica</a>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Сообщите, какие материалы нужны, для какого оборудования и в каком количестве. Уточним комплектность и условия заказа.</p>
       <div class="final-actions">
         <a href="/#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>

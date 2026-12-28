@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Наборы для сборки — Fluidica</title>
-<meta name="description" content="Наборы Fluidica для самостоятельной сборки: 6 товаров — киты насосов, микроскопа и электроники, апгрейд до 3 каналов и ремкомплект.">
+<title>Наборы для сборки насосов и микроскопов — Fluidica</title>
+<meta name="description" content="Наборы для сборки лабораторных приборов: 6 товаров, киты насосов, микроскопа и электроники. Сравните цену и уточните комплектацию.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/kits/">
-<meta property="og:title" content="Наборы для сборки — Fluidica">
-<meta property="og:description" content="Наборы Fluidica для самостоятельной сборки: 6 товаров — киты насосов, микроскопа и электроники, апгрейд до 3 каналов и ремкомплект.">
+<meta property="og:title" content="Наборы для сборки насосов и микроскопов — Fluidica">
+<meta property="og:description" content="Наборы для сборки лабораторных приборов: 6 товаров, киты насосов, микроскопа и электроники. Сравните цену и уточните комплектацию.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/kits/">
 <meta property="og:locale" content="ru_RU">
@@ -281,6 +281,23 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #products,#selection{scroll-margin-top:96px;}
+  .selection-guide{background:var(--surface);}
+  .selection-guide h3{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--primary);margin:0 0 10px;}
+  .selection-guide p,.selection-guide li{color:var(--muted);font-size:15px;line-height:1.7;}
+  .selection-guide ul{padding-left:22px;margin:12px 0 20px;}
+  .selection-guide .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .selection-guide .guide-card,.selection-guide .guide-brief{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .selection-guide .guide-card p{margin:0 0 14px;}
+  .selection-guide .guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .selection-guide a{color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;max-width:100%;}
+  .selection-guide a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  .selection-guide .guide-links a,.selection-guide .guide-brief .btn-primary{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;max-width:100%;white-space:normal;}
+  .selection-guide .guide-action{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);}
+  .selection-guide .guide-brief{margin-top:24px;}
+  .selection-guide .guide-brief .btn-primary{color:var(--primary);text-decoration:none;}
+  @media(max-width:680px){.selection-guide .guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -288,9 +305,9 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "Наборы для сборки",
+      "name": "Наборы для сборки лабораторных приборов",
       "url": "https://fluidica.ru/kits/",
-      "description": "Наборы Fluidica для самостоятельной сборки: 6 товаров — киты насосов, микроскопа и электроники, апгрейд до 3 каналов и ремкомплект.",
+      "description": "Наборы для сборки лабораторных приборов: 6 товаров, киты насосов, микроскопа и электроники. Сравните цену и уточните комплектацию.",
       "inLanguage": "ru"
     },
     {
@@ -318,7 +335,7 @@
     },
     {
       "@type": "ItemList",
-      "name": "Наборы для сборки",
+      "name": "Наборы для сборки лабораторных приборов",
       "numberOfItems": 6,
       "itemListElement": [
         {
@@ -393,11 +410,11 @@
         <a href="javascript:void(0)" data-scroll="top">Наборы и киты</a>
       </nav>
       <span class="eyebrow">Каталог</span>
-      <h1>Наборы для сборки</h1>
-      <p class="hero-sub">Наборы для самостоятельной сборки: детали и инструкция вместо готового прибора — открытый подход и низкий порог входа для старта с меньшим бюджетом.</p>
+      <h1>Наборы для сборки лабораторных приборов</h1>
+      <p class="hero-sub">Киты насосов, микроскопа и электроники для самостоятельной сборки, а также комплект апгрейда и ЗИП. Сравните варианты и уточните, какие детали и работы нужны вашей лаборатории.</p>
       <div class="hero-actions">
         <a href="/#request" class="btn-primary">Оставить заявку</a>
-        <a href="/#catalog" class="btn-ghost">Весь каталог</a>
+        <a href="#products" class="btn-ghost">Смотреть наборы и цены</a>
       </div>
     </div>
   </section>
@@ -439,10 +456,50 @@
     </div>
   </section>
 
+
+  <section class="section selection-guide" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Как выбрать набор для сборки лабораторного прибора</h2>
+        <p class="section-desc">Кит помогает собрать или обновить прибор самостоятельно. Сравнивайте не только цену набора, но и то, что уже есть в лаборатории: недостающие узлы, инструменты, время на сборку и контроль результата.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Собрать насос</h3>
+          <p>Определите число требуемых управляемых линий и рабочий диапазон расхода; для шприцевого насоса уточните и размеры шприцев. Название кита указывает число каналов, но не подтверждает все режимы: независимость управления и комплект деталей нужно согласовать.</p>
+          <div class="guide-links"><a href="/product/kit-nasosa-1-kanalnogo/">Кит насоса 1-канального</a><a href="/product/kit-nasosa-3-kanalnogo/">Кит насоса 3-канального</a> <a class="guide-action" href="/?product=%D0%9A%D0%B8%D1%82%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%B0%201-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE#request">Уточнить состав кита на 1 канал</a> <a class="guide-action" href="/?product=%D0%9A%D0%B8%D1%82%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%B0%203-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE#request">Уточнить состав кита на 3 канала</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Собрать микроскоп</h3>
+          <p>Опишите объект наблюдения, требуемое поле зрения, освещение, способ регистрации изображения и имеющиеся компоненты. Уточните, какие оптика, механика и электроника входят в набор, а что нужно предусмотреть отдельно.</p>
+          <div class="guide-links"><a href="/product/kit-mikroskopa/">Кит микроскопа</a> <a class="guide-action" href="/?product=%D0%9A%D0%B8%D1%82%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BA%D0%BE%D0%BF%D0%B0#request">Запросить комплект микроскопа</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Обновить имеющийся стенд</h3>
+          <p>Для апгрейда уточните модель, ревизию механики и электроники, нужное число управляемых линий и программное обеспечение. Преднастроенный блок и комплект апгрейда — разные позиции; совместимость проверяют с конкретной конфигурацией.</p>
+          <div class="guide-links"><a href="/product/kit-elektroniki-prednastroennyy/">Кит электроники преднастроенный</a><a href="/product/kit-apgreyda-do-3-kanalov/">Кит апгрейда до 3 каналов</a> <a class="guide-action" href="/?product=%D0%9A%D0%B8%D1%82%20%D0%B0%D0%BF%D0%B3%D1%80%D0%B5%D0%B9%D0%B4%D0%B0%20%D0%B4%D0%BE%203%20%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2#request">Уточнить апгрейд</a></div>
+        </div>
+        <div class="guide-card">
+          <h3>Заменить изношенные узлы</h3>
+          <p>Если нужен не весь прибор, а отдельный ремонтный комплект, укажите точную модель и ревизию, фото маркировки и описание неисправности. Не заказывайте ЗИП только по схожести внешнего вида.</p>
+          <div class="guide-links"><a href="/product/remkomplekt-nasosa-zip/">Ремкомплект насоса (ЗИП)</a><a href="/spare-parts/">Отдельные запчасти</a> <a class="guide-action" href="/?product=%D0%A0%D0%B5%D0%BC%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%B0%20(%D0%97%D0%98%D0%9F)#request">Уточнить ремкомплект</a></div>
+        </div>
+      </div>
+      <div class="guide-brief">
+        <h3>Что передать для подбора комплекта</h3>
+        <ul><li>Задача, модель или проект прибора, ревизия существующих компонентов.</li><li>Нужные диапазоны и режимы, число линий или требования к изображению.</li><li>Что уже есть, что нужно поставить и кто будет собирать и проверять прибор.</li></ul>
+        <p>Согласуйте перечень входящих деталей, инструкцию, недостающие позиции и критерии приёмки. Если важна минимальная работа после поставки, сравните кит с <a href="/devices/">готовыми насосами</a> или <a href="/microscopes/">готовыми микроскопами</a>.</p>
+        <p><a href="/blog/sobrat-ili-kupit-stend/">Собрать стенд самостоятельно или купить готовый?</a> · <a href="/blog/stoimost-mikroflyuidnoy-ustanovki/">Как сравнить бюджет установки</a></p>
+        <a href="/#request" class="btn-primary">Обсудить подбор с Fluidica</a>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Укажите задачу, уже имеющееся оборудование и требования к поставке. Поможем уточнить вариант, состав набора и стоимость.</p>
       <div class="final-actions">
         <a href="/#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>
