@@ -6,6 +6,7 @@ const path = require('node:path')
 const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
+const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
 const TYPES = {
@@ -26,6 +27,7 @@ async function checks() {
   let catalogVisits = 0
   let renderedThumbnails = 0
   let fullPhotoVisits = 0
+  let stationDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -180,12 +182,46 @@ async function checks() {
         fullPhotoVisits++
         console.log(catalog, width, 'px preview OK')
       }
+      // All five actual stations: follow the visible price card into its
+      // individual buyer guide, then the unchanged protected product request.
+      for (const product of stationProducts) {
+        await page.goto(ORIGIN + '/stations/')
+        const productPath = '/product/' + product.slug + '/'
+        await page.locator('#products .product-card[href="' + productPath + '"]').click()
+        await page.waitForURL(ORIGIN + productPath)
+        await page.evaluate(() => document.fonts.ready)
+        assert.equal(await page.locator('h1').innerText(), product.name)
+        const price = (await page.locator('.price-card .price-value').innerText()).replace(/[^0-9]/g, '')
+        assert.equal(Number(price), product.price, 'catalog price must not change')
+        assert.equal(await page.locator('#before-order .order-guide-card').count(), 3)
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), product.slug + ' overflow at ' + width)
+        await page.locator('.hero-actions a[href="#before-order"]').click()
+        await page.waitForURL(ORIGIN + productPath + '#before-order')
+        await page.waitForFunction(() => {
+          const h = document.querySelector('#before-order h2').getBoundingClientRect()
+          const header = document.querySelector('header').getBoundingClientRect()
+          return h.top >= 0 && h.bottom <= innerHeight && h.top >= header.bottom - 1
+        }, null, {timeout: 5000})
+        const action = page.locator('#before-order .btn-primary')
+        const destination = new URL(await action.getAttribute('href'), ORIGIN)
+        assert.equal(destination.searchParams.get('product'), product.name)
+        assert.equal(destination.hash, '#request')
+        await action.click()
+        await page.waitForURL(destination.href)
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: ' + product.name)
+        await page.locator('#rf-task').fill('Уточнить состав и параметры')
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Уточнить состав и параметры')
+        assert(!(await page.locator('#rf-consent').isChecked()))
+        assert(await page.locator('#form-submit-button').isDisabled())
+        stationDetailVisits++
+      }
+      console.log('Station product guides', width, 'px OK')
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })

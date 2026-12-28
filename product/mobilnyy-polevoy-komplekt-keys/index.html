@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мобильный полевой комплект (кейс) — Fluidica</title>
-<meta name="description" content="Мобильный полевой комплект (кейс) — 72 000 ₽. Готовая станция для лабораторного процесса — узлы собраны, настроены и протестированы как единый комплекс.">
+<meta name="description" content="Мобильный полевой комплект (кейс) — 72 000 ₽. Уточните состав переносного комплекта, требования к перевозке, питанию и условиям работы на месте.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/mobilnyy-polevoy-komplekt-keys/">
 <meta property="og:title" content="Мобильный полевой комплект (кейс) — Fluidica">
-<meta property="og:description" content="Мобильный полевой комплект (кейс) — 72 000 ₽. Готовая станция для лабораторного процесса — узлы собраны, настроены и протестированы как единый комплекс.">
+<meta property="og:description" content="Мобильный полевой комплект (кейс) — 72 000 ₽. Уточните состав переносного комплекта, требования к перевозке, питанию и условиям работы на месте.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/mobilnyy-polevoy-komplekt-keys/">
 <meta property="og:locale" content="ru_RU">
@@ -311,6 +311,18 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 <script type="application/ld+json">
 {
@@ -319,7 +331,7 @@
     {
       "@type": "Product",
       "name": "Мобильный полевой комплект (кейс)",
-      "description": "Мобильный полевой комплект (кейс) — 72 000 ₽. Готовая станция для лабораторного процесса — узлы собраны, настроены и протестированы как единый комплекс.",
+      "description": "Мобильный полевой комплект (кейс) — 72 000 ₽. Уточните состав переносного комплекта, требования к перевозке, питанию и условиям работы на месте.",
       "url": "https://fluidica.ru/product/mobilnyy-polevoy-komplekt-keys/",
       "image": "https://fluidica.ru/product/mobilnyy-polevoy-komplekt-keys/mobilnyy-polevoy-komplekt-keys.webp",
       "offers": {
@@ -391,15 +403,37 @@
           <span class="price-label">Цена</span>
           <span class="price-value">72 000 ₽</span>
         </div>
-        <p class="hero-sub">Готовая станция для лабораторного процесса — узлы собраны, настроены и протестированы как единый комплекс. Поставляется с поддержкой и гарантией.</p>
+        <p class="hero-sub">Уточните состав переносного комплекта, требования к перевозке, питанию и условиям работы на месте.</p>
         <div class="hero-actions">
           <a href="/?product=%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20(%D0%BA%D0%B5%D0%B9%D1%81)#request" class="btn-primary">Уточнить комплектацию</a>
-          <a href="/stations/" class="btn-ghost">Все товары категории</a>
+          <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
         </div>
       </div>
       <div class="hero-media">
         <img src="./mobilnyy-polevoy-komplekt-keys.webp" alt="Мобильный полевой комплект Fluidica (кейс)" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="hero-media-note">Фото может отличаться от финального изделия. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Материалы для выбора</span>
+        <h2 id="before-order-title">Что проверить перед заказом мобильного комплекта</h2>
+        <p class="section-desc">При выборе переносного лабораторного оснащения важно заранее согласовать не только список приборов, но и условия использования. По одному названию кейса нельзя подтвердить габариты, автономность или допустимый режим эксплуатации.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Комплект</h3><p>Какие приборы, принадлежности и расходники нужны на выезде и какие уже есть.</p></div>
+        <div class="order-guide-card"><h3>Перевозка</h3><p>Требования к размерам и массе комплекта, защите при перевозке и размещению на рабочем месте.</p></div>
+        <div class="order-guide-card"><h3>Питание и условия</h3><p>Какие источники питания доступны, требования к автономности и условиям работы, которые должны быть подтверждены.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Запросите точный перечень входящих компонентов, подтверждённые габариты и ограничения эксплуатации, условия поддержки и комплектность кейса. Возможность работы вне лаборатории зависит от согласованного состава.</p>
+        <div class="order-guide-links"><a href="/devices/">Лабораторные насосы</a><a href="/consumables/">Расходные материалы</a><a href="/services/">Сервисные услуги</a></div>
+        <a href="/?product=%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20(%D0%BA%D0%B5%D0%B9%D1%81)#request" class="btn-primary">Уточнить комплектацию</a>
       </div>
     </div>
   </section>
@@ -430,7 +464,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Укажите задачи выезда, состав необходимого оснащения и ограничения по перевозке или питанию. Уточним подходящую комплектацию.</p>
       <div class="final-actions">
         <a href="/?product=%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20(%D0%BA%D0%B5%D0%B9%D1%81)#request" class="btn-primary">Уточнить комплектацию</a>
         <a href="/stations/" class="btn-ghost">Смотреть категорию</a>
