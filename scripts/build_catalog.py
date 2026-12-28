@@ -4,7 +4,7 @@
 1. Страницы разделов насосов (/pumps/syringe/, /pumps/peristaltic/), см. data/catalog_sections.json:
    - если товары раздела определены по данным (правило name_contains), плейсхолдер
      «Товары скоро появятся» заменяется сеткой карточек в формате /devices/
-     (.product-grid / .product-card), правится счётчик в .section-desc,
+     (.product-grid / .product-card, миниатюры из data/card_thumbnails.json), правится счётчик в .section-desc,
      описание страницы берётся из data/seo.json (шаблон с {goods} - число товаров), 110-160 символов;
    - если определить нельзя (правила нет), плейсхолдер остаётся, карточки не выдумываются;
    - в обоих случаях добавляется JSON-LD: CollectionPage, BreadcrumbList (по видимым
@@ -22,6 +22,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from card_images import load_thumbs, thumb_markup, ensure_style
 
 ORIGIN = "https://fluidica.ru"
 DESC_MIN, DESC_MAX = 110, 160
@@ -92,7 +93,7 @@ def section_of(product, sections, products):
     return None
 
 
-def card_html(product, indent, eol):
+def card_html(product, indent, eol, thumbs=None):
     pad = " " * indent
     lines = [
         '%s<a href="/product/%s/" class="product-card">' % (pad, product["slug"]),
@@ -100,12 +101,15 @@ def card_html(product, indent, eol):
         '%s  <span class="product-price">%s</span>' % (pad, price_text(product["price"])),
         '%s</a>' % pad,
     ]
+    thumb = thumb_markup(product["slug"], thumbs or {}, indent + 2)
+    if thumb:
+        lines.insert(1, thumb)
     return eol.join(lines)
 
 
-def grid_html(items, indent, eol):
+def grid_html(items, indent, eol, thumbs=None):
     pad = " " * indent
-    body = eol.join(card_html(p, indent + 2, eol) for p in items)
+    body = eol.join(card_html(p, indent + 2, eol, thumbs) for p in items)
     return '%s<div class="product-grid" data-reveal>%s%s%s%s</div>%s' % (pad, eol, body, eol, pad, eol)
 
 
@@ -141,7 +145,7 @@ def css_chunks(root):
     return grid.group(0), media.group(1)
 
 
-def process_section_page(root, section, products, desc_template):
+def process_section_page(root, section, products, desc_template, thumbs):
     path = root / section["path"] / "index.html"
     text = read_text(path)
     eol = "\r\n" if "\r\n" in text else "\n"
@@ -155,7 +159,7 @@ def process_section_page(root, section, products, desc_template):
     if items:
         if not RE_GRID_BLOCK.search(new):
             raise ValueError("не найден плейсхолдер или сетка в #products")
-        new = RE_GRID_BLOCK.sub(lambda m: grid_html(items, 6, eol), new, count=1)
+        new = RE_GRID_BLOCK.sub(lambda m: grid_html(items, 6, eol, thumbs), new, count=1)
         desc_text = "%d %s категории — цена и краткое описание на карточке." % (len(items), plural_goods(len(items)))
         new = RE_SECTION_DESC.sub(lambda m: m.group(1) + desc_text + m.group(3), new, count=1)
         if ".product-grid{" not in new:
@@ -192,6 +196,7 @@ def process_section_page(root, section, products, desc_template):
         new = rx.sub(lambda m: m.group(1) + attr(description) + m.group(3), new)
     graph[0] = {"@type": "CollectionPage", "name": h1, "url": url, "description": description, "inLanguage": "ru"}
     new = put_ld(new, ld_script(graph, eol), eol)
+    new = ensure_style(new, any(p["slug"] in thumbs for p in items), eol)
     return path, text, new, "%d карточек, описание %d симв." % (len(items), len(description)) if items \
         else "плейсхолдер оставлен, описание %d симв." % len(description)
 
@@ -250,12 +255,13 @@ def main(argv=None):
     root = Path(args.root).resolve()
     products = json.loads(read_text(root / "data" / "products.json"))
     sections = json.loads(read_text(root / "data" / "catalog_sections.json"))
+    thumbs = load_thumbs(root, products)
     seo = {e["path"]: e for e in json.loads(read_text(root / "data" / "seo.json"))}
 
     jobs, errors = [], []
     for sec in sections:
         try:
-            jobs.append(process_section_page(root, sec, products, seo[sec["path"]]["description"]))
+            jobs.append(process_section_page(root, sec, products, seo[sec["path"]]["description"], thumbs))
         except ValueError as e:
             errors.append((sec["path"], str(e)))
     for p in products:
