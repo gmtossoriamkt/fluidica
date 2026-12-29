@@ -119,6 +119,37 @@ async function checks() {
         assert(await page.locator('#form-submit-button').isDisabled())
         chipQuoteVisits++
       }
+      // Peristaltic buyer intent: home and article discovery, real prices,
+      // and product-specific editable quote fields. Never submit.
+      const peristaltic = pumpProducts.filter(p => p.slug.startsWith('peristalticheskiy-'))
+      await page.goto(ORIGIN + '/')
+      await page.locator('#catalog .cat-help a[href="/pumps/peristaltic/"]').click()
+      await page.waitForURL(ORIGIN + '/pumps/peristaltic/')
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'peristaltic landing overflow ' + width)
+      const peristalticPrices = await page.locator('#products .product-price').allTextContents()
+      assert.deepEqual(peristalticPrices.map(p => Number(p.replace(/[^0-9]/g, ''))), peristaltic.map(p => p.price))
+      const description = await page.locator('meta[name="description"]').getAttribute('content')
+      assert(peristalticPrices.every(p => description.includes(p.trim())))
+      for (const p of peristaltic) {
+        await page.goto(ORIGIN + '/pumps/peristaltic/')
+        const links = page.locator('#model-requests a.btn-primary')
+        const matching = (await links.evaluateAll(es => es.map(e => e.href))).filter(h => new URL(h).searchParams.get('product') === p.name)
+        assert.equal(matching.length, 1)
+        const href = new URL(matching[0])
+        await page.locator('#model-requests a[href="' + href.pathname + href.search + href.hash + '"]').click()
+        await page.waitForURL(href.href)
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: ' + p.name)
+        await page.locator('#rf-task').fill('Уточнить расход и трубку')
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Уточнить расход и трубку')
+        assert(!(await page.locator('#rf-consent').isChecked()))
+        assert(await page.locator('#form-submit-button').isDisabled())
+        searchIntentVisits++
+      }
+      await page.goto(ORIGIN + '/blog/skolko-stoyat-peristalticheskie-nasosy-i-iz-chego-skladyvaetsya-cena/')
+      await page.getByRole('link', {name: 'каталоге перистальтических насосов Fluidica'}).click()
+      await page.waitForURL(ORIGIN + '/pumps/peristaltic/')
+      assert(await page.locator('#model-requests').isVisible())
+      searchIntentVisits++
       // Buyer-intent landing links from the home catalog and verified product prices.
       await page.goto(ORIGIN + '/')
       await page.locator('#catalog .cat-help a[href="/pumps/syringe/"]').click()
@@ -398,7 +429,7 @@ async function checks() {
   }
   assert.equal(chipQuoteVisits, 9, 'chip quote transitions at all widths')
   console.log('Product-specific chip quote paths:', chipQuoteVisits)
-  assert.equal(searchIntentVisits, 12, 'search intent routes at all widths')
+  assert.equal(searchIntentVisits, 21, 'search intent routes at all widths')
   console.log('Search intent and verified price transitions:', searchIntentVisits)
   assert.equal(footerCatalogVisits, 9, 'direct footer catalog transitions')
   console.log('Typed footer catalog links on', contactPages, 'pages; browser transitions:', footerCatalogVisits)
