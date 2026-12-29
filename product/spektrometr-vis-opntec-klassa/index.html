@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Спектрометр VIS (OpnTec-класса) — Fluidica</title>
-<meta name="description" content="Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Прибор на базе открытого проекта — мы собираем и калибруем его под ключ, как и остальную линейку Fluidica.">
+<meta name="description" content="Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Лабораторный спектрометр VIS: уточните исследовательский диапазон, формат образца, оптику и выдачу данных.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/spektrometr-vis-opntec-klassa/">
 <meta property="og:title" content="Спектрометр VIS (OpnTec-класса) — Fluidica">
-<meta property="og:description" content="Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Прибор на базе открытого проекта — мы собираем и калибруем его под ключ, как и остальную линейку Fluidica.">
+<meta property="og:description" content="Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Лабораторный спектрометр VIS: уточните исследовательский диапазон, формат образца, оптику и выдачу данных.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/spektrometr-vis-opntec-klassa/">
 <meta property="og:locale" content="ru_RU">
@@ -279,6 +279,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -287,7 +298,7 @@
     {
       "@type": "Product",
       "name": "Спектрометр VIS (OpnTec-класса)",
-      "description": "Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Прибор на базе открытого проекта — мы собираем и калибруем его под ключ, как и остальную линейку Fluidica.",
+      "description": "Спектрометр VIS (OpnTec-класса) — 25 200 ₽. Лабораторный спектрометр VIS: уточните исследовательский диапазон, формат образца, оптику и выдачу данных.",
       "url": "https://fluidica.ru/product/spektrometr-vis-opntec-klassa/",
       "offers": {
         "@type": "Offer",
@@ -357,10 +368,31 @@
         <span class="price-label">Цена</span>
         <span class="price-value">25 200 ₽</span>
       </div>
-      <p class="hero-sub">Прибор на базе открытого проекта — мы собираем и калибруем его под ключ, как и остальную линейку Fluidica. Расширение каталога для новых лабораторных задач.</p>
+      <p class="hero-sub">Лабораторный спектрометр VIS: уточните исследовательский диапазон, формат образца, оптику и выдачу данных.</p>
       <div class="hero-actions">
         <a href="/?product=%D0%A1%D0%BF%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B5%D1%82%D1%80%20VIS%20(OpnTec-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0)#request" class="btn-primary">Уточнить комплектацию</a>
-        <a href="/new-open-source/" class="btn-ghost">Все товары категории</a>
+        <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Материалы для выбора</span>
+        <h2 id="before-order-title">Как выбрать спектрометр для исследовательской задачи</h2>
+        <p class="section-desc">Обозначение VIS и класс открытого проекта не устанавливают конкретные границы диапазона или разрешающую способность предлагаемого варианта.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Образец</h3><p>Формат, держатель и тип предусмотренной оптической схемы.</p></div>
+        <div class="order-guide-card"><h3>Оптические требования</h3><p>Необходимый спектральный диапазон, измеряемая величина и требования проекта к результату.</p></div>
+        <div class="order-guide-card"><h3>Данные и проверка</h3><p>Формат записи результатов, эталонные образцы и обязательные критерии приёмки.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Запросите характеристики именно предлагаемой конфигурации, состав оптики и описание контроля параметров; проверьте совместимость с форматом образца.</p>
+        <div class="order-guide-links"><a href="/product/razrabotka-kastomnoy-konfiguratsii/">Согласовать конфигурацию</a><a href="/services/">Инженерные услуги</a></div>
+        <a href="/?product=%D0%A1%D0%BF%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B5%D1%82%D1%80%20VIS%20(OpnTec-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0)#request" class="btn-primary">Уточнить комплектацию</a>
       </div>
     </div>
   </section>
@@ -391,7 +423,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите задачу, состав установки и обязательные параметры. Уточним доступное исполнение, комплектность и сроки.</p>
       <div class="final-actions">
         <a href="/?product=%D0%A1%D0%BF%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B5%D1%82%D1%80%20VIS%20(OpnTec-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0)#request" class="btn-primary">Уточнить комплектацию</a>
         <a href="/new-open-source/" class="btn-ghost">Смотреть категорию</a>
