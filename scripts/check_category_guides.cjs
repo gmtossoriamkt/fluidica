@@ -52,6 +52,7 @@ async function checks() {
   const contactPages = checkContacts()
   let maxChatTransitions = 0
   let footerCatalogVisits = 0
+  let searchIntentVisits = 0
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
   let solutionVisits = 0
@@ -93,6 +94,40 @@ async function checks() {
       // A test-only existing banner preference; the browser never visits the real origin.
       await context.addInitScript(() => localStorage.setItem('fluidica-cookie-consent', '1'))
       const page = await context.newPage()
+      // Buyer-intent landing links from the home catalog and verified product prices.
+      await page.goto(ORIGIN + '/')
+      await page.locator('#catalog .cat-help a[href="/pumps/syringe/"]').click()
+      await page.waitForURL(ORIGIN + '/pumps/syringe/')
+      assert(await page.locator('#catalog-example').innerText().then(s => s.includes('7 200 ₽')))
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'syringe landing overflow ' + width)
+      await page.locator('#catalog-example .btn-primary').click()
+      await page.waitForURL(ORIGIN + '/product/nasos-1-kanalnyy-v-sbore/')
+      assert.equal(Number((await page.locator('.price-card .price-value').innerText()).replace(/[^0-9]/g, '')), 7200)
+      searchIntentVisits++
+      await page.locator('.hero-actions .btn-primary').click()
+      await page.waitForURL(u => u.hash === '#request')
+      assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: Насос 1-канальный в сборе')
+      assert(!(await page.locator('#rf-consent').isChecked()))
+      assert(await page.locator('#form-submit-button').isDisabled())
+      searchIntentVisits++
+      await page.goto(ORIGIN + '/product/nasos-1-kanalnyy-v-sbore/')
+      await page.locator('#before-order a[href="/pumps/syringe/#flow-calculator"]').click()
+      await page.waitForURL(ORIGIN + '/pumps/syringe/#flow-calculator')
+      assert(await page.locator('#flow-calculator form').isVisible())
+      searchIntentVisits++
+      await page.goto(ORIGIN + '/')
+      await page.locator('#catalog .cat-grid a[href="/stations/"]').click()
+      await page.waitForURL(ORIGIN + '/stations/')
+      assert.equal(await page.locator('#products .product-card').count(), 5)
+      const stationPrices = await page.locator('#products .product-price').allTextContents()
+      assert.deepEqual(stationPrices.map(p => Number(p.replace(/[^0-9]/g, ''))).sort((a,b) => a-b), [60800,64000,67200,72000,88000])
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'station landing overflow ' + width)
+      await page.locator('#selection .final-actions a.btn-primary').click()
+      await page.waitForURL(u => u.hash === '#request')
+      assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: Микрофлюидные станции')
+      assert(!(await page.locator('#rf-consent').isChecked()))
+      assert(await page.locator('#form-submit-button').isDisabled())
+      searchIntentVisits++
       for (const [entry, target] of [['/', '/devices/'], ['/blog/pervyy-zapusk-mikroflyuidnoy-stantsii/', '/stations/'], ['/product/puskonaladka-na-meste/', '/microscopes/']]) {
         await page.goto(ORIGIN + entry)
         await page.locator('footer a[href="' + target + '"]').click()
@@ -336,6 +371,8 @@ async function checks() {
   } finally {
     await browser.close()
   }
+  assert.equal(searchIntentVisits, 12, 'search intent routes at all widths')
+  console.log('Search intent and verified price transitions:', searchIntentVisits)
   assert.equal(footerCatalogVisits, 9, 'direct footer catalog transitions')
   console.log('Typed footer catalog links on', contactPages, 'pages; browser transitions:', footerCatalogVisits)
   assert.equal(maxChatTransitions, 6, 'all MAX links are checked at three widths without real network')
