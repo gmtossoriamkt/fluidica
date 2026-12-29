@@ -39,6 +39,11 @@ function checkContacts() {
     assert(html.includes('<a href="' + MAX_CHAT + '" class="icon-link" aria-label="MAX" target="_blank" rel="noopener noreferrer">'), 'MAX footer link missing: ' + target)
     assert(!html.includes('<a href="tel:+79888777295" class="icon-link" aria-label="MAX">'), 'MAX must not dial: ' + target)
     assert(html.includes('href="tel:+79888777295"'), 'separate phone route missing: ' + target)
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]
+    assert(footer, 'footer absent: ' + target)
+    for (const [label, href] of [['Насосы', '/devices/'], ['Микроскопы', '/microscopes/'], ['Станции', '/stations/']]) {
+      assert(footer.includes('<a href="' + href + '">' + label + '</a>'), 'incorrect catalog footer link: ' + target + ' ' + label)
+    }
   }
   return unique.length
 }
@@ -46,6 +51,7 @@ function checkContacts() {
 async function checks() {
   const contactPages = checkContacts()
   let maxChatTransitions = 0
+  let footerCatalogVisits = 0
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
   let solutionVisits = 0
@@ -87,6 +93,14 @@ async function checks() {
       // A test-only existing banner preference; the browser never visits the real origin.
       await context.addInitScript(() => localStorage.setItem('fluidica-cookie-consent', '1'))
       const page = await context.newPage()
+      for (const [entry, target] of [['/', '/devices/'], ['/blog/pervyy-zapusk-mikroflyuidnoy-stantsii/', '/stations/'], ['/product/puskonaladka-na-meste/', '/microscopes/']]) {
+        await page.goto(ORIGIN + entry)
+        await page.locator('footer a[href="' + target + '"]').click()
+        await page.waitForURL(ORIGIN + target)
+        assert(await page.locator('h1').isVisible())
+        assert(await page.locator('#products a.product-card').count() > 0)
+        footerCatalogVisits++
+      }
       for (const [route, selector] of [
         ['/', 'footer a.icon-link[aria-label="MAX"]'],
         ['/contacts/', 'main a.contact-link[aria-label="MAX"]']
@@ -322,6 +336,8 @@ async function checks() {
   } finally {
     await browser.close()
   }
+  assert.equal(footerCatalogVisits, 9, 'direct footer catalog transitions')
+  console.log('Typed footer catalog links on', contactPages, 'pages; browser transitions:', footerCatalogVisits)
   assert.equal(maxChatTransitions, 6, 'all MAX links are checked at three widths without real network')
   console.log('MAX footer pages checked:', contactPages, '; mocked chat transitions:', maxChatTransitions)
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
