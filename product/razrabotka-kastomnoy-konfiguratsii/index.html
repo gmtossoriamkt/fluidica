@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Разработка кастомной конфигурации — Fluidica</title>
-<meta name="description" content="Разработка кастомной конфигурации — 30 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta name="description" content="Разработка кастомной конфигурации — 30 000 ₽. Разработка конфигурации лабораторного стенда: согласуем модули, требования к сопряжению и контроль результата.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/razrabotka-kastomnoy-konfiguratsii/">
 <meta property="og:title" content="Разработка кастомной конфигурации — Fluidica">
-<meta property="og:description" content="Разработка кастомной конфигурации — 30 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.">
+<meta property="og:description" content="Разработка кастомной конфигурации — 30 000 ₽. Разработка конфигурации лабораторного стенда: согласуем модули, требования к сопряжению и контроль результата.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/razrabotka-kastomnoy-konfiguratsii/">
 <meta property="og:locale" content="ru_RU">
@@ -280,6 +280,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -288,7 +299,7 @@
     {
       "@type": "Product",
       "name": "Разработка кастомной конфигурации",
-      "description": "Разработка кастомной конфигурации — 30 000 ₽. Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи.",
+      "description": "Разработка кастомной конфигурации — 30 000 ₽. Разработка конфигурации лабораторного стенда: согласуем модули, требования к сопряжению и контроль результата.",
       "url": "https://fluidica.ru/product/razrabotka-kastomnoy-konfiguratsii/",
       "offers": {
         "@type": "Offer",
@@ -358,10 +369,31 @@
         <span class="price-label">Цена</span>
         <span class="price-value">30 000 ₽</span>
       </div>
-      <p class="hero-sub">Услуга от инженерной команды Fluidica — выполняется на месте или удалённо, в зависимости от задачи. Уточним детали и сроки после заявки.</p>
+      <p class="hero-sub">Разработка конфигурации лабораторного стенда: согласуем модули, требования к сопряжению и контроль результата.</p>
       <div class="hero-actions">
         <a href="/?product=%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%81%D1%82%D0%BE%D0%BC%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8#request" class="btn-primary">Уточнить комплектацию</a>
-        <a href="/services/" class="btn-ghost">Все товары категории</a>
+        <a href="#before-order" class="btn-ghost">Что подготовить</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подготовка заявки</span>
+        <h2 id="before-order-title">Что подготовить для разработки конфигурации стенда</h2>
+        <p class="section-desc">Разделите задачу на уже имеющиеся приборы, требуемые модули и условия приёмки. Не все лабораторные задачи требуют создания нового прибора.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Исходная установка</h3><p>Модели и версии имеющихся насосов, чипов, оптики и средств регистрации; доступные схемы и документация.</p></div>
+        <div class="order-guide-card"><h3>Требования задачи</h3><p>Какой результат нужно получить, с какими средами и соединениями, какие измерения и ограничения предусмотрены проектом.</p></div>
+        <div class="order-guide-card"><h3>Работы и приёмка</h3><p>Какие узлы нужно подобрать, какие сопряжения проверить, что включить в предложение: комплект, проверка, выезд или обучение.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в коммерческом предложении</h3>
+        <p>Запросите схему и перечень согласуемых компонентов, границы работ и критерии приёмки. Цена карточки относится к каталожной услуге; стоимость компонентов и объём конкретной конфигурации уточняются после заявки.</p>
+        <div class="order-guide-links"><a href="/stations/">Сравнить микрофлюидные станции</a><a href="/product/puskonaladka-na-meste/">Пусконаладка</a><a href="/blog/vybor-mikroflyuidnoy-stantsii/">Чек-лист подбора станции</a></div>
+        <a href="/?product=%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%81%D1%82%D0%BE%D0%BC%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8#request" class="btn-primary">Запросить конфигурацию</a>
       </div>
     </div>
   </section>
@@ -402,7 +434,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите состав установки, совместимость и требования к результату. Уточним варианты конфигурации, объём работ и сроки.</p>
       <div class="final-actions">
         <a href="/?product=%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%81%D1%82%D0%BE%D0%BC%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8#request" class="btn-primary">Уточнить комплектацию</a>
         <a href="/services/" class="btn-ghost">Смотреть категорию</a>
