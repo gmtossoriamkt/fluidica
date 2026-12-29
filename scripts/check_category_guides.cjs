@@ -148,7 +148,7 @@ async function checks() {
       }
       for (const path of ['/blog/stoimost-mikroflyuidnoy-ustanovki/', '/blog/obsluzhivanie-i-remont-peristalticheskih-nasosov-posle-uhoda-vendora/']) {
         await page.goto(ORIGIN + path)
-        await page.locator('.related-links a[href="/consumables/"]').click()
+        await page.locator('a[href="/consumables/"]').click()
         await page.waitForURL(ORIGIN + '/consumables/')
         assert(await page.locator('#products .product-card').first().isVisible())
         consumableIntentVisits++
