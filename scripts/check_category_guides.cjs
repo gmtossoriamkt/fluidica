@@ -53,6 +53,7 @@ async function checks() {
   let maxChatTransitions = 0
   let footerCatalogVisits = 0
   let searchIntentVisits = 0
+  let chipQuoteVisits = 0
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
   let solutionVisits = 0
@@ -94,6 +95,30 @@ async function checks() {
       // A test-only existing banner preference; the browser never visits the real origin.
       await context.addInitScript(() => localStorage.setItem('fluidica-cookie-consent', '1'))
       const page = await context.newPage()
+      // Product-specific chip quotes: existing allowed names, actual prices and no submit.
+      const chipProducts = consumableChipProducts.filter(p => p.category_slug === 'chips')
+      await page.goto(ORIGIN + '/')
+      await page.locator('#catalog .cat-grid a[href="/chips/"]').click()
+      await page.waitForURL(ORIGIN + '/chips/')
+      const prices = await page.locator('#products .product-price').allTextContents()
+      assert.deepEqual(prices.map(p => Number(p.replace(/[^0-9]/g, ''))), chipProducts.map(p => p.price))
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'chip quote overflow ' + width)
+      assert.equal(await page.locator('#chip-request-options article').count(), 3)
+      for (const p of chipProducts) {
+        await page.goto(ORIGIN + '/chips/')
+        const links = page.locator('#chip-request-options a.btn-primary')
+        const matching = (await links.evaluateAll(es => es.map(e => e.href))).filter(h => new URL(h).searchParams.get('product') === p.name)
+        assert.equal(matching.length, 1)
+        const href = new URL(matching[0])
+        await page.locator('#chip-request-options a[href="' + href.pathname + href.search + href.hash + '"]').click()
+        await page.waitForURL(href.href)
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: ' + p.name)
+        await page.locator('#rf-task').fill('Уточнить чертёж и количество')
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Уточнить чертёж и количество')
+        assert(!(await page.locator('#rf-consent').isChecked()))
+        assert(await page.locator('#form-submit-button').isDisabled())
+        chipQuoteVisits++
+      }
       // Buyer-intent landing links from the home catalog and verified product prices.
       await page.goto(ORIGIN + '/')
       await page.locator('#catalog .cat-help a[href="/pumps/syringe/"]').click()
@@ -371,6 +396,8 @@ async function checks() {
   } finally {
     await browser.close()
   }
+  assert.equal(chipQuoteVisits, 9, 'chip quote transitions at all widths')
+  console.log('Product-specific chip quote paths:', chipQuoteVisits)
   assert.equal(searchIntentVisits, 12, 'search intent routes at all widths')
   console.log('Search intent and verified price transitions:', searchIntentVisits)
   assert.equal(footerCatalogVisits, 9, 'direct footer catalog transitions')
