@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Набор игл тупых (ассорти) — Fluidica</title>
-<meta name="description" content="Набор игл тупых (ассорти) — 550 ₽. Расходный материал для повседневной работы в лаборатории. Фасовка рассчитана на удобный регулярный заказ.">
+<meta name="description" content="Набор игл тупых (ассорти) — 550 ₽. Набор тупых игл для лабораторных задач: согласуйте размеры, исполнение соединения, материал и фасовку.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/nabor-igl-tupykh-assorti/">
 <meta property="og:title" content="Набор игл тупых (ассорти) — Fluidica">
-<meta property="og:description" content="Набор игл тупых (ассорти) — 550 ₽. Расходный материал для повседневной работы в лаборатории. Фасовка рассчитана на удобный регулярный заказ.">
+<meta property="og:description" content="Набор игл тупых (ассорти) — 550 ₽. Набор тупых игл для лабораторных задач: согласуйте размеры, исполнение соединения, материал и фасовку.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/nabor-igl-tupykh-assorti/">
 <meta property="og:locale" content="ru_RU">
@@ -311,6 +311,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -319,7 +330,7 @@
     {
       "@type": "Product",
       "name": "Набор игл тупых (ассорти)",
-      "description": "Набор игл тупых (ассорти) — 550 ₽. Расходный материал для повседневной работы в лаборатории. Фасовка рассчитана на удобный регулярный заказ.",
+      "description": "Набор игл тупых (ассорти) — 550 ₽. Набор тупых игл для лабораторных задач: согласуйте размеры, исполнение соединения, материал и фасовку.",
       "url": "https://fluidica.ru/product/nabor-igl-tupykh-assorti/",
       "image": "https://fluidica.ru/product/nabor-igl-tupykh-assorti/nabor-igl-tupykh-assorti.webp",
       "offers": {
@@ -391,15 +402,36 @@
           <span class="price-label">Цена</span>
           <span class="price-value">550 ₽</span>
         </div>
-        <p class="hero-sub">Расходный материал для повседневной работы в лаборатории. Фасовка рассчитана на удобный регулярный заказ.</p>
+        <p class="hero-sub">Набор тупых игл для лабораторных задач: согласуйте размеры, исполнение соединения, материал и фасовку.</p>
         <div class="hero-actions">
           <a href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D0%B8%D0%B3%D0%BB%20%D1%82%D1%83%D0%BF%D1%8B%D1%85%20(%D0%B0%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8)#request" class="btn-primary">Уточнить комплектацию</a>
-          <a href="/consumables/" class="btn-ghost">Все товары категории</a>
+          <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
         </div>
       </div>
       <div class="hero-media">
         <img src="./nabor-igl-tupykh-assorti.webp" alt="Набор тупых игл Fluidica (ассорти) — тупые иглы Luer-lock разных калибров" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="hero-media-note">Фото может отличаться от финального изделия. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Материалы для выбора</span>
+        <h2 id="before-order-title">Что проверить в наборе тупых игл</h2>
+        <p class="section-desc">Эта карточка предназначена для лабораторного подбора. Не делайте вывод о стерильности или медицинском назначении по названию набора.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Размеры</h3><p>Нужные наружный и внутренний диаметры, длины, известные по документации.</p></div>
+        <div class="order-guide-card"><h3>Сопряжение</h3><p>Исполнение соединения на шприце или держателе, требования к материалу.</p></div>
+        <div class="order-guide-card"><h3>Комплект</h3><p>Количество каждого типоразмера и предусмотренные условия применения.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Запросите фактический перечень размеров, материал, сведения о состоянии упаковки и типе соединения; при наличии специальных требований подтвердите их отдельно.</p>
+        <div class="order-guide-links"><a href="/product/nabor-shpritsev-luer-lock-assorti/">Шприцы Luer-lock</a><a href="/product/nabor-fitingov-luer-startovyy/">Фитинги Luer</a></div>
+        <a href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D0%B8%D0%B3%D0%BB%20%D1%82%D1%83%D0%BF%D1%8B%D1%85%20(%D0%B0%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8)#request" class="btn-primary">Уточнить комплектацию</a>
       </div>
     </div>
   </section>
@@ -430,7 +462,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите требуемый состав и параметры применения. Уточним возможность поставки, комплектацию и сроки.</p>
       <div class="final-actions">
         <a href="/?product=%D0%9D%D0%B0%D0%B1%D0%BE%D1%80%20%D0%B8%D0%B3%D0%BB%20%D1%82%D1%83%D0%BF%D1%8B%D1%85%20(%D0%B0%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8)#request" class="btn-primary">Уточнить комплектацию</a>
         <a href="/consumables/" class="btn-ghost">Смотреть категорию</a>

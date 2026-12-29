@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Микрофлюидный чип PDMS (шт.) — Fluidica</title>
-<meta name="description" content="Микрофлюидный чип PDMS (шт.) — 1 000 ₽. ПДМС — быстрый и недорогой материал для прототипирования: чип готов к использованию сразу после получения.">
+<meta name="description" content="Микрофлюидный чип PDMS (шт.) — 1 000 ₽. Микрофлюидный чип из ПДМС: уточните геометрию каналов, порты, рабочую среду и условия заказа.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/product/mikroflyuidnyy-chip-pdms-sht/">
 <meta property="og:title" content="Микрофлюидный чип PDMS (шт.) — Fluidica">
-<meta property="og:description" content="Микрофлюидный чип PDMS (шт.) — 1 000 ₽. ПДМС — быстрый и недорогой материал для прототипирования: чип готов к использованию сразу после получения.">
+<meta property="og:description" content="Микрофлюидный чип PDMS (шт.) — 1 000 ₽. Микрофлюидный чип из ПДМС: уточните геометрию каналов, порты, рабочую среду и условия заказа.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/product/mikroflyuidnyy-chip-pdms-sht/">
 <meta property="og:locale" content="ru_RU">
@@ -311,6 +311,17 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #before-order{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #before-order a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 <script type="application/ld+json">
 {
@@ -319,7 +330,7 @@
     {
       "@type": "Product",
       "name": "Микрофлюидный чип PDMS (шт.)",
-      "description": "Микрофлюидный чип PDMS (шт.) — 1 000 ₽. ПДМС — быстрый и недорогой материал для прототипирования: чип готов к использованию сразу после получения.",
+      "description": "Микрофлюидный чип PDMS (шт.) — 1 000 ₽. Микрофлюидный чип из ПДМС: уточните геометрию каналов, порты, рабочую среду и условия заказа.",
       "url": "https://fluidica.ru/product/mikroflyuidnyy-chip-pdms-sht/",
       "image": "https://fluidica.ru/product/mikroflyuidnyy-chip-pdms-sht/mikrofluidnyy-chip-pdms-sht.webp",
       "offers": {
@@ -391,15 +402,36 @@
           <span class="price-label">Цена</span>
           <span class="price-value">1 000 ₽</span>
         </div>
-        <p class="hero-sub">ПДМС — быстрый и недорогой материал для прототипирования: чип готов к использованию сразу после получения, хорошо подходит для отработки протоколов и экспериментов на ранних этапах.</p>
+        <p class="hero-sub">Микрофлюидный чип из ПДМС: уточните геометрию каналов, порты, рабочую среду и условия заказа.</p>
         <div class="hero-actions">
           <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%87%D0%B8%D0%BF%20PDMS%20(%D1%88%D1%82.)#request" class="btn-primary">Уточнить комплектацию</a>
-          <a href="/chips/" class="btn-ghost">Все товары категории</a>
+          <a href="#before-order" class="btn-ghost">Что уточнить перед заказом</a>
         </div>
       </div>
       <div class="hero-media">
         <img src="./mikrofluidnyy-chip-pdms-sht.webp" alt="Микрофлюидный чип Fluidica из ПДМС — чип, трубки и коннекторы с указанием габаритов" width="1200" height="800" decoding="async" fetchpriority="high">
         <p class="hero-media-note">Фото может отличаться от финального изделия. Уточняйте детали по <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-order" aria-labelledby="before-order-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Материалы для выбора</span>
+        <h2 id="before-order-title">Что указать в заявке на чип PDMS</h2>
+        <p class="section-desc">При выборе чипа для исследования важен не только материал, но и согласованные размеры и условия применения. Не считайте чип изготовленным по произвольному чертежу без согласования.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Геометрия</h3><p>Схема каналов, размеры и допуски, расположение входов и выходов.</p></div>
+        <div class="order-guide-card"><h3>Материал и среда</h3><p>Рабочие жидкости и требования к материалам, ограничения по температуре и давлению согласно проекту.</p></div>
+        <div class="order-guide-card"><h3>Комплект</h3><p>Порты, соединения, количество образцов и данные для контрольной проверки изделия.</p></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что проверить в предложении</h3>
+        <p>Запросите подтверждение согласованной геометрии, материала, состава поставки и критериев приёмки. Сроки и возможность исполнения конкретной схемы уточняются отдельно.</p>
+        <div class="order-guide-links"><a href="/product/mikroflyuidnyy-chip-steklo-autsors-sht/">Чип из стекла</a><a href="/product/mikroflyuidnyy-chip-kvarts-autsors-sht/">Чип из кварца</a><a href="/chip-fabrication/">Изготовление чипов</a></div>
+        <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%87%D0%B8%D0%BF%20PDMS%20(%D1%88%D1%82.)#request" class="btn-primary">Уточнить комплектацию</a>
       </div>
     </div>
   </section>
@@ -426,7 +458,7 @@
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите требуемый состав и параметры применения. Уточним возможность поставки, комплектацию и сроки.</p>
       <div class="final-actions">
         <a href="/?product=%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BB%D1%8E%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%87%D0%B8%D0%BF%20PDMS%20(%D1%88%D1%82.)#request" class="btn-primary">Уточнить комплектацию</a>
         <a href="/chips/" class="btn-ghost">Смотреть категорию</a>
