@@ -6,6 +6,7 @@ const path = require('node:path')
 const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
+const kitSpareProducts = require('../data/products.json').filter(product => ['kits', 'spare-parts'].includes(product.category_slug))
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
 const microscopeProducts = require('../data/products.json').filter(product => product.category_slug === 'microscopes')
 const pumpProducts = require('../data/products.json').filter(product => product.category_slug === 'devices' && product.slug !== 'nasos-1-kanalnyy-v-sbore')
@@ -34,6 +35,7 @@ async function checks() {
   let serviceDetailVisits = 0
   let microscopeDetailVisits = 0
   let pumpDetailVisits = 0
+  let kitSpareDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -190,7 +192,7 @@ async function checks() {
       }
       // All five actual stations: follow the visible price card into its
       // individual buyer guide, then the unchanged protected product request.
-      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts, ...pumpProducts]) {
+      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts, ...pumpProducts, ...kitSpareProducts]) {
         await page.goto(ORIGIN + (product.slug.startsWith('peristalticheskiy-') ? '/pumps/peristaltic/' : '/' + product.category_slug + '/'))
         const productPath = '/product/' + product.slug + '/'
         if (product.category_slug === 'microscopes') {
@@ -228,15 +230,16 @@ async function checks() {
         if (product.category_slug === 'stations') stationDetailVisits++
         else if (product.category_slug === 'services') serviceDetailVisits++
         else if (product.category_slug === 'microscopes') microscopeDetailVisits++
+        else if (['kits', 'spare-parts'].includes(product.category_slug)) kitSpareDetailVisits++
         else pumpDetailVisits++
       }
-      console.log('Station, service, microscope and pump product guides', width, 'px OK')
+      console.log('Station, service, microscope, pump, kit and spare product guides', width, 'px OK')
       await context.close()
     }
   } finally {
     await browser.close()
   }
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
