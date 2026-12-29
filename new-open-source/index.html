@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Новые open-source приборы — Fluidica</title>
-<meta name="description" content="Новые приборы Fluidica на базе открытых проектов: биореактор, термоциклер, центрифуга и другое.">
+<title>Лабораторные приборы на открытых проектах — Fluidica</title>
+<meta name="description" content="Лабораторные приборы на основе открытых проектов: биореактор, термоциклер, центрифуга, потенциостат, спектрометр и настольная роборука. Подбор комплектации.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B3B4E">
 <link rel="canonical" href="https://fluidica.ru/new-open-source/">
-<meta property="og:title" content="Новые open-source приборы — Fluidica">
-<meta property="og:description" content="Новые приборы Fluidica на базе открытых проектов: биореактор, термоциклер, центрифуга и другое.">
+<meta property="og:title" content="Лабораторные приборы на открытых проектах — Fluidica">
+<meta property="og:description" content="Лабораторные приборы на основе открытых проектов: биореактор, термоциклер, центрифуга, потенциостат, спектрометр и настольная роборука. Подбор комплектации.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fluidica.ru/new-open-source/">
 <meta property="og:locale" content="ru_RU">
@@ -279,6 +279,18 @@
     .footer-grid{grid-template-columns:1fr;}
     .hero{padding-top:76px;}
   }
+  #selection{scroll-margin-top:96px;background:var(--surface);}
+  .order-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .order-guide-card{min-width:0;overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);}
+  .order-guide-card h3,.order-guide-summary h3{font-family:var(--font-display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--primary);}
+  .order-guide-card p,.order-guide-summary p{font-size:15px;line-height:1.65;color:var(--muted);margin:0;}
+  .order-guide-summary{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:20px;}
+  .order-guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;}
+  .order-guide-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--primary-2);text-decoration:underline;text-underline-offset:3px;}
+  .order-guide-summary .btn-primary,.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  #selection a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--primary-2);outline-offset:3px;}
+  @media(max-width:760px){.order-guide-grid{grid-template-columns:minmax(0,1fr);}}
+  #products{scroll-margin-top:96px;}
 </style>
 <script type="application/ld+json">
 {
@@ -288,7 +300,7 @@
       "@type": "CollectionPage",
       "name": "Новое: приборы на открытых проектах",
       "url": "https://fluidica.ru/new-open-source/",
-      "description": "Новые приборы Fluidica на базе открытых проектов: биореактор, термоциклер, центрифуга и другое.",
+      "description": "Лабораторные приборы на основе открытых проектов: биореактор, термоциклер, центрифуга, потенциостат, спектрометр и настольная роборука. Подбор комплектации.",
       "inLanguage": "ru"
     },
     {
@@ -392,10 +404,10 @@
       </nav>
       <span class="eyebrow">Каталог</span>
       <h1>Новое: приборы на открытых проектах</h1>
-      <p class="hero-sub">Новые приборы Fluidica на базе открытых проектов: биореактор, термоциклер, центрифуга и другое.</p>
+      <p class="hero-sub">Сравните шесть лабораторных приборов по назначению и условиям своей задачи: от наблюдения и измерений до учебной автоматизации. Уточните комплектность и подтверждённые параметры конкретного исполнения.</p>
       <div class="hero-actions">
-        <a href="/#request" class="btn-primary">Оставить заявку</a>
-        <a href="/#catalog" class="btn-ghost">Весь каталог</a>
+        <a href="#products" class="btn-primary">Посмотреть приборы</a>
+        <a href="/#request" class="btn-ghost">Описать задачу</a>
       </div>
     </div>
   </section>
@@ -436,10 +448,31 @@
     </div>
   </section>
 
+  <section class="section" id="selection" aria-labelledby="selection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Подбор по задаче</span>
+        <h2 id="selection-title">Как сравнить приборы на открытых проектах</h2>
+        <p class="section-desc">Класс открытого проекта — ориентир для выбора, а не подтверждение идентичности оригинальному изделию. Сопоставьте задачи с описанием конкретной комплектации.</p>
+      </div>
+      <div class="order-guide-grid">
+        <div class="order-guide-card"><h3>Подготовка и работа с образцами</h3><p>Для биореактора, термоциклера и центрифуги важны формат образца, размещение, документированные параметры и требования к проверке результата.</p><div class="order-guide-links"><a href="/product/bioreaktor-pioreactor-klassa/">Биореактор</a><a href="/product/termotsikler-ptsr-pocketpcr-klassa/">Термоциклер</a><a href="/product/tsentrifuga-nastolnaya-diy/">Центрифуга</a></div></div>
+        <div class="order-guide-card"><h3>Исследовательские измерения</h3><p>Для потенциостата и спектрометра VIS сформулируйте измеряемые величины, требования к образцу, интерфейсу и записи данных.</p><div class="order-guide-links"><a href="/product/potentsiostat-rodeostat-klassa/">Потенциостат</a><a href="/product/spektrometr-vis-opntec-klassa/">Спектрометр VIS</a></div></div>
+        <div class="order-guide-card"><h3>Учебная автоматизация</h3><p>Для настольной роборуки опишите учебную или исследовательскую задачу, условия рабочего места, документированные ограничения и критерии демонстрации.</p><div class="order-guide-links"><a href="/product/roboruka-nastolnaya-moveo-klassa/">Настольная роборука</a><a href="/solutions/obuchenie-i-praktikumy/">Оборудование учебной лаборатории</a></div></div>
+      </div>
+      <div class="order-guide-summary">
+        <h3>Что сравнить в предложениях</h3>
+        <p>Версию и состав поставки, доступные функции, документацию, порядок проверки и поддержки. Не используйте каталожное обозначение как подтверждение характеристик, безопасности или медицинского назначения.</p>
+        <div class="order-guide-links"><a href="/services/">Инженерные услуги</a><a href="/product/razrabotka-kastomnoy-konfiguratsii/">Разработка конфигурации под задачу</a></div>
+        <a href="#products" class="btn-primary">Посмотреть модели и цены</a>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap">
       <h2>Расскажите, какая задача стоит перед лабораторией</h2>
-      <p class="section-desc">Подберём конфигурацию под задачу и посчитаем стоимость за один день.</p>
+      <p class="section-desc">Опишите задачу, состав установки и требования. Уточним подходящий вариант, состав комплектации и сроки.</p>
       <div class="final-actions">
         <a href="/#request" class="btn-primary">Написать нам</a>
         <a href="/#catalog" class="btn-ghost">Смотреть каталог</a>

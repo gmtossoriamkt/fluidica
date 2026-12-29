@@ -6,6 +6,7 @@ const path = require('node:path')
 const { chromium } = require('playwright-core')
 const solutions = require('../data/pages.json').filter(cfg => cfg.guide)
 const thumbnails = require('../data/card_thumbnails.json')
+const openSourceProducts = require('../data/products.json').filter(product => product.category_slug === 'new-open-source')
 const consumableChipProducts = require('../data/products.json').filter(product => ['consumables', 'chips'].includes(product.category_slug))
 const kitSpareProducts = require('../data/products.json').filter(product => ['kits', 'spare-parts'].includes(product.category_slug))
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
@@ -57,6 +58,7 @@ async function checks() {
   let pumpDetailVisits = 0
   let kitSpareDetailVisits = 0
   let consumableChipDetailVisits = 0
+  let openSourceDetailVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -99,6 +101,18 @@ async function checks() {
         assert.equal(await popup.title(), 'Mock MAX link')
         await popup.close()
       }
+      const openSourceUrl = ORIGIN + '/new-open-source/'
+      await page.goto(openSourceUrl)
+      assert.equal(await page.locator('#products a.product-card').count(), openSourceProducts.length)
+      assert.equal(await page.locator('#selection .order-guide-card').count(), 3)
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'open-project catalogue overflow ' + width)
+      await page.locator('.hero-actions a[href="#products"]').click()
+      await page.waitForURL(openSourceUrl + '#products')
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('#products h2').getBoundingClientRect()
+        const header = document.querySelector('header').getBoundingClientRect()
+        return heading.top >= header.bottom - 1 && heading.bottom <= innerHeight
+      }, null, {timeout: 5000})
       for (const [slug, count] of [['kits', 6], ['consumables', 9], ['spare-parts', 4]]) {
         const url = ORIGIN + '/' + slug + '/'
         await page.goto(url)
@@ -234,7 +248,7 @@ async function checks() {
       }
       // All five actual stations: follow the visible price card into its
       // individual buyer guide, then the unchanged protected product request.
-      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts, ...pumpProducts, ...kitSpareProducts, ...consumableChipProducts]) {
+      for (const product of [...stationProducts, ...serviceProducts, ...microscopeProducts, ...pumpProducts, ...kitSpareProducts, ...consumableChipProducts, ...openSourceProducts]) {
         await page.goto(ORIGIN + (product.slug.startsWith('peristalticheskiy-') ? '/pumps/peristaltic/' : '/' + product.category_slug + '/'))
         const productPath = '/product/' + product.slug + '/'
         if (product.category_slug === 'microscopes') {
@@ -274,9 +288,10 @@ async function checks() {
         else if (product.category_slug === 'microscopes') microscopeDetailVisits++
         else if (['kits', 'spare-parts'].includes(product.category_slug)) kitSpareDetailVisits++
         else if (['consumables', 'chips'].includes(product.category_slug)) consumableChipDetailVisits++
+        else if (product.category_slug === 'new-open-source') openSourceDetailVisits++
         else pumpDetailVisits++
       }
-      console.log('Station, service, microscope, pump, kit, spare, consumable and chip product guides', width, 'px OK')
+      console.log('Station, service, microscope, pump, kit, spare, consumable, chip and open-project product guides', width, 'px OK')
       await context.close()
     }
   } finally {
@@ -285,6 +300,6 @@ async function checks() {
   assert.equal(maxChatTransitions, 6, 'all MAX links are checked at three widths without real network')
   console.log('MAX footer pages checked:', contactPages, '; mocked chat transitions:', maxChatTransitions)
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; consumables/chips detail transitions:', consumableChipDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; consumables/chips detail transitions:', consumableChipDetailVisits, '; open-project detail transitions:', openSourceDetailVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
