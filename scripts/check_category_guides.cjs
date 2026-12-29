@@ -429,7 +429,7 @@ async function checks() {
   }
   assert.equal(chipQuoteVisits, 9, 'chip quote transitions at all widths')
   console.log('Product-specific chip quote paths:', chipQuoteVisits)
-  assert.equal(searchIntentVisits, 12, 'search intent routes at all widths')
+  assert.equal(searchIntentVisits, 21, 'search intent routes at all widths')
   console.log('Search intent and verified price transitions:', searchIntentVisits)
   assert.equal(footerCatalogVisits, 9, 'direct footer catalog transitions')
   console.log('Typed footer catalog links on', contactPages, 'pages; browser transitions:', footerCatalogVisits)
