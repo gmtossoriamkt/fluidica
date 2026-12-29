@@ -14,6 +14,7 @@ const pumpProducts = require('../data/products.json').filter(product => product.
 const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'razrabotka-kastomnoy-konfiguratsii', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
+const MAX_CHAT = 'https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ'
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -25,7 +26,25 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8'
 }
 
+// Site-wide footer link consistency, including published articles and legal pages.
+function checkContacts() {
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  const pagePaths = Array.from(xml.matchAll(/<loc>https:\/\/fluidica\.ru([^<]*)<\/loc>/g), m => m[1])
+  pagePaths.push('/privacy/', '/terms/', '/consent/', '/oferta/', '/requisites/', '/404.html')
+  const unique = [...new Set(pagePaths)]
+  for (const target of unique) {
+    const file = path.resolve(ROOT, '.' + target + (target.endsWith('/') ? 'index.html' : ''))
+    const html = fs.readFileSync(file, 'utf8')
+    assert(html.includes('<a href="' + MAX_CHAT + '" class="icon-link" aria-label="MAX" target="_blank" rel="noopener noreferrer">'), 'MAX footer link missing: ' + target)
+    assert(!html.includes('<a href="tel:+79888777295" class="icon-link" aria-label="MAX">'), 'MAX must not dial: ' + target)
+    assert(html.includes('href="tel:+79888777295"'), 'separate phone route missing: ' + target)
+  }
+  return unique.length
+}
+
 async function checks() {
+  const contactPages = checkContacts()
+  let maxChatTransitions = 0
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
   let solutionVisits = 0
@@ -56,9 +75,30 @@ async function checks() {
         if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return route.fulfill({ status: 404, body: '' })
         return route.fulfill({ path: file, contentType: TYPES[path.extname(file)] || 'application/octet-stream' })
       })
+      // Simulate only the public MAX URL via a local mock; do not reach the messenger.
+      await context.route(MAX_CHAT, async route => {
+        assert.equal(route.request().method(), 'GET')
+        maxChatTransitions++
+        await route.fulfill({status: 200, contentType: 'text/html', body: '<title>Mock MAX link</title>'})
+      })
       // A test-only existing banner preference; the browser never visits the real origin.
       await context.addInitScript(() => localStorage.setItem('fluidica-cookie-consent', '1'))
       const page = await context.newPage()
+      for (const [route, selector] of [
+        ['/', 'footer a.icon-link[aria-label="MAX"]'],
+        ['/contacts/', 'main a.contact-link[aria-label="MAX"]']
+      ]) {
+        await page.goto(ORIGIN + route)
+        assert(await page.locator('a[href="tel:+79888777295"]').count() > 0)
+        const chat = page.locator(selector)
+        assert.equal(await chat.getAttribute('href'), MAX_CHAT)
+        assert.equal(await chat.getAttribute('target'), '_blank')
+        const [popup] = await Promise.all([context.waitForEvent('page'), chat.click()])
+        await popup.waitForURL(MAX_CHAT)
+        await popup.waitForLoadState('domcontentloaded')
+        assert.equal(await popup.title(), 'Mock MAX link')
+        await popup.close()
+      }
       for (const [slug, count] of [['kits', 6], ['consumables', 9], ['spare-parts', 4]]) {
         const url = ORIGIN + '/' + slug + '/'
         await page.goto(url)
@@ -242,6 +282,8 @@ async function checks() {
   } finally {
     await browser.close()
   }
+  assert.equal(maxChatTransitions, 6, 'all MAX links are checked at three widths without real network')
+  console.log('MAX footer pages checked:', contactPages, '; mocked chat transitions:', maxChatTransitions)
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
   console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; consumables/chips detail transitions:', consumableChipDetailVisits, '; real requests submitted: 0')
 }
