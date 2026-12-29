@@ -12,7 +12,7 @@ const kitSpareProducts = require('../data/products.json').filter(product => ['ki
 const stationProducts = require('../data/products.json').filter(product => product.category_slug === 'stations')
 const microscopeProducts = require('../data/products.json').filter(product => product.category_slug === 'microscopes')
 const pumpProducts = require('../data/products.json').filter(product => product.category_slug === 'devices' && product.slug !== 'nasos-1-kanalnyy-v-sbore')
-const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'razrabotka-kastomnoy-konfiguratsii', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
+const serviceProducts = require('../data/products.json').filter(product => product.category_slug === 'services' && !['kalibrovka-raskhoda', 'modernizatsiya-nasosa-zakazchika'].includes(product.slug))
 const ROOT = path.resolve(__dirname, '..')
 const ORIGIN = 'https://fluidica.test'
 const MAX_CHAT = 'https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ'
@@ -59,6 +59,7 @@ async function checks() {
   let kitSpareDetailVisits = 0
   let consumableChipDetailVisits = 0
   let openSourceDetailVisits = 0
+  let commissioningGuideVisits = 0
   const blockedWrites = []
   try {
     for (const width of [320, 768, 1440]) {
@@ -101,6 +102,30 @@ async function checks() {
         assert.equal(await popup.title(), 'Mock MAX link')
         await popup.close()
       }
+      const guidePath = '/blog/pervyy-zapusk-mikroflyuidnoy-stantsii/'
+      for (const [from, selector, anchor] of [
+        ['/stations/', '#selection a[href="' + guidePath + '"]', false],
+        ['/services/', '#service-intake a[href="' + guidePath + '#handover"]', true],
+        ['/product/puskonaladka-na-meste/', '#before-order a[href="' + guidePath + '#handover"]', true],
+        ['/solutions/mikroflyuidika/', '#posts a[href="' + guidePath + '"]', false],
+        ['/solutions/generatsiya-kapel/', '#posts a[href="' + guidePath + '"]', false],
+        ['/solutions/obuchenie-i-praktikumy/', '#posts a[href="' + guidePath + '"]', false]
+      ]) {
+        await page.goto(ORIGIN + from)
+        const guideLink = page.locator(selector)
+        assert.equal(await guideLink.count(), 1, 'missing or duplicate commissioning link: ' + from)
+        await guideLink.click()
+        await page.waitForURL(ORIGIN + guidePath + (anchor ? '#handover' : ''))
+        assert(await page.locator('h1').isVisible())
+        if (anchor) assert(await page.locator('#handover').isVisible())
+        commissioningGuideVisits++
+      }
+      await page.goto(ORIGIN + '/404.html')
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex')
+      await page.locator('.hero-actions a[href="/services/"]').click()
+      await page.waitForURL(ORIGIN + '/services/')
+      assert(await page.locator('h1').isVisible())
+      commissioningGuideVisits++
       const openSourceUrl = ORIGIN + '/new-open-source/'
       await page.goto(openSourceUrl)
       assert.equal(await page.locator('#products a.product-card').count(), openSourceProducts.length)
@@ -300,6 +325,6 @@ async function checks() {
   assert.equal(maxChatTransitions, 6, 'all MAX links are checked at three widths without real network')
   console.log('MAX footer pages checked:', contactPages, '; mocked chat transitions:', maxChatTransitions)
   assert.deepEqual(blockedWrites, [], 'a browser attempted a non-read request')
-  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; consumables/chips detail transitions:', consumableChipDetailVisits, '; open-project detail transitions:', openSourceDetailVisits, '; real requests submitted: 0')
+  console.log('Product request transitions verified:', visits, '; solution request transitions:', solutionVisits, '; catalog transitions:', catalogVisits, '; rendered previews:', renderedThumbnails, '; original product photos:', fullPhotoVisits, '; station detail request transitions:', stationDetailVisits, '; service detail request transitions:', serviceDetailVisits, '; microscope detail request transitions:', microscopeDetailVisits, '; pump detail request transitions:', pumpDetailVisits, '; kit/spare detail request transitions:', kitSpareDetailVisits, '; consumables/chips detail transitions:', consumableChipDetailVisits, '; open-project detail transitions:', openSourceDetailVisits, '; commissioning guide and recovery paths:', commissioningGuideVisits, '; real requests submitted: 0')
 }
 checks().catch(error => { console.error(error); process.exitCode = 1 })
