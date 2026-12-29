@@ -54,6 +54,7 @@ async function checks() {
   let footerCatalogVisits = 0
   let searchIntentVisits = 0
   let chipQuoteVisits = 0
+  let consumableIntentVisits = 0
   const browser = await chromium.launch({ channel: 'chrome' })
   let visits = 0
   let solutionVisits = 0
@@ -118,6 +119,39 @@ async function checks() {
         assert(!(await page.locator('#rf-consent').isChecked()))
         assert(await page.locator('#form-submit-button').isDisabled())
         chipQuoteVisits++
+      }
+      // Consumable purchase intent: two existing card names, prices, editable
+      // request context, and discovery from relevant published blog guides.
+      const consumables = consumableChipProducts.filter(p => p.category_slug === 'consumables')
+      await page.goto(ORIGIN + '/consumables/')
+      const consumablePrices = await page.locator('#products .product-price').allTextContents()
+      assert.deepEqual(consumablePrices.map(p => Number(p.replace(/[^0-9]/g, ''))), consumables.map(p => p.price))
+      const consumableDesc = await page.locator('meta[name="description"]').getAttribute('content')
+      assert(consumableDesc.includes('550') && consumableDesc.includes('3 420') && consumableDesc.includes('660') && consumableDesc.includes('1 100') && consumableDesc.includes('800'))
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'consumables overflow ' + width)
+      for (const slug of ['nabor-trubok-assorti-fasovka', 'nabor-shpritsev-luer-lock-assorti']) {
+        const p = consumables.find(product => product.slug === slug)
+        assert(p)
+        await page.goto(ORIGIN + '/consumables/')
+        const links = page.locator('#selection .guide-action')
+        const matching = (await links.evaluateAll(es => es.map(e => e.href))).filter(h => new URL(h).searchParams.get('product') === p.name)
+        assert.equal(matching.length, 1)
+        const href = new URL(matching[0])
+        await page.locator('#selection a[href="' + href.pathname + href.search + href.hash + '"]').click()
+        await page.waitForURL(href.href)
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Изделие: ' + p.name)
+        await page.locator('#rf-task').fill('Уточнить количество и соединения')
+        assert.equal(await page.locator('#rf-task').inputValue(), 'Уточнить количество и соединения')
+        assert(!(await page.locator('#rf-consent').isChecked()))
+        assert(await page.locator('#form-submit-button').isDisabled())
+        consumableIntentVisits++
+      }
+      for (const path of ['/blog/stoimost-mikroflyuidnoy-ustanovki/', '/blog/obsluzhivanie-i-remont-peristalticheskih-nasosov-posle-uhoda-vendora/']) {
+        await page.goto(ORIGIN + path)
+        await page.locator('.related-links a[href="/consumables/"]').click()
+        await page.waitForURL(ORIGIN + '/consumables/')
+        assert(await page.locator('#products .product-card').first().isVisible())
+        consumableIntentVisits++
       }
       // Peristaltic buyer intent: home and article discovery, real prices,
       // and product-specific editable quote fields. Never submit.
@@ -427,6 +461,8 @@ async function checks() {
   } finally {
     await browser.close()
   }
+  assert.equal(consumableIntentVisits, 12, 'consumables quote and discovery routes at all widths')
+  console.log('Consumables quote and discovery routes:', consumableIntentVisits)
   assert.equal(chipQuoteVisits, 9, 'chip quote transitions at all widths')
   console.log('Product-specific chip quote paths:', chipQuoteVisits)
   assert.equal(searchIntentVisits, 21, 'search intent routes at all widths')
