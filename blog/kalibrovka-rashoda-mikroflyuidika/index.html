@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калибровка расхода и валидация микрофлюидной системы — Fluidica</title>
+<meta name="description" content="Как измерить расход в микрофлюидике по массе, отличить отклонение подачи от смещения датчика, оценить неопределённость и оформить протокол.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3B4E">
+<link rel="canonical" href="https://fluidica.ru/blog/kalibrovka-rashoda-mikroflyuidika/">
+<meta property="og:title" content="Калибровка расхода и валидация микрофлюидной системы — Fluidica">
+<meta property="og:description" content="Как измерить расход в микрофлюидике по массе, отличить отклонение подачи от смещения датчика, оценить неопределённость и оформить протокол.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fluidica.ru/blog/kalibrovka-rashoda-mikroflyuidika/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://fluidica.ru/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Fluidica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fluidica.ru/img/og-default.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+  :root{
+    --primary:#0B3B4E;
+    --primary-2:#10566E;
+    --accent:#17B9C4;
+    --accent-2:#F2A03D;
+    --ink:#16232B;
+    --muted:#56676F;
+    --line:#D8E2E6;
+    --surface:#F4F8F9;
+    --white:#FFFFFF;
+    --success:#2E9E6B;
+
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --container: 1160px;
+    --article: 760px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .article-wrap{max-width:var(--article);margin:0 auto;padding:0 28px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,59,78,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--container);margin:0 auto;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:22px;
+    color:var(--white);
+    display:flex;align-items:baseline;letter-spacing:-0.01em;
+  }
+  .logo .dot-i{position:relative;padding-right:1px;}
+  .logo .droplet{
+    position:absolute;top:-1px;left:6px;width:7px;height:9px;
+    background:var(--accent);
+    border-radius:70% 70% 70% 0% / 70% 70% 60% 60%;
+    transform:rotate(45deg);
+  }
+  nav{display:flex;gap:32px;align-items:center;}
+  nav a{
+    color:rgba(255,255,255,0.82);
+    font-size:14.5px;font-weight:500;
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--white);}
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .header-contact{
+    display:inline-flex;align-items:center;gap:7px;
+    color:rgba(255,255,255,0.82);font-size:14px;font-weight:600;
+    white-space:nowrap;transition:color .15s ease;
+  }
+  .header-contact:hover{color:var(--white);}
+  .header-phone svg{flex-shrink:0;color:var(--accent);}
+  @media (max-width:1100px){.header-mail{display:none;}}
+  @media (max-width:560px){
+    .header-actions{gap:14px;}
+    .header-phone span{display:none;}
+    .header-phone svg{width:20px;height:20px;}
+  }
+  .cta-small{
+    background:var(--accent);color:var(--primary);
+    font-size:14px;font-weight:700;
+    padding:9px 18px;border-radius:8px;
+    white-space:nowrap;
+  }
+
+  .hero{
+    position:relative;
+    background:linear-gradient(165deg, var(--primary) 0%, var(--primary-2) 62%, #0e4a5f 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding:88px 0 64px;
+  }
+  .hero-inner{
+    max-width:var(--article);margin:0 auto;padding:0 28px;
+    position:relative;z-index:2;
+  }
+  .breadcrumb{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    font-size:13.5px;color:rgba(255,255,255,0.55);margin:0 0 22px;
+  }
+  .breadcrumb a{color:rgba(255,255,255,0.75);transition:color .15s ease;}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span{color:rgba(255,255,255,0.35);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(30px, 4.2vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    margin:0 0 22px;
+  }
+  .hero-sub{
+    font-size:17px;line-height:1.6;
+    color:rgba(255,255,255,0.82);
+    margin:0 0 28px;
+    font-weight:400;
+  }
+  .article-meta{
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+    font-family:var(--font-mono);font-size:12.5px;
+    color:rgba(255,255,255,0.6);
+  }
+  .article-meta span{display:flex;align-items:center;gap:7px;}
+
+  .article-body{padding:72px 0 40px;}
+  .article-body p{
+    font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;
+  }
+  .article-body h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(22px,2.6vw,28px);letter-spacing:-0.01em;
+    color:var(--primary);margin:48px 0 18px;
+  }
+  .article-body h2:first-of-type{margin-top:0;}
+  .article-body h3{
+    font-family:var(--font-display);font-weight:700;
+    font-size:19px;color:var(--ink);margin:32px 0 12px;
+  }
+  .article-body ul, .article-body ol{
+    margin:0 0 22px;padding-left:22px;color:var(--ink);
+  }
+  .article-body li{font-size:16.5px;line-height:1.7;margin-bottom:10px;}
+  .article-body li strong{color:var(--primary);}
+  .article-body a.inline-link{color:var(--primary-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .article-body a.inline-link:hover{color:var(--accent);}
+
+  .callout{
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:22px 26px;margin:0 0 32px;
+  }
+  .callout p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.65;}
+  .callout p strong{color:var(--ink);}
+
+  .formula{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:20px 26px;margin:0 0 26px;text-align:center;
+  }
+  .formula p{margin:0;font-family:var(--font-mono);font-size:17px;color:var(--primary);}
+
+  .checklist{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:32px;margin:40px 0;
+  }
+  .checklist-title{
+    font-family:var(--font-display);font-weight:700;font-size:18px;
+    color:var(--primary);margin:0 0 18px;
+  }
+  .checklist ul, .checklist ol{margin:0;padding-left:0;list-style:none;}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:14px;
+  }
+  .checklist li:last-child{margin-bottom:0;}
+  .checklist li::before{
+    content:'';flex:0 0 auto;width:16px;height:16px;margin-top:2px;
+    border-radius:5px;border:1.5px solid var(--accent);
+  }
+  .checklist li > span{min-width:0;overflow-wrap:break-word;}
+
+  table.compare{
+    width:100%;border-collapse:collapse;margin:0 0 32px;
+    font-size:14.5px;
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;
+  }
+  table.compare th{
+    background:var(--surface);font-family:var(--font-mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:500;
+  }
+  table.compare td{color:var(--ink);line-height:1.55;}
+  table.compare td.checkbox-col{text-align:center;font-size:18px;color:var(--line);width:48px;}
+
+
+  .article-cta{
+    background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+    padding:40px 36px;text-align:center;margin:48px 0 0;
+  }
+  .article-cta .placeholder-title{
+    font-family:var(--font-display);font-weight:700;font-size:19px;
+    color:var(--ink);margin:0 0 10px;
+  }
+  .article-cta p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;max-width:440px;margin-left:auto;margin-right:auto;}
+
+  .btn-primary{
+    background:var(--accent);color:var(--primary);
+    font-weight:700;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(23,185,196,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--primary);
+    font-weight:600;font-size:15.5px;
+    padding:15px 28px;border-radius:9px;
+    display:inline-block;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-ghost:hover{background:var(--surface);}
+
+  .related{padding:24px 0 88px;}
+  .related-title{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 20px;
+  }
+  .related-links{display:flex;flex-direction:column;gap:14px;}
+  .related-links a{
+    font-size:15.5px;font-weight:600;color:var(--primary);
+    padding:16px 20px;border:1px solid var(--line);border-radius:10px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .related-links a:hover{border-color:var(--accent);color:var(--primary-2);}
+
+  footer{background:var(--primary);color:rgba(255,255,255,0.7);padding:64px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.6);}
+  .footer-col-title{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(255,255,255,0.4);margin-bottom:16px;
+  }
+  .footer-col a{display:block;font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:12px;transition:color .15s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:28px;
+    font-size:13px;color:rgba(255,255,255,0.45);flex-wrap:wrap;gap:14px;
+  }
+  .footer-legal{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    margin-top:14px;
+    font-size:12px;color:rgba(255,255,255,0.4);
+  }
+  .footer-legal a{color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-legal a:hover{color:var(--accent);}
+
+  .footer-col .contact-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .footer-col .contact-row a{margin-bottom:0;}
+  .footer-col .contact-icons{display:flex;align-items:center;gap:8px;}
+  .footer-col .icon-link{display:inline-flex;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .icon-link:hover{color:var(--accent);}
+  .footer-col .icon-link svg{width:16px;height:16px;}
+  .footer-col .contact-row-link{display:inline-flex;align-items:center;gap:8px;}
+  .footer-col .contact-row-link svg{width:15px;height:15px;color:rgba(255,255,255,0.55);transition:color .15s ease;}
+  .footer-col .contact-row-link:hover svg{color:var(--accent);}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  @media (max-width:900px){
+    nav{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    table.compare{display:block;overflow-x:auto;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding-top:76px;}
+    .checklist{padding:24px;}
+  }
+.article-wrap,.hero-inner,.blog-card{overflow-wrap:anywhere} .article-body h2{line-height:1.22}   .seo-table-wrap{overflow-x:auto;max-width:100%;margin:1.15rem 0 1.5rem;}
+  .seo-table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+  .seo-table-wrap .compare{width:100%;min-width:530px;border-collapse:collapse;font-size:.94rem;}
+  .seo-table-wrap caption{text-align:left;font-weight:700;padding:.5rem 0;}
+  .seo-table-wrap th,.seo-table-wrap td{padding:.7rem;text-align:left;vertical-align:top;border:1px solid #c8d4dc;}
+  .seo-table-wrap thead th{background:#eef4f7;}
+.seo-table-wrap .compare{display:table;overflow:visible;margin:0}.article-cta .btn-primary{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px}#handover{scroll-margin-top:96px}</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Калибровка расхода и валидация микрофлюидной системы",
+      "description": "Как измерить расход в микрофлюидике по массе, отличить отклонение подачи от смещения датчика, оценить неопределённость и оформить протокол.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fluidica",
+        "url": "https://fluidica.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fluidica.ru/img/og-default.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fluidica.ru/blog/kalibrovka-rashoda-mikroflyuidika/"
+      },
+      "image": "https://fluidica.ru/img/og-default.png",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://fluidica.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://fluidica.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Калибровка расхода и валидация микрофлюидной системы",
+          "item": "https://fluidica.ru/blog/kalibrovka-rashoda-mikroflyuidika/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли оценить расход только по дисплею насоса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Команда на дисплее не подтверждает фактический расход. Нужно независимое сопоставимое измерение в требуемой точке системы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли вода как контрольная жидкость для любой установки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Контрольную среду выбирают по назначению опыта, документированной совместимости всех компонентов и инструкции изготовителя. Результат на одной среде не переносится автоматически на другую."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли использовать гравиметрический расчёт для мгновенного расхода?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Расчёт по разности масс за интервал даёт среднее значение. Для динамики нужен измерительный метод с требуемым временным разрешением."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Достаточно ли одной точки для настройки датчика?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Одна точка показывает наблюдаемую разность при данных условиях. Для обоснования поправки в диапазоне нужны соответствующие измерения, повторы и оценка неопределённости."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Заменяет ли калибровка валидацию микрофлюидной установки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Калибровка относится к измерению, а валидация проверяет пригодность требований для конкретного применения с учётом всей конфигурации."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли получить официальный документ о поверке через Fluidica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Карточка услуги калибровки расхода не заявляет официальную поверку или документ аккредитованной лаборатории. Укажите такие требования в заявке отдельно для согласования возможности выполнения."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<script defer src="/js/mobile-menu.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+    <nav>
+      <a href="/">Каталог</a>
+      <a href="/">Почему мы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="mailto:info@fluidica.ru" class="header-contact header-mail">info@fluidica.ru</a>
+      <a href="tel:+79853169104" class="header-contact header-phone" aria-label="Позвонить: +7 985 316-91-04"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 985 316-91-04</span></a>
+      <a href="/" class="cta-small">Каталог</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <article><section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span><span>Инструкция</span></nav><span class="eyebrow">Инструкция</span><h1>Калибровка расхода и валидация микрофлюидной системы</h1><p class="hero-sub">Как измерить расход в микрофлюидике по массе, отличить отклонение подачи от смещения датчика, оценить неопределённость и оформить протокол.</p><div class="article-meta"><span>30 декабря 2026</span><span>~14 мин чтения</span><span>Микрофлюидика</span></div></div></section>
+<section class="article-body"><div class="article-wrap"><p>На дисплее насоса задано 10 мкл/мин, а масса приёмника за десять минут увеличилась на 98 мг. Значит ли это, что калибровка датчика расхода показала погрешность −2 %? Нет: пока мы сравнили лишь команду насосу с оценкой фактической подачи. Даже если в комплекте есть датчик, его показание и команда контроллера — разные величины.</p>
+<p>Калибровка и валидация микрофлюидной системы решают разные задачи. Ниже разберём, как построить измерение, выбрать контрольные режимы, разделить неопределённость измерения и отклонение подачи, а затем оформить результаты для конкретной лабораторной методики.</p>
+<div class="callout"><p><strong>Как читать материал:</strong> инструкция опирается на международный метрологический словарь JCGM VIM, описание гравиметрического эталона NIST и документацию производителя расходомера. Числа в расчёте условные, это не результаты испытаний и не характеристики оборудования Fluidica. Речь о неклинической лабораторной установке. Для контрольного опыта выбирают исключительно среду, оборудование и порядок работ, прямо допустимые руководствами изготовителей и утверждённой процедурой лаборатории. Не используйте по этому примеру биологические пробы, агрессивные жидкости или неизвестные режимы.</p></div>
+<h2>1. Что подтвердить: расход, показание или методику?</h2>
+<p>Определите границы измерения. Для насоса важна связь фактической подачи с заданием в программе. Для отдельного расходомера важно показание, сопоставленное с подходящим опорным измерением. Для чипа результат может определяться распределением объёма между ветвями, временем появления жидкости в области наблюдения или стабильностью потока в течение заданного периода. Объект проверки отражают в протоколе; формулировка «проверка всей микрофлюидики» без уточнения недостаточна.</p>
+<p>В <a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.39.html" target="_blank" rel="noopener">международном словаре метрологии VIM, п. 2.39</a> калибровка связывает опорные значения и показания с их неопределённостями и позволяет получать результат измерения из показания. Она может давать таблицу или функцию преобразования. Верификация (п. 2.44) подтверждает выполнение установленных требований, валидация (п. 2.45) — пригодность этих требований для намеченного применения. Регулировка меняет показания измерительной системы и не является калибровкой; после неё обычно нужна повторная калибровка (п. 3.11).</p>
+<div class="seo-table-wrap" role="region" tabindex="0" aria-label="Различия метрологических задач"><table class="compare"><caption>Что получить по итогам проверки</caption><thead><tr><th scope="col">Задача</th><th scope="col">Предмет сравнения</th><th scope="col">Результат</th></tr></thead><tbody>
+<tr><td>Характеризация подачи насоса</td><td>Заданное и измеренное среднее значения расхода</td><td>Отклонение подачи в проверенных режимах</td></tr>
+<tr><td>Калибровка расходомера</td><td>Опорное значение с его неопределённостью и соответствующее показание</td><td>Связь показания с результатом измерения и неопределённостью</td></tr>
+<tr><td>Верификация</td><td>Результаты против предварительно установленных требований</td><td>Соответствие, несоответствие или недостаточность данных</td></tr>
+<tr><td>Валидация методики</td><td>Результаты проверки установки и критерии конкретного применения</td><td>Обоснование пригодности либо ограничения для сценария</td></tr>
+<tr><td>Регулировка</td><td>Изменение измерительной системы по допустимой процедуре</td><td>Новая конфигурация, которую требуется снова оценить</td></tr></tbody></table></div>
+<p>Внутренняя лабораторная проверка не является автоматически официальной поверкой и не подтверждает аккредитованный статус исполнителя. Если у заказчика есть требования к таким документам, их оговаривают отдельно до начала работ.</p>
+<h2>2. Подготовка контрольного эксперимента</h2>
+<p>Начните с описания задачи, а не с выбора универсальной частоты измерений. Для длительной подачи могут быть важны средний расход и устойчивость на плато; для последовательности коротких импульсов среднее за длительный интервал способно скрыть ошибки переключения. Для чипа с несколькими выходами недостаточно знать суммарный расход. В статье о <a class="inline-link" href="/blog/soprotivlenie-mikrokanalov/">сопротивлении микроканалов</a> разобрано, почему в параллельных ветвях подачи могут различаться даже при одной входной команде.</p>
+<p>Составьте карту измерения: откуда поступает жидкость, где находится датчик, после какого узла идёт сбор, какие отметки времени используют. Уточните, включается ли в измеряемый интервал заполнение линии или только установившийся режим. В сравниваемых установках вывод жидкости, температура, уровни приёмников и схема тракта должны соответствовать плану. При замене конфигурации обозначьте новую версию, иначе результаты до и после перестановки невозможно сопоставить без дополнительных допущений.</p>
+<div class="checklist"><div class="checklist-title">Перед началом контрольной серии</div><ul>
+<li><span>Идентифицируйте насос, датчик, контроллер, чип и расходные материалы: модель, версия, конфигурация, идентификатор линии.</span></li>
+<li><span>Запишите рабочий диапазон и среду, разрешённые документацией конкретной сборки; исключите непредусмотренные нагрузку, давление и жидкости.</span></li>
+<li><span>Установите контрольные точки по рабочему диапазону вашей задачи, а не по максимальным возможностям отдельного модуля.</span></li>
+<li><span>Подтвердите пригодность средств измерения, учтите разрешение весов, измерение времени, плотность и температуру.</span></li>
+<li><span>Задайте критерий, способ сравнения, число повторов и способ учёта неопределённости.</span></li>
+<li><span>Укажите способ остановки и документирования отклонений в утверждённой процедуре. При неизвестных условиях, утечке или неисправности не продолжайте опыт до выяснения причины.</span></li>
+</ul></div>
+<p>Если установка новая, вначале выполните предусмотренный <a class="inline-link" href="/blog/pervyy-zapusk-mikroflyuidnoy-stantsii/">контрольный запуск станции</a>. Он позволяет убедиться в исходной работоспособности, но не доказывает соответствие требованиям к измерениям.</p>
+<h2>3. Гравиметрический метод: от массы к расходу</h2>
+<p>В описании <a class="inline-link" href="https://www.nist.gov/laboratories/tools-instruments/gravimetric-standard-liquid-micro-flow" target="_blank" rel="noopener">гравиметрического эталона малых расходов NIST</a> расход определяется по изменению массы жидкости за время с учётом выталкивающего действия воздуха; для уменьшения испарения в установке используют специальное решение. Это принцип эталона с собственной метрологической оценкой. Обычные лабораторные весы и секундомер не делают эксперимент эквивалентным эталону NIST.</p>
+<p>Для предварительной оценки среднего объёмного расхода по массе используется соотношение <strong>Q = Δm / (ρ × Δt)</strong>, где Δm — изменение массы, относимое к собранной жидкости (при необходимости с обоснованными поправками), ρ — плотность жидкости при условиях измерения, Δt — интервал сбора. Если масса выражена в мг, плотность в мг/мкл, а время в минутах, результат получается в мкл/мин. При малом объёме испарение, колебания весов и влияние контакта выпускной линии с приёмником могут оказаться значимыми. Способ их учёта устанавливается измерительной процедурой, а не произвольным изменением стенда.</p>
+<p>Для учебного расчёта примем условную плотность 1 мг/мкл, интервал 10 мин и прирост массы 98 мг; считаем прочие эффекты несущественными только для арифметики примера. Получим 98 / (1 × 10) = 9,8 мкл/мин. Команда была 10 мкл/мин, следовательно, относительное отклонение оценённой подачи от команды равно (9,8 − 10) / 10 × 100 % = −2 %. Это расчёт разности, а не заявленная точность насоса или неопределённость результата.</p>
+<p>Теперь предположим, что независимая опорная оценка того же потока составляет 9,8 мкл/мин, а среднее показание расходомера за тот же интервал — 10,1 мкл/мин. Разность «показание минус опорная оценка» равна +0,3 мкл/мин. Если повторные сопоставления и оценка неопределённости обоснуют систематический характер разности, в этой проверенной точке может применяться аддитивная поправка −0,3 мкл/мин. Перенос поправки на весь диапазон или другую жидкость не следует из одного наблюдения. Знак поправки противоположен знаку оценённого смещения.</p>
+<div class="seo-table-wrap" role="region" tabindex="0" aria-label="Условный расчёт расхода и разностей"><table class="compare"><caption>Условные значения для иллюстрации расчёта</caption><thead><tr><th scope="col">Величина</th><th scope="col">Значение</th><th scope="col">Что означает</th></tr></thead><tbody><tr><td>Заданный расход</td><td>10 мкл/мин</td><td>Команда источнику подачи</td></tr><tr><td>Δm / Δt</td><td>98 мг / 10 мин</td><td>Прирост массы и интервал сбора</td></tr><tr><td>Q по массе при ρ = 1 мг/мкл</td><td>9,8 мкл/мин</td><td>Гравиметрическая оценка</td></tr><tr><td>Отклонение подачи</td><td>−0,2 мкл/мин (−2 %)</td><td>9,8 минус 10; процент относительно команды</td></tr><tr><td>Показание датчика</td><td>10,1 мкл/мин</td><td>Условное среднее показание</td></tr><tr><td>Оценённая разность показания и опоры</td><td>+0,3 мкл/мин</td><td>10,1 минус 9,8</td></tr><tr><td>Возможная поправка в точке</td><td>−0,3 мкл/мин</td><td>Только при подтверждении смещения</td></tr></tbody></table></div>
+<h2>4. Почему одного измерения недостаточно</h2>
+<p>Проводите сравнение по заранее выбранным режимам, допуская только условия, предусмотренные изготовителем. При необходимости оценивайте как установившийся, так и переходный режим: их результаты отвечают на разные вопросы. Соотношение собранной массы со временем даёт средний расход за интервал. Если методике важны импульсы, нужен метод с подходящим временным разрешением и синхронизированными отметками времени. Усреднённый результат не показывает форму импульса.</p>
+<p>В <a class="inline-link" href="https://www.fluigent.com/resources-support/customer-tools/faq/" target="_blank" rel="noopener">документации Fluigent, раздел Scale factor calculation</a>, при работе с расходомером FLOW UNIT описывается одновременное сравнение показаний датчика с оценкой расхода по массе жидкости известной плотности, повторные измерения и учёт времени стабилизации. Это пример подхода производителя; параметры калибровки и процедуры конкретного прибора нельзя переносить на другой датчик. У производителя предусмотрены различия калибровок по средам и моделям.</p>
+<p>Разброс повторов сам по себе не характеризует смещение, а устойчивое отклонение не определяет разброс. Если серия при одинаковой конфигурации даёт близкие оценки, измерение может быть повторяемым, но значение всё равно может расходиться с опорой. Обратная ситуация тоже возможна: средняя разность небольшая, однако результаты отдельных запусков неприемлемы для задачи. Записывайте отдельные результаты, а не только среднее.</p>
+<p>Для многоканальной установки определите, какие линии сравниваются. Если несколько ветвей сливаются в один приёмник, взвешивание общего объёма не обнаружит неправильное распределение между ними. Согласуйте режим и способ проверки каждой линии, если это необходимо методике. Дополнительная подготовка для разных источников подачи описана в материалах <a class="inline-link" href="/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/">о калибровке шприцевых насосов</a> и <a class="inline-link" href="/blog/kalibrovka-i-validaciya-peristalticheskih-nasosov/">о калибровке перистальтических насосов</a>.</p>
+<h2>5. Неопределённость и критерий приёмки</h2>
+<p>По <a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.26.html" target="_blank" rel="noopener">VIM, п. 2.26</a>, неопределённость учитывает сведения о возможном разбросе значений измеряемой величины и составляющие, в том числе связанные с поправками. Это не величина обнаруженной разности и не просто паспортное разрешение весов. Для метода по массе существенными могут быть качество измерения массы и времени, оценка плотности, повторяемость, условия выхода, испарение и поправки. Их вклад определяют в конкретной модели измерения.</p>
+<p>Заранее решите, какая неопределённость приемлема для задачи и по какому правилу сравнивать результат с пределами. Например, если измерение находится около согласованной границы, одной центральной оценки мало, чтобы безусловно заявить соответствие: необходимо применять заранее установленное правило принятия решения с учётом неопределённости. Пока данных недостаточно, формулировка «соответствие не установлено» честнее, чем округление в пользу приёмки. Для метрологической прослеживаемости нужен документированный путь к опорному значению (VIM, п. 2.41); прослеживаемость сама по себе не гарантирует достаточную неопределённость для нужной методики.</p>
+<h2>6. Валидация микрофлюидной методики — не только датчик</h2>
+<p>Даже при подтверждённом измерении расхода необходимо проверить, подходят ли выбранные требования реальному эксперименту. В зависимости от задачи определяют допустимую подачу на выходах, последовательность команд, длительность работы, условия наблюдения и формат исходных данных. Для валидации заранее согласуют применимые критерии и по ним документируют результаты, включая те, что не удовлетворили ожиданиям. Не заменяйте эту работу одним свидетельством о калибровке датчика.</p>
+<p>Сравните конфигурацию реального опыта с контрольной. Например, принятый режим на одной проверенной среде не доказывает пригодность другой среды или конфигурации. Изменение чипа, расходной линии, датчика, программы управления или контрольной жидкости — повод оценить, какие ранее принятые результаты можно использовать и какие нужно получить заново. В журнале следует связать решение с конкретными изменениями, а не объявлять весь комплект действительным на любой срок.</p>
+<h2>7. Что записать в протокол и как заказать проверку</h2>
+<div class="seo-table-wrap" role="region" tabindex="0" aria-label="Шаблон журнала проверки расхода"><table class="compare"><caption>Поля журнала одной точки и одного повтора</caption><thead><tr><th scope="col">Группа</th><th scope="col">Данные</th></tr></thead><tbody><tr><td>Идентификация</td><td>Дата, оператор, приборы и ревизии, схема, контрольная среда, температура, рабочая линия</td></tr><tr><td>Режим</td><td>Команда с единицами, интервал, состояние системы, номер повтора, критерии оценки</td></tr><tr><td>Первичные данные</td><td>Показания расходомера и весов, время, плотность и её источник, наблюдения, файл записи</td></tr><tr><td>Расчёт</td><td>Метод и поправки, опорная оценка расхода, разности со знаком и подписью сравниваемых величин</td></tr><tr><td>Оценка</td><td>Повторы, неопределённость или явно обозначенные ограничения оценки, правило принятия решения, результат</td></tr><tr><td>Изменения</td><td>Что изменили перед повтором; какие исходные результаты сохраняются; необходимые дальнейшие работы</td></tr></tbody></table></div>
+<p>Не удаляйте исходные записи при регулировке либо замене модулей. Сохраняйте исходную и изменённую конфигурации в разных строках. При поиске причин нестабильности отдельный <a class="inline-link" href="/blog/oshibki-mikroflyuidnogo-stenda/">разбор ошибок микрофлюидного стенда</a> поможет отделить наблюдения от предположений. Если требуется внешняя помощь, подготовьте модель насоса или датчика, схему тракта, диапазон расхода, измерения, требуемые документы и условия. В каталоге Fluidica есть <a class="inline-link" href="/services/">сервисные услуги</a>, в том числе <a class="inline-link" href="/product/kalibrovka-raskhoda/">калибровка расхода лабораторного насоса</a>; конкретный объём проверки, форму результатов, способ выполнения и сроки согласовывают до заказа. Если нужен документ аккредитованной лаборатории или официальная поверка, укажите это отдельно: карточка услуги их не обещает.</p>
+<h2>Частые вопросы</h2>
+<h3>Можно ли оценить расход только по дисплею насоса?</h3><p>Команда на дисплее не подтверждает фактический расход. Нужно независимое сопоставимое измерение в требуемой точке системы.</p>
+<h3>Подойдёт ли вода как контрольная жидкость для любой установки?</h3><p>Нет. Контрольную среду выбирают по назначению опыта, документированной совместимости всех компонентов и инструкции изготовителя. Результат на одной среде не переносится автоматически на другую.</p>
+<h3>Можно ли использовать гравиметрический расчёт для мгновенного расхода?</h3><p>Расчёт по разности масс за интервал даёт среднее значение. Для динамики нужен измерительный метод с требуемым временным разрешением.</p>
+<h3>Достаточно ли одной точки для настройки датчика?</h3><p>Одна точка показывает наблюдаемую разность при данных условиях. Для обоснования поправки в диапазоне нужны соответствующие измерения, повторы и оценка неопределённости.</p>
+<h3>Заменяет ли калибровка валидацию микрофлюидной установки?</h3><p>Нет. Калибровка относится к измерению, а валидация проверяет пригодность требований для конкретного применения с учётом всей конфигурации.</p>
+<h3>Можно ли получить официальный документ о поверке через Fluidica?</h3><p>Карточка услуги калибровки расхода не заявляет официальную поверку или документ аккредитованной лаборатории. Укажите такие требования в заявке отдельно для согласования возможности выполнения.</p>
+<h2>Главное</h2><p>Разделяйте заданную подачу, показание расходомера и независимую опорную оценку расхода. Сохраняйте знак разности, условия, первичные данные и ограничения сравнения. Калибровку и валидацию не заменяют произвольной регулировкой; пригодность результата определяют по требованиям конкретной лабораторной задачи.</p>
+<h2>Источники</h2><p>Прочитаны первичные описания метрологических принципов NIST, термины JCGM VIM и документация производителя. Материал не является отчётом об испытаниях Fluidica, заключением об аккредитации или картой безопасных режимов конкретной модели. Условия и применимость проверяйте по документации вашей сборки.</p><ol><li><span><a class="inline-link" href="https://www.nist.gov/laboratories/tools-instruments/gravimetric-standard-liquid-micro-flow" target="_blank" rel="noopener">NIST — Gravimetric Standard for Liquid Micro-Flow</a>. Описание эталона малых расходов и измерения массы во времени, влияния испарения и выталкивания.</span></li>
+<li><span><a class="inline-link" href="https://www.nist.gov/publications/reproducibility-liquid-micro-flow-measurements" target="_blank" rel="noopener">NIST — Reproducibility of Liquid Micro-Flow Measurements</a>. Публикация о совершенствовании динамического измерения, уменьшении влияния поверхностного натяжения и испарения и анализе неопределённости.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.39.html" target="_blank" rel="noopener">JCGM VIM3 — 2.39 Calibration</a>. Калибровочная связь и неопределённость.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.44.html" target="_blank" rel="noopener">JCGM VIM3 — 2.44 Verification</a>. Подтверждение установленных требований.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.45.html" target="_blank" rel="noopener">JCGM VIM3 — 2.45 Validation</a>. Валидация в связи с намеченным применением.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/3.11.html" target="_blank" rel="noopener">JCGM VIM3 — 3.11 Adjustment</a>. Разграничение регулировки и калибровки.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.16.html" target="_blank" rel="noopener">JCGM VIM3 — 2.16 Measurement error</a>. Знак разности измеренного и опорного значений.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.53.html" target="_blank" rel="noopener">JCGM VIM3 — 2.53 Correction</a>. Компенсация оценённого систематического влияния.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.26.html" target="_blank" rel="noopener">JCGM VIM3 — 2.26 Measurement uncertainty</a>. Определение неопределённости и составляющие.</span></li>
+<li><span><a class="inline-link" href="https://jcgm.bipm.org/vim/en/2.41.html" target="_blank" rel="noopener">JCGM VIM3 — 2.41 Metrological traceability</a>. Документированная цепь калибровок и границы вывода о пригодности.</span></li>
+<li><span><a class="inline-link" href="https://www.fluigent.com/resources-support/customer-tools/faq/" target="_blank" rel="noopener">Fluigent — FAQ, Scale factor calculation</a>. Пример сопоставления показаний конкретных FLOW UNIT с гравиметрической оценкой, повторов и стабилизации.</span></li></ol><div class="article-cta" data-reveal><div class="placeholder-title">Нужно согласовать калибровку расхода?</div><p>Укажите прибор, рабочие точки, среду и требования к результату. Обсудим объём и формат проверки.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px"><a href="/?product=%D0%9A%D0%B0%D0%BB%D0%B8%D0%B1%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%B0#request" class="btn-primary">Запросить калибровку</a><a href="/product/kalibrovka-raskhoda/" class="inline-link" style="display:inline-flex;align-items:center;min-height:44px">Подробнее об услуге</a></div></div></div></section>
+<section class="related"><div class="article-wrap"><div class="related-title">Читать дальше</div><div class="related-links"><a href="/blog/pervyy-zapusk-mikroflyuidnoy-stantsii/">Первый запуск микрофлюидной станции</a><a href="/blog/soprotivlenie-mikrokanalov/">Сопротивление микроканалов</a><a href="/blog/kalibrovka-i-validaciya-shpricevyh-nasosov/">Калибровка шприцевого насоса</a><a href="/blog/kalibrovka-i-validaciya-peristalticheskih-nasosov/">Калибровка перистальтического насоса</a><a href="/blog/oshibki-mikroflyuidnogo-stenda/">Ошибки микрофлюидного стенда</a><a href="/services/">Сервис и калибровка</a><a href="/product/kalibrovka-raskhoda/">Услуга калибровки расхода</a><a href="/blog/">Все статьи блога</a></div></div></section></article>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">flu<span class="dot-i"><span class="droplet"></span>i</span>dica</a>
+        <p>Открытые научные приборы, собранные и готовые к работе.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Каталог</div>
+        <a href="/devices/">Насосы</a>
+        <a href="/microscopes/">Микроскопы</a>
+        <a href="/stations/">Станции</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Компания</div>
+        <a href="/#why">О нас</a>
+        <a href="/#why">Открытый код</a>
+        <a href="/blog/">Блог</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Контакты</div>
+        <a href="mailto:info@fluidica.ru">info@fluidica.ru</a>
+        <a href="tel:+79853169104">+7 985 316-91-04</a>
+        <div class="contact-row">
+          <a href="tel:+79888777295">+7 988 877-72-95</a>
+          <span class="contact-icons">
+            <a href="tel:+79888777295" class="icon-link" aria-label="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" class="icon-link" aria-label="MAX" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </span>
+        </div>
+        <a href="tel:+77021394489">+7 702 139-44-89</a>
+        <a href="https://t.me/tandelovtat" class="contact-row-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          @tandelovtat
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluidica. Совместимо с открытым проектом Poseidon.</span>
+    </div>
+    <div class="footer-legal">
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Пользовательское соглашение</a>
+      <a href="/oferta/">Публичная оферта</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/requisites/">Реквизиты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = el.getAttribute('data-scroll');
+      if(id === 'top'){
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
+      const target = document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/contact-copy.js" defer></script>
+
+</body>
+</html>
