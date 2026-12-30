@@ -79,6 +79,7 @@
     "articles_title": "Статьи по теме",
     "articles_desc": "Выбор, запуск и проверка оборудования: материалы блога.",
     "articles": [
+      "kalibrovka-rashoda-mikroflyuidika",
       "pervyy-zapusk-mikroflyuidnoy-stantsii",
       "sravnenie-stantsiy-rossiya-kitay-es",
       "chto-takoe-mikroflyuidika",
@@ -86,8 +87,7 @@
       "peristalticheskie-nasosy-dlya-novichka-s-chego-nachat",
       "chto-takoe-shpricevye-nasosy",
       "chto-takoe-peristalticheskie-nasosy",
-      "kak-vybrat-shpricevye-nasosy-cheklist-parametrov",
-      "kak-vybrat-peristalticheskie-nasosy-cheklist-parametrov"
+      "kak-vybrat-shpricevye-nasosy-cheklist-parametrov"
     ],
     "catalog_label": "Каталог",
     "catalog_title": "Приборы и расходные материалы Fluidica",
